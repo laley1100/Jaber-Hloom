@@ -3,322 +3,1179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حلومه قمر جابر ❤️مسعف قلب حلومه</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+<meta name="theme-color" content="#08040b">
+<title>حلومه قمر جابر 🤍🤍 ومسعف قلب حلومه</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
 :root{
-  --red:#ff174d;
-  --pink:#ff4d91;
-  --bg:#08080c;
-  --card:#15151e;
-  --white:#fff;
-  --muted:#aaa;
+ --bg:#08040b;
+ --panel:#130c17;
+ --panel2:#1c1020;
+ --red:#ff174d;
+ --pink:#ff4c9a;
+ --rose:#ff91bb;
+ --white:#fff;
+ --muted:#bca9b9;
+ --cyan:#65f7ff;
+ --gold:#ffd28b;
+ --line:#ff477055;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;background:
-  radial-gradient(ellipse at top,#32101d 0%,#100b13 40%,#07070a 85%);
-  color:var(--white);font-family:'Cairo',sans-serif;
-  min-height:100vh;overflow-x:hidden;
+ margin:0;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 50% -10%,#67152f 0%,transparent 43%),
+ radial-gradient(ellipse at 100% 75%,#351039 0%,transparent 38%),
+ radial-gradient(ellipse at 0% 50%,#210b22 0%,transparent 35%),
+ var(--bg);
+ color:var(--white);
+ font-family:'Cairo',sans-serif;
+ overflow-x:hidden;
 }
+button,input{font:inherit}
+button{cursor:pointer}
 body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;
-  background-image:linear-gradient(#ffffff08 1px,transparent 1px),
-  linear-gradient(90deg,#ffffff08 1px,transparent 1px);
-  background-size:35px 35px;z-index:0;
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ background-image:
+ linear-gradient(#ff4d9110 1px,transparent 1px),
+ linear-gradient(90deg,#ff4d9110 1px,transparent 1px);
+ background-size:38px 38px;
+ mask-image:linear-gradient(to bottom,#000,transparent 90%);
 }
-main{position:relative;z-index:1;max-width:850px;margin:auto;padding:22px 16px 50px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.logo{font-weight:900;color:var(--pink);letter-spacing:1px}
-.status{font-size:11px;color:#ff8cae;border:1px solid #ff174d66;padding:5px 10px;border-radius:20px}
-.page{display:none;animation:appear .6s ease}
+#particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+.spark{
+ position:absolute;
+ width:3px;
+ height:3px;
+ border-radius:50%;
+ background:#ff9cbd;
+ box-shadow:0 0 12px #ff174d,0 0 22px #ff174d;
+ animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+ from{transform:translateY(105vh) scale(.4);opacity:0}
+ 15%{opacity:1}
+ to{transform:translateY(-10vh) scale(1.5);opacity:0}
+}
+main{
+ position:relative;
+ z-index:1;
+ max-width:950px;
+ margin:auto;
+ padding:18px 15px 65px;
+}
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:20px;
+}
+.brand{
+ color:#ff9fbe;
+ font-weight:900;
+ font-size:14px;
+ text-shadow:0 0 15px #ff174d;
+}
+.live{
+ border:1px solid #ff477077;
+ color:#ffb0c9;
+ background:#ff174d13;
+ border-radius:30px;
+ padding:6px 11px;
+ font-size:10px;
+ white-space:nowrap;
+}
+.live i{
+ display:inline-block;
+ width:7px;
+ height:7px;
+ background:#ff174d;
+ border-radius:50%;
+ box-shadow:0 0 10px #ff174d;
+ margin-left:5px;
+ animation:blink 1s infinite;
+}
+@keyframes blink{50%{opacity:.25}}
+.progress{
+ height:4px;
+ background:#34202e;
+ border-radius:20px;
+ overflow:hidden;
+ margin-bottom:25px;
+}
+.progress span{
+ display:block;
+ height:100%;
+ width:10%;
+ background:linear-gradient(90deg,#ff174d,#ff9abb,#65f7ff);
+ box-shadow:0 0 18px #ff174d;
+ transition:width .5s;
+}
+.page{display:none;animation:pageIn .65s ease}
 .page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-h1,h2,h3{line-height:1.6}
-h1{font-size:clamp(32px,8vw,58px);margin:12px 0;color:white;text-shadow:0 0 25px #ff174d66}
-h2{font-size:27px;color:#ff729b}
-p{line-height:2;color:#ddd}
-.small{font-size:13px;color:var(--muted)}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(20px);filter:blur(5px)}
+ to{opacity:1;transform:none;filter:blur(0)}
+}
+h1{
+ font-size:clamp(34px,8vw,64px);
+ line-height:1.4;
+ margin:12px 0;
+ text-shadow:0 0 18px #ff174d99,0 0 35px #ff174d44;
+}
+h2{font-size:clamp(23px,5vw,32px);color:#ff91b8}
+h3{color:#ff9cbd}
+p{line-height:2;color:#eee}
+.small{font-size:12px;color:var(--muted)}
 .center{text-align:center}
-.glow{color:#ff729b;text-shadow:0 0 18px #ff174d}
+.glow{
+ color:#ff9fbe;
+ text-shadow:0 0 8px #ff174d,0 0 25px #ff174d;
+}
+.big{font-size:21px;font-weight:900;color:#ff9fbe}
+.eyebrow{
+ display:inline-block;
+ color:#ffb1cb;
+ border:1px solid #ff477088;
+ background:#ff174d14;
+ padding:7px 14px;
+ border-radius:30px;
+ font-size:12px;
+ letter-spacing:.5px;
+}
 .panel{
-  background:linear-gradient(145deg,#1b1520,#101017);
-  border:1px solid #ff477044;border-radius:22px;padding:22px;
-  box-shadow:0 15px 50px #0008,0 0 25px #ff174d0c;
-  margin:18px 0;
+ position:relative;
+ background:linear-gradient(145deg,#241323,#110b16 75%);
+ border:1px solid #ff477066;
+ border-radius:23px;
+ padding:22px;
+ margin:18px 0;
+ box-shadow:0 15px 45px #0009,0 0 25px #ff174d15,inset 0 0 25px #ff174d08;
+ overflow:hidden;
+}
+.panel:after{
+ content:"";
+ position:absolute;
+ width:120px;
+ height:120px;
+ border-radius:50%;
+ background:#ff174d12;
+ filter:blur(35px);
+ top:-65px;
+ left:-40px;
+ pointer-events:none;
 }
 .btn{
-  border:0;border-radius:13px;padding:13px 22px;
-  background:linear-gradient(100deg,#ff174d,#bd174f);
-  color:white;font-family:inherit;font-weight:800;font-size:15px;
-  cursor:pointer;box-shadow:0 0 22px #ff174d44;margin:6px;
+ border:1px solid #ff9fbe;
+ border-radius:13px;
+ padding:13px 22px;
+ color:#fff;
+ font-weight:900;
+ font-size:14px;
+ background:linear-gradient(110deg,#ff174d,#b80d54);
+ box-shadow:0 0 15px #ff174d77,0 0 32px #ff174d22;
+ margin:6px;
+ transition:.25s;
 }
-.btn.secondary{background:#24212b;border:1px solid #ff477066;box-shadow:none}
-.btn:active{transform:scale(.97)}
-.tag{display:inline-block;padding:7px 13px;margin:5px;border-radius:30px;background:#ff174d18;border:1px solid #ff477055;color:#ff9ab7;font-size:13px}
-.heart{font-size:60px;animation:beat 1.2s infinite}
-@keyframes beat{50%{transform:scale(1.16)}}
-.progress{height:4px;background:#29232c;border-radius:5px;overflow:hidden;margin:20px 0}
-.progress span{display:block;height:100%;background:var(--red);width:11%;transition:.3s}
+.btn:hover{
+ transform:translateY(-3px) scale(1.02);
+ box-shadow:0 0 25px #ff174d,0 0 45px #ff174d55;
+}
+.btn:active{transform:scale(.96)}
+.btn.secondary{
+ background:#211522;
+ border-color:#ff477077;
+ box-shadow:none;
+}
+.btn.cyan{
+ background:linear-gradient(100deg,#087b8a,#174c76);
+ border-color:#65f7ff;
+ box-shadow:0 0 18px #65f7ff44;
+}
+.input{
+ width:100%;
+ padding:15px;
+ border-radius:13px;
+ border:1px solid #ff477099;
+ background:#08060b;
+ color:white;
+ text-align:center;
+ outline:none;
+ margin:10px 0;
+ box-shadow:0 0 18px #ff174d12;
+}
+.input:focus{
+ border-color:#ff9fbe;
+ box-shadow:0 0 22px #ff174d66;
+}
+.tag{
+ display:inline-block;
+ margin:4px;
+ padding:7px 13px;
+ border:1px solid #ff477077;
+ background:#ff174d14;
+ border-radius:30px;
+ color:#ffb5cd;
+ font-size:12px;
+}
+.heart{
+ font-size:65px;
+ display:inline-block;
+ filter:drop-shadow(0 0 15px #ff174d);
+ animation:heartbeat 1.2s infinite;
+}
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.17)}
+}
+.orbit-wrap{
+ width:min(78vw,330px);
+ aspect-ratio:1;
+ margin:25px auto;
+ position:relative;
+ display:grid;
+ place-items:center;
+}
+.orbit{
+ position:absolute;
+ inset:0;
+ border:1px solid #ff477077;
+ border-radius:50%;
+ box-shadow:0 0 20px #ff174d22,inset 0 0 20px #ff174d12;
+ animation:spin 14s linear infinite;
+}
+.orbit.two{
+ inset:15px;
+ border-style:dashed;
+ border-color:#65f7ff66;
+ animation:spin 20s linear infinite reverse;
+}
+.orbit.three{
+ inset:31px;
+ border-color:#ff9abb66;
+ animation:spin 10s linear infinite;
+}
+.orbit:before{
+ content:"";
+ position:absolute;
+ top:9%;
+ left:50%;
+ width:10px;
+ height:10px;
+ border-radius:50%;
+ background:#ff174d;
+ box-shadow:0 0 16px #ff174d,0 0 30px #ff174d;
+}
+.orbit.two:before{background:#65f7ff;box-shadow:0 0 15px #65f7ff}
+.orbit.three:before{background:#ff9abb}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit-center{
+ width:125px;
+ height:125px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:radial-gradient(circle,#54152d,#170a19);
+ border:1px solid #ff8bab;
+ box-shadow:0 0 30px #ff174d77;
+ font-size:48px;
+ z-index:2;
+}
 .terminal{
-  text-align:right;background:#050608;border:1px solid #ff174d66;
-  padding:20px;border-radius:15px;color:#ff739a;font-family:monospace;
-  line-height:2;min-height:150px;direction:rtl;
+ direction:rtl;
+ text-align:right;
+ background:#030305;
+ border:1px solid #ff174d99;
+ border-radius:16px;
+ padding:18px;
+ color:#ff91b8;
+ line-height:2.1;
+ box-shadow:inset 0 0 25px #ff174d13,0 0 18px #ff174d22;
+ overflow-wrap:anywhere;
+ min-height:130px;
 }
-input{
-  width:100%;padding:14px;border-radius:12px;border:1px solid #ff477066;
-  background:#0b0a10;color:white;font:inherit;text-align:center;margin:10px 0;
+.terminal .cyan{color:#65f7ff}
+.terminal .ok{color:#8cffb6}
+.terminal .warn{color:#ffd28b}
+.profile-photo{
+ width:min(100%,340px);
+ height:390px;
+ object-fit:contain;
+ background:#07050a;
+ border:1px solid #ff4770;
+ border-radius:20px;
+ display:block;
+ margin:20px auto;
+ box-shadow:0 0 30px #ff174d55;
 }
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.memory{
-  background:#19151e;border:1px solid #ff477044;border-radius:17px;
-  overflow:hidden;cursor:pointer;transition:.25s;
+.hack-screen{
+ position:fixed;
+ inset:0;
+ z-index:50;
+ display:none;
+ place-items:center;
+ padding:20px;
+ text-align:center;
+ background:#050308f7;
 }
-.memory:hover{transform:translateY(-4px);border-color:#ff4770}
-.memory img{width:100%;height:190px;object-fit:cover;background:#09090c;display:block}
-.memory .caption{padding:12px;text-align:center}
-.memory strong{color:#ff8bab}
-.memory p{font-size:12px;margin:5px 0}
-.reveal{display:none;padding:12px;color:#ffd2df;font-size:13px;line-height:1.9}
-.memory.open .reveal{display:block}
-.storyline{border-right:2px solid #ff4770;padding-right:20px;margin:20px 5px}
-.storyline article{position:relative;margin:22px 0}
-.storyline article:before{content:"♥";position:absolute;right:-29px;color:#ff4770}
-.big{font-size:22px;font-weight:900;color:#ff9ab7}
-footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
-@media(max-width:520px){
- .grid{grid-template-columns:1fr 1fr}
- .memory img{height:145px}
+.hack-screen.show{display:grid;animation:flash .45s}
+@keyframes flash{
+ 0%{background:#fff}
+ 15%{background:#ff174d}
+ 35%{background:#070008}
+ 55%{background:#ff174d}
+ 100%{background:#050308f7}
+}
+.hack-title{
+ color:#ff174d;
+ font-size:clamp(38px,10vw,70px);
+ font-weight:900;
+ text-shadow:0 0 10px white,0 0 25px #ff174d,0 0 60px #ff174d;
+ animation:glitch .18s infinite alternate;
+}
+@keyframes glitch{
+ from{transform:translateX(-2px) skewX(-1deg)}
+ to{transform:translateX(2px) skewX(1deg)}
+}
+.hack-sub{font-size:20px;text-shadow:0 0 18px #ff174d}
+.scanline{
+ position:fixed;
+ z-index:8;
+ left:0;
+ top:0;
+ width:100%;
+ height:3px;
+ pointer-events:none;
+ background:#ff4770;
+ box-shadow:0 0 18px #ff174d,0 0 35px #ff174d;
+ animation:scan 5s linear infinite;
+}
+@keyframes scan{to{top:100vh}}
+.storyline{
+ border-right:2px solid #ff4770;
+ padding-right:20px;
+ margin:25px 5px;
+}
+.storyline article{position:relative;margin:25px 0}
+.storyline article:before{
+ content:"♥";
+ position:absolute;
+ right:-29px;
+ color:#ff4770;
+ text-shadow:0 0 12px #ff174d;
+}
+.carousel-shell{
+ position:relative;
+ margin:20px 0;
+ padding:18px 5px;
+ border-radius:24px;
+ background:radial-gradient(ellipse,#3b142d66,transparent 70%);
+}
+.carousel-stage{
+ position:relative;
+ width:100%;
+ min-height:420px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+.carousel-card{
+ width:min(78%,380px);
+ position:absolute;
+ border:1px solid #ff729d99;
+ border-radius:23px;
+ background:linear-gradient(145deg,#271525,#0e0a12);
+ overflow:hidden;
+ box-shadow:0 0 30px #ff174d33;
+ transition:transform .55s,opacity .55s,filter .55s;
+ cursor:pointer;
+}
+.carousel-card img{
+ width:100%;
+ height:290px;
+ display:block;
+ object-fit:contain;
+ background:#07050a;
+}
+.carousel-card .photo-caption{
+ text-align:center;
+ padding:12px 13px 16px;
+}
+.carousel-card strong{color:#ff9fbe}
+.carousel-card p{font-size:12px;margin:5px 0}
+.carousel-card.prev{
+ transform:translateX(75%) scale(.75) rotateY(-18deg);
+ opacity:.42;
+ filter:blur(1px);
+}
+.carousel-card.next{
+ transform:translateX(-75%) scale(.75) rotateY(18deg);
+ opacity:.42;
+ filter:blur(1px);
+}
+.carousel-card.current{
+ transform:translateX(0) scale(1);
+ opacity:1;
+ z-index:3;
+}
+.carousel-card.hidden{opacity:0;pointer-events:none}
+.carousel-controls{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ margin-top:12px;
+}
+.arrow{
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ border:1px solid #ff729d;
+ background:#1b101d;
+ color:white;
+ font-size:22px;
+ box-shadow:0 0 15px #ff174d33;
+}
+.counter{font-size:12px;color:#ffb3ca;min-width:70px;text-align:center}
+.photo-detail{
+ display:none;
+ text-align:center;
+ color:#ffd2df;
+ padding:10px;
+ border-top:1px solid #ff477044;
+ line-height:1.9;
+ font-size:13px;
+}
+.carousel-card.expanded .photo-detail{display:block}
+.swipe-note{text-align:center;color:#bdaab9;font-size:11px}
+.game-option{
+ width:100%;
+ padding:14px;
+ margin:7px 0;
+ border:1px solid #ff477066;
+ border-radius:13px;
+ color:#fff;
+ background:#1a101c;
+ text-align:right;
+ transition:.2s;
+}
+.game-option:hover{background:#39142a;border-color:#ff8bab}
+.result{
+ min-height:55px;
+ margin-top:12px;
+ padding:13px;
+ border-radius:13px;
+ background:#ff174d13;
+ border:1px solid #ff477055;
+ color:#ffb7ce;
+ line-height:1.9;
+}
+.secret{
+ border:1px dashed #ff729d99;
+ border-radius:17px;
+ padding:18px;
+ background:#ff174d0b;
+ margin:15px 0;
+}
+.secret-content{display:none}
+.secret.open .secret-content{display:block;animation:pageIn .4s}
+.secret .btn{margin-top:10px}
+.song-disc{
+ width:190px;
+ aspect-ratio:1;
+ border-radius:50%;
+ margin:20px auto;
+ background:
+ radial-gradient(circle at center,#0b0710 0 13%,#ff91bb 14% 15%,#170b17 16% 20%,transparent 21%),
+ repeating-radial-gradient(circle,#30202f 0 3px,#0c080f 4px 7px);
+ border:5px solid #ff4770;
+ box-shadow:0 0 25px #ff174d66;
+ animation:spin 7s linear infinite;
+ position:relative;
+}
+.song-disc:after{
+ content:"";
+ position:absolute;
+ inset:42%;
+ border-radius:50%;
+ background:#ff174d;
+ box-shadow:0 0 15px #ff174d;
+}
+footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
+.toast{
+ position:fixed;
+ z-index:60;
+ bottom:20px;
+ left:50%;
+ transform:translate(-50%,20px);
+ opacity:0;
+ pointer-events:none;
+ padding:12px 18px;
+ border:1px solid #ff729d;
+ border-radius:13px;
+ background:#1a0b19;
+ color:#ffd8e5;
+ box-shadow:0 0 25px #ff174d44;
+ transition:.3s;
+ width:max-content;
+ max-width:90%;
+ text-align:center;
+ font-size:13px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:540px){
+ main{padding:15px 12px 45px}
  .panel{padding:17px}
+ .carousel-stage{min-height:370px}
+ .carousel-card img{height:245px}
+ .carousel-card{width:83%}
+ .carousel-card.prev{transform:translateX(87%) scale(.68)}
+ .carousel-card.next{transform:translateX(-87%) scale(.68)}
+ .profile-photo{height:320px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
+
 <body>
+<div id="particles"></div>
+<div class="scanline"></div>
+
+<div class="hack-screen" id="hackScreen">
+ <div>
+  <div class="hack-title">تم التهكير بنجاح!</div>
+  <p class="hack-sub">تم الاستيلاء على قلب جابر ❤️</p>
+  <div class="heart">💘</div>
+  <p>السبب: حلومة قمر جابر</p>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <main>
-  <div class="top">
-    <div class="logo">HLOOMAH.exe ❤️</div>
-    <div class="status">● ملف سري مفتوح</div>
+ <header class="topbar">
+  <div class="brand">حلومه قمر جابر 🤍🤍</div>
+  <div class="live"><i></i> ملف سري قيد التشغيل</div>
+ </header>
+
+ <div class="progress"><span id="progress"></span></div>
+
+<!-- الشاشة 1 -->
+<section class="page active center" id="p1">
+ <div class="eyebrow">ملف خاص للغاية • لا يفتح إلا بإذن حلومة</div>
+ <div class="orbit-wrap">
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+  <div class="orbit three"></div>
+  <div class="orbit-center">🤍</div>
+ </div>
+ <h1>حلومه قمر جابر</h1>
+ <p class="big">ومسعف قلب حلومه 🚑</p>
+ <div class="panel">
+  <p>تم العثور على ملف مشفّر باسم:</p>
+  <h2 class="glow">جابر يحيى جابر البارقي</h2>
+  <p class="small">هناك شخصان فقط داخل هذه الحكاية...</p>
+  <span class="tag">المسعف جابر</span>
+  <span class="tag">دلّوعة جابر</span>
+ </div>
+ <button class="btn" onclick="go(2);effects()">ابدأ التحقق 🔓</button>
+ <p class="small">تنبيه: الدخول قد يسبب ابتسامة غير مبررة 😂</p>
+</section>
+
+<!-- الشاشة 2 -->
+<section class="page center" id="p2">
+ <h2>التحقق الأول من الهوية</h2>
+ <div class="terminal">
+  &gt; جاري فحص صلاحية الدخول...<br>
+  &gt; تم العثور على ملف حلومة...<br>
+  &gt; سؤال الأمان الأول: من هي دلّوعة جابر؟
+ </div>
+ <div class="panel">
+  <div class="heart">💗</div>
+  <p class="big">اكتب: حلومه حقت جابر</p>
+  <input class="input" id="answer" placeholder="اكتب الإجابة هنا">
+  <button class="btn" onclick="firstVerify()">تحقق من الإجابة</button>
+  <div class="result" id="firstMsg">بانتظار الإجابة...</div>
+ </div>
+</section>
+
+<!-- الشاشة 3 -->
+<section class="page center" id="p3">
+ <h2>التحقق الثاني من الهوية</h2>
+ <div class="terminal">
+  &gt; تم قبول الإجابة الأولى...<br>
+  &gt; بقي التحقق من صاحب الملف...<br>
+  &gt; تم رصد مسعف القلب...<br>
+  &gt; مطلوب تأكيد الاسم.
+ </div>
+ <h1 class="glow">لحظة يا جابر 😏</h1>
+ <p class="big">اكتب اسمك يا جابر</p>
+ <input class="input" id="jaberName" placeholder="اكتب اسمك يا جابر">
+ <button class="btn" onclick="secondVerify()">تأكيد الهوية</button>
+ <div class="result" id="secondMsg">ننتظر صاحب الملف...</div>
+</section>
+
+<!-- الشاشة 4 -->
+<section class="page center" id="p4">
+ <div class="heart">💘</div>
+ <h1 class="glow">أهلًا يا جابر!</h1>
+ <div class="panel">
+  <h2>تم التهكير بنجاح</h2>
+  <p class="big">تم الاستيلاء على قلب جابر ❤️</p>
+  <p>تم فتح الملف السري: حلومة قمر جابر.</p>
+  <p>تم تعطيل وضع المكابرة مؤقتًا... 😂</p>
+ </div>
+ <div class="terminal" id="successTerminal">
+  <span class="ok">&gt; الهوية: مؤكدة</span><br>
+  <span class="ok">&gt; الملف: مفتوح</span><br>
+  <span class="cyan">&gt; المسعف: جابر</span><br>
+  <span class="warn">&gt; دلّوعة القلب: حلومة</span>
+ </div>
+ <button class="btn" onclick="go(5)">افتح ملف حلومة</button>
+</section>
+
+<!-- الشاشة 5 -->
+<section class="page" id="p5">
+ <h2 class="center">👑 صاحبة الملف السري</h2>
+ <div class="panel center">
+  <div class="orbit-wrap" style="width:210px">
+   <div class="orbit"></div>
+   <div class="orbit two"></div>
+   <div class="orbit-center">👑</div>
   </div>
-  <div class="progress"><span id="progress"></span></div>
+  <h1 class="glow">حلومه قمر جابر</h1>
+  <span class="tag">دلّوعة جابر</span>
+  <span class="tag">حبيبة جابر</span>
+  <span class="tag">قمره</span>
+  <span class="tag">حلومتُه</span>
+  <p>مو مجرد اسم في جهات الاتصال...</p>
+  <p class="big">هذه حلومة اللي لها حكاية خاصة مع جابر.</p>
+ </div>
+ <div class="panel center">
+  <h3>صاحب الحكاية ❤️</h3>
+  <img id="profilePhoto" class="profile-photo" alt="صورة جابر">
+  <h2>جابر يحيى جابر البارقي</h2>
+  <p>المهنة: مسعف قلب حلومة 🚑</p>
+  <p>تاريخ الميلاد: 11 / 4 / 1988</p>
+  <p>البرج: الحمل ♈</p>
+  <p class="small">تنبيه: العناد صفة مثبتة في هذا الملف 😂</p>
+ </div>
+ <div class="center"><button class="btn" onclick="go(6)">اكتشف بداية الحكاية</button></div>
+</section>
 
-  <section class="page active center" id="p1">
-    <div class="tag">ملف خاص للغاية</div>
-    <div class="heart">❤️</div>
-    <h1>حلومه قمر جابر</h1>
-    <p class="big">حبيبة جابر • دلّوعة جابر</p>
-    <div class="panel">
-      <p>تم العثور على ملف مشفّر باسم:</p>
-      <h2 class="glow">جابر يحيى جابر البارقي</h2>
-      <p class="small">يُرجى التحقق من هوية الشخص المصرّح له بالدخول.</p>
-    </div>
-    <button class="btn" onclick="go(2)">ابدأ التحقق 🔓</button>
-  </section>
+<!-- الشاشة 6 -->
+<section class="page" id="p6">
+ <h2 class="center">🚑 من هنا بدأت الحكاية</h2>
+ <p class="center">كل حكاية لها بداية... وبدايتكم ما كانت عادية.</p>
+ <div class="storyline">
+  <article>
+   <h3>أول الحكاية</h3>
+   <p>كان اللقاء في أجواء الإسعاف والطوارئ... ومن هناك بدأت حكاية ما كانت بالحسبان.</p>
+  </article>
+  <article>
+   <h3>باي حلومة 👋</h3>
+   <p>حلومة سوّت للمسعف باي بإيدها... والمسعف ضاعت علومه وداخ لما شاف الباي حق حلومة 😂</p>
+  </article>
+  <article>
+   <h3>حكاية خاصة ❤️</h3>
+   <p>بينهم لحظات مجنونة محد يعرفها ولا رح يحسها جابر مع أي بنت.</p>
+  </article>
+  <article>
+   <h3>الحقيقة الخطيرة 😏</h3>
+   <p>جابر يعشق حلومة... بس مشكلته عنيد ويكابر.</p>
+  </article>
+ </div>
+ <div class="panel center">
+  <p class="big">ولو يلف الكرة الأرضية كلها...</p>
+  <p>ما يلاقي بنت بمواصفات حلومته.</p>
+ </div>
+ <div class="center"><button class="btn" onclick="go(7)">افتح أرشيف الذكريات</button></div>
+</section>
 
-  <section class="page center" id="p2">
-    <h2>بوابة الدخول السرية</h2>
-    <div class="terminal" id="terminal">
-      > جاري فحص الهوية...<br>
-      > تم العثور على مسعف القلب ❤️<br>
-      > جاري تحميل ملف حلومة...
-    </div>
-    <p>اكتب اسم الدلع المصرّح له بالدخول 😉</p>
-    <input id="answer" placeholder="مين دلّوعة جابر؟">
-    <button class="btn" onclick="verify()">تحقق من الهوية</button>
-    <p class="small" id="verifyMsg"></p>
-  </section>
+<!-- الشاشة 7 -->
+<section class="page" id="p7">
+ <h2 class="center">🌀 أرشيف حلومة ومسعف قلبها</h2>
+ <p class="center small">الصور تتحرك وتتبدل... اضغط على الصورة لفتح تفاصيل الذكرى.</p>
 
-  <section class="page center" id="p3">
-    <div class="heart">💘</div>
-    <h1>تم الدخول بنجاح!</h1>
-    <h2>أهلًا يا جابر...</h2>
-    <div class="panel">
-      <p>تم فتح الملف السري بنجاح.</p>
-      <p class="big">المحتوى: حلومة قمر جابر</p>
-      <p>الصفة الرسمية: حبيبة جابر ودلّوعته ❤️</p>
-    </div>
-    <button class="btn" onclick="go(4)">افتح ملف حلومة</button>
-  </section>
+ <div class="carousel-shell">
+  <div class="carousel-stage" id="carouselStage"></div>
+  <div class="carousel-controls">
+   <button class="arrow" onclick="movePhoto(-1)" aria-label="الصورة السابقة">❯</button>
+   <span class="counter" id="photoCounter">1 / 10</span>
+   <button class="arrow" onclick="movePhoto(1)" aria-label="الصورة التالية">❮</button>
+  </div>
+  <p class="swipe-note">اسحب الصور يمينًا ويسارًا أو استخدم الأسهم ✨</p>
+ </div>
 
-  <section class="page" id="p4">
-    <h2 class="center">👑 صاحبة الملف السري</h2>
-    <div class="panel center">
-      <h1 class="glow">حلومه قمر جابر</h1>
-      <div class="tag">دلّوعة جابر</div>
-      <div class="tag">حبيبة جابر</div>
-      <div class="tag">قمره</div>
-      <div class="tag">حلومتُه</div>
-      <p>مو مجرد اسم في جهات الاتصال...</p>
-      <p class="big">هذه حلومة اللي لها حكاية خاصة مع جابر.</p>
-    </div>
-    <div class="panel">
-      <h3>معلومات المسعف ❤️</h3>
-      <p>الاسم: جابر يحيى جابر البارقي</p>
-      <p>المهنة: مسعف قلب حلومة 🚑</p>
-      <p>تاريخ الميلاد: 11 / 4 / 1988</p>
-      <p>البرج: الحمل ♈</p>
-      <p class="small">تنبيه: العناد صفة مثبتة في هذا الملف 😂</p>
-    </div>
-    <div class="center"><button class="btn" onclick="go(5)">التالي</button></div>
-  </section>
+ <div class="panel center">
+  <p class="big">كل صورة لها حكاية...</p>
+  <p>وكل حكاية لها مكان في أرشيف حلومة 🤍</p>
+ </div>
+ <div class="center">
+  <button class="btn" onclick="go(8)">التالي: لفات السيارة 🚘</button>
+ </div>
+</section>
 
-  <section class="page" id="p5">
-    <h2 class="center">📂 بداية الحكاية</h2>
-    <p class="center">كل حكاية لها بداية... وبدايتكم ما كانت عادية.</p>
-    <div class="storyline">
-      <article>
-        <h3>🚑 أول الحكاية</h3>
-        <p>كان اللقاء في أجواء الإسعاف والطوارئ... ومن هناك بدأت حكاية ما كانت بالحسبان.</p>
-      </article>
-      <article>
-        <h3>👋 باي حلومة</h3>
-        <p>حلومة سوّت للمسعف باي بإيدها... والمسعف ضاعت علومه وداخ لما شاف الباي حق حلومة 😂</p>
-      </article>
-      <article>
-        <h3>❤️ حكاية خاصة</h3>
-        <p>بينهم لحظات مجنونة محد يعرفها ولا رح يحسها جابر مع أي بنت.</p>
-      </article>
-      <article>
-        <h3>😏 الحقيقة</h3>
-        <p>جابر يعشق حلومة... بس مشكلته عنيد ويكابر.</p>
-      </article>
-    </div>
-    <div class="center"><button class="btn" onclick="go(6)">افتح الأرشيف</button></div>
-  </section>
+<!-- الشاشة 8 -->
+<section class="page center" id="p8">
+ <h2>🚘 أرشيف لفات السيارة</h2>
+ <div class="orbit-wrap">
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+  <div class="orbit-center">🚘</div>
+ </div>
+ <div class="panel">
+  <h2 class="glow">لفات حلومة ومسعف قلبها</h2>
+  <p>فيه مشاوير تمر وتنتهي...</p>
+  <p>وفيه مشاوير تظل في الذاكرة، حتى لو كانت مجرد لفة بالسيارة.</p>
+  <p class="big">السيارة تعرف سوالف أكثر مننا 😂</p>
+ </div>
+ <div class="panel">
+  <h3>ملف الذكريات المتحركة</h3>
+  <p>ضحك وسوالف ولفّات، وأوقات يصير فيها الطريق نفسه ذكرى.</p>
+  <p>وحلومة؟ تحب تتأمل جابر وتسرق النظرات وهي معه ❤️</p>
+ </div>
+ <button class="btn" onclick="go(9)">افتح ملف جابر أبو عصير 🧃</button>
+</section>
 
-  <section class="page" id="p6">
-    <h2 class="center">🗂️ أرشيف حلومة ومسعف قلبها</h2>
-    <p class="center small">اضغط على كل ذكرى... بعض الملفات تخبّي كلامًا خاصًا 😉</p>
-    <div class="grid" id="gallery"></div>
-    <div class="center"><button class="btn" onclick="go(7)">تابع المفاجأة</button></div>
-  </section>
+<!-- الشاشة 9 -->
+<section class="page" id="p9">
+ <h2 class="center">🧃 ملف جابر أبو عصير</h2>
+ <div class="panel center">
+  <div class="heart">😂</div>
+  <h1 class="glow">جابر أبو عصير</h1>
+  <p class="big">الإنسان اللي ضحكه مع حلومة ما ينتهي!</p>
+  <p>جابر عنده مواهب غريبة، ومواقف تضحك، وشخصيات متعددة حسب المود.</p>
+ </div>
+ <div class="panel">
+  <h3>الشخصيات المرصودة داخل النظام:</h3>
+  <p>🧃 جابر أبو عصير: صاحب القرارات المنعشة.</p>
+  <p>😎 جابر الصاحي: النسخة الرسمية.</p>
+  <p>😏 جابر العنيد: يكابر حتى لو الدليل قدامه.</p>
+  <p>🕵️ جابر الغامض: ملف يحتاج تحقيق.</p>
+  <p>❤️ مسعف قلب حلومة: الوظيفة الأهم.</p>
+ </div>
 
-  <section class="page" id="p7">
-    <h2 class="center">⚠️ تقرير الاختراق العاطفي</h2>
-    <div class="terminal">
-      > تم رصد حالة غير طبيعية...<br>
-      > الهدف: جابر<br>
-      > سبب الخلل: حلومة<br>
-      > مستوى التأثير: خطير جدًا<br>
-      > مقاومة العناد: فشلت<br>
-      > حالة القلب: ❤️ تم الاستيلاء عليه
-    </div>
-    <div class="panel center">
-      <h1 class="glow">تم تهكير قلب جابر بنجاح!</h1>
-      <p class="big">وصار يعشق حلومة ❤️</p>
-      <p>كان يحسب نفسه صعب الاختراق... لين مرّت عليه حلومة.</p>
-      <p>ولو يلف الكرة الأرضية كلها ما يلاقي بنت بمواصفات حلومته.</p>
-    </div>
-    <div class="center"><button class="btn" onclick="go(8)">كشف الأدلة 😂</button></div>
-  </section>
+ <div class="panel">
+  <h3>اختبار جابر السريع 😂</h3>
+  <p>وش أكثر شيء يميز جابر؟</p>
+  <button class="game-option" onclick="quizAnswer(0)">أ) هدوءه واتزانه طول الوقت</button>
+  <button class="game-option" onclick="quizAnswer(1)">ب) أبو عصير ومواهبه العجيبة</button>
+  <button class="game-option" onclick="quizAnswer(2)">ج) عناده ومكابرته</button>
+  <div class="result" id="quizResult">اختار يا جابر... نشوف إذا تعرف نفسك 😂</div>
+ </div>
 
-  <section class="page" id="p8">
-    <h2 class="center">😂 الأدلة والملفات الخطيرة</h2>
-    <div class="panel">
-      <h3>الدليل رقم 1</h3>
-      <p>جابر أبو عصير: يظهر وقت المزح فقط 🧃</p>
-    </div>
-    <div class="panel">
-      <h3>الدليل رقم 2</h3>
-      <p>جابر الصاحي: النسخة الأصلية من المسعف المحترم 😎</p>
-    </div>
-    <div class="panel">
-      <h3>الدليل رقم 3</h3>
-      <p>جابر العنيد: يقدر يكابر على أي شيء... إلا حلومة؟ نحتاج نحقق أكثر 😂</p>
-    </div>
-    <div class="panel">
-      <h3>الدليل رقم 4</h3>
-      <p>جابر الغامض: عنده أسرار أكثر من ملفات النظام.</p>
-    </div>
-    <div class="panel center">
-      <h2>مهمة المسعف 🚑</h2>
-      <p>المسعف في حياته ينقذ الناس...</p>
-      <p class="big">بس قلبه يحتاج إنقاذ من حلومة ❤️</p>
-    </div>
-    <div class="center"><button class="btn" onclick="go(9)">آخر مفاجأة</button></div>
-  </section>
+ <div class="center"><button class="btn" onclick="go(10)">افتح رسالة حلومة 🤍</button></div>
+</section>
 
-  <section class="page center" id="p9">
-    <div class="heart">❤️</div>
-    <h1>إلى مسعف قلب حلومة</h1>
-    <div class="panel">
-      <p class="big">يا جابر...</p>
-      <p>مهما كثرت ألقابك، ومهما حاولت تكابر...</p>
-      <p>فيه حلومة لها أرشيف خاص فيك، وذكريات ما تشبه أحد.</p>
-      <p class="big">أنت مسعف قلبها... وهي دلّوعة جابر وحبيبته.</p>
-      <h2 class="glow">حلومه قمر جابر ❤️</h2>
-    </div>
-    <button class="btn" onclick="playSong()">🎵 شغّل أغنية المفاجأة</button>
-    <p class="small" id="songMsg">أغنية: أعوف الدنيا – محمد السالم</p>
-    <button class="btn secondary" onclick="go(1)">إعادة الجولة من البداية</button>
-  </section>
+<!-- الشاشة 10 -->
+<section class="page" id="p10">
+ <h2 class="center">💌 رسالة من حلومة</h2>
+ <div class="panel center">
+  <div class="heart">🤍</div>
+  <h2 class="glow">إلى مسعف قلب حلومة</h2>
+  <p class="big">يا جابر...</p>
+  <p>حلومة تعشق جابر، وتحب تضحك معه، وتسمع صوته، وتتأمله، وتعيش معه تفاصيل اللحظات الحلوة.</p>
+  <p>تحب غناه لها، وتحب لما يشاركها أغنية، وتحس إن بعض الأغاني صارت مرتبطة بذكرياتهم.</p>
+  <p>تحب لفاتهم بالسيارة، وسوالفهم، والضحك اللي ما ينتهي مع جابر أبو عصير 😂</p>
+  <p class="big">أنت مسعف قلبها... وهي دلّوعة جابر وحبيبته.</p>
+  <h1 class="glow">حلومه قمر جابر 🤍🤍</h1>
+ </div>
 
-  <footer>ملف حلومة السري © 2026 • صُنع بحب ❤️</footer>
+ <div class="secret" id="secret1">
+  <div class="center">
+   <h3>🔐 رسالة مخفية لجابر</h3>
+   <button class="btn" onclick="openSecret('secret1')">افتح الرسالة السرية</button>
+  </div>
+  <div class="secret-content center">
+   <p class="big">يا جابر يا حلو...</p>
+   <p>ترى حلومة تحب تتأملك وتسمع صوتك، وتحب غناك لها، وتحب كل مرة تضحكون فيها سوا.</p>
+   <p>وحتى لو تكابر... ترى ملفك مكشوف عند حلومة 😂❤️</p>
+  </div>
+ </div>
+
+ <div class="center">
+  <button class="btn" onclick="go(11)">اسمع الأغنية اللي لها ذكريات 🎵</button>
+ </div>
+</section>
+
+<!-- الشاشة 11 -->
+<section class="page center" id="p11">
+ <h2>🎵 أغنية لها ذكريات بين حلومة وجابر</h2>
+ <div class="song-disc"></div>
+ <div class="panel">
+  <p class="big">أعوف الدنيا</p>
+  <h2>محمد السالم</h2>
+  <p>بعض الأغاني ما تكون مجرد أغنية...</p>
+  <p>تصير مرتبطة بذكرى، وصوت، وشخص، ولحظة ما تنسى.</p>
+  <p class="small">اضغط للاستماع عبر يوتيوب.</p>
+  <button class="btn" onclick="playSong()">افتح الأغنية 🎵</button>
+ </div>
+ <div class="panel">
+  <h3>والآن سؤال أخير يا جابر 😈</h3>
+  <p>مين دلّوعة قلبك؟</p>
+  <input class="input" id="lastAnswer" placeholder="اكتب اسمها هنا">
+  <button class="btn" onclick="lastQuestion()">إرسال الإجابة</button>
+  <div class="result" id="lastResult">بانتظار اعتراف المسعف 😂</div>
+ </div>
+ <button class="btn secondary" onclick="go(12)">شوف الخاتمة 🤍</button>
+</section>
+
+<!-- الشاشة 12 -->
+<section class="page center" id="p12">
+ <div class="orbit-wrap">
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+  <div class="orbit three"></div>
+  <div class="orbit-center">❤️</div>
+ </div>
+ <h1 class="glow">تم اعتماد جابر رسميًا</h1>
+ <div class="panel">
+  <p class="big">مسعف قلب حلومة 🚑</p>
+  <p>ودلّوعة جابر هي حلومة.</p>
+  <p>والضحك مع جابر أبو عصير مستمر...</p>
+  <p>والذكريات لها أرشيف ما يخلص.</p>
+  <h1>حلومه قمر جابر 🤍🤍</h1>
+ </div>
+ <button class="btn" onclick="go(7)">ارجع للأرشيف الجميل 📸</button>
+ <button class="btn secondary" onclick="go(1)">ارجع لبوابة الدخول 🔐</button>
+</section>
+
+<footer>
+ ملف حلومة السري • مسعف قلب حلومة • 2026 🤍
+</footer>
 </main>
 
 <script>
-const pages = [...document.querySelectorAll('.page')];
+/* إنشاء النجوم المتحركة */
+const particleRoot=document.getElementById('particles');
+for(let i=0;i<42;i++){
+ const s=document.createElement('i');
+ s.className='spark';
+ s.style.left=Math.random()*100+'%';
+ s.style.animationDelay=(Math.random()*9)+'s';
+ s.style.animationDuration=(5+Math.random()*8)+'s';
+ s.style.opacity=Math.random();
+ particleRoot.appendChild(s);
+}
+
+/* تنبيه صغير */
+let toastTimer;
+function toast(message){
+ const el=document.getElementById('toast');
+ el.textContent=message;
+ el.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+/* صوت إلكتروني من المتصفح بعد ضغط المستخدم */
+function beepSequence(notes=[660,880,990]){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  const ctx=new AC();
+  if(ctx.state==='suspended')ctx.resume();
+  notes.forEach((hz,i)=>{
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   const start=ctx.currentTime+i*.13;
+   osc.type='sine';
+   osc.frequency.value=hz;
+   gain.gain.setValueAtTime(.0001,start);
+   gain.gain.exponentialRampToValueAtTime(.10,start+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+   osc.start(start);
+   osc.stop(start+.2);
+  });
+ }catch(e){}
+}
+function effects(){
+ beepSequence();
+ try{
+  if(navigator.vibrate)navigator.vibrate([120,60,180,60,240]);
+ }catch(e){}
+}
 function go(n){
-  pages.forEach(p=>p.classList.remove('active'));
-  document.getElementById('p'+n).classList.add('active');
-  document.getElementById('progress').style.width=(n/9*100)+'%';
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(n===3) vibrate();
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const target=document.getElementById('p'+n);
+ if(target)target.classList.add('active');
+ document.getElementById('progress').style.width=(n/12*100)+'%';
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(n===7)renderCarousel();
+ effects();
 }
-function vibrate(){
-  try{if(navigator.vibrate)navigator.vibrate([100,60,150]);}catch(e){}
+
+/* التحقق الأول */
+function normalize(s){
+ return s.trim().replace(/\s+/g,' ').toLowerCase();
 }
-function verify(){
-  const v=document.getElementById('answer').value.trim();
-  if(!v){document.getElementById('verifyMsg').textContent='اكتب اسم الدلع أولًا 😉';return;}
-  document.getElementById('terminal').innerHTML += '<br>> تم إدخال الاسم...<br>> تم قبول الدخول ❤️';
-  document.getElementById('verifyMsg').textContent='تم التحقق بنجاح!';
-  vibrate();
-  setTimeout(()=>go(3),900);
-}
-const memories=[
- {names:['العلاج'],title:'المسعف في مهمة إنقاذ حلومة 🚑',desc:'صورة أثناء العلاج... حتى في الذكريات، المسعف له بصمته.'},
- {names:['ايام الشباب','أيام الشباب'],title:'جابر قبل ما تهكره حلومة 😂',desc:'كان يحسب نفسه صعب الاختراق... شوفوا كيف كانت الأمور قبل ظهور حلومة.'},
- {names:['طرف صورتنا'],title:'طرف من حكايتنا ❤️',desc:'تفاصيل صغيرة... بس معناها كبير عند حلومة.'},
- {names:['صورتنا اردن'],title:'ذكريات الأردن 🇯🇴',desc:'مكان وذكرى لها حكاية خاصة.'},
- {names:['صورتنا بنفس اللبس'],title:'نفس الستايل ❤️',desc:'حتى الستايل جمعنا.'},
- {names:['صوره يدنا'],title:'يدين حلومة وجابر بالعيد',desc:'لقطة صغيرة وذكرى كبيرة.'},
- {names:['سياره حضن'],title:'ذكرى السيارة ❤️',desc:'من الذكريات اللي ما تنسى.'},
- {names:['من ورا'],title:'مغامرات جريئة مع مسعف قلبي',desc:'أرشيف حلومة الخاص... ممنوع العبث 😂'},
- {names:['جابر1','جابر2','1 جابر','2 جابر'],title:'المسعف صاحب الحكاية',desc:'مسعف قلب حلومة... والملف يتكلم عنه.'}
-];
-function makeCandidates(names){
- const extensions=['','.jpg','.jpeg','.png','.webp'];
- return names.flatMap(n=>extensions.map(e=>n+e));
-}
-function addMemory(item){
- const card=document.createElement('div');
- card.className='memory';
- const img=document.createElement('img');
- const candidates=makeCandidates(item.names);
- let i=0;
- function next(){
-   if(i>=candidates.length){img.style.display='none';return;}
-   img.src=encodeURI(candidates[i++]);
+function firstVerify(){
+ const val=normalize(document.getElementById('answer').value);
+ const msg=document.getElementById('firstMsg');
+ const accepted=['حلومه حقت جابر','حلومة حقت جابر','حلومه','حلومة'];
+ if(!val){
+  msg.textContent='يا جابر ركّز 😂 اكتب حلومه حقت جابر!';
+  effects();
+  return;
  }
- img.onerror=next;
- next();
- const caption=document.createElement('div');
- caption.className='caption';
- caption.innerHTML='<strong>'+item.title+'</strong><p>اضغط لفتح الذكرى</p>';
- const reveal=document.createElement('div');
- reveal.className='reveal';
- reveal.textContent=item.desc;
- card.append(img,caption,reveal);
- card.onclick=()=>{card.classList.toggle('open');vibrate();};
- document.getElementById('gallery').appendChild(card);
+ if(!accepted.includes(val)){
+  msg.textContent='خطأ يا أبو عصير 🧃 واضح إنك محتاج عصير قبل التحقق!';
+  effects();
+  return;
+ }
+ msg.textContent='تم قبول الإجابة الأولى 🤍';
+ effects();
+ setTimeout(()=>go(3),650);
 }
-memories.forEach(addMemory);
+
+/* التحقق الثاني */
+function secondVerify(){
+ const field=document.getElementById('jaberName');
+ const val=field.value.trim();
+ const msg=document.getElementById('secondMsg');
+ if(!val){
+  msg.textContent='واضح كلامي! اكتب اسمك يا جابر 😂';
+  field.focus();
+  effects();
+  return;
+ }
+ msg.textContent='جاري مطابقة هوية صاحب الملف...';
+ effects();
+ setTimeout(()=>{
+  const screen=document.getElementById('hackScreen');
+  screen.classList.add('show');
+  beepSequence([300,700,1000,500,1200]);
+  try{if(navigator.vibrate)navigator.vibrate([200,80,200,80,400]);}catch(e){}
+  setTimeout(()=>{
+   screen.classList.remove('show');
+   go(4);
+   toast('تم تهكير قلب جابر بنجاح ❤️');
+  },2400);
+ },650);
+}
+
+/* الصور بأسماء GitHub الفعلية */
+const photoData=[
+ {
+  file:'العلاج.jpeg',
+  title:'المسعف في مهمة إنقاذ حلومة 🚑',
+  detail:'صورة أثناء العلاج... حتى في الذكريات، المسعف له بصمته.'
+ },
+ {
+  file:'ايام الشباب.jpeg',
+  title:'جابر قبل ما تهكره حلومة 😂',
+  detail:'كان يحسب نفسه صعب الاختراق... شوفوا كيف كانت الأمور قبل ظهور حلومة.'
+ },
+ {
+  file:'طرف صورتنا.jpeg',
+  title:'طرف من حكايتنا ❤️',
+  detail:'تفاصيل صغيرة... بس معناها كبير عند حلومة.'
+ },
+ {
+  file:'صورتنا اردن.jpeg',
+  title:'ذكريات الأردن 🇯🇴',
+  detail:'مكان وذكرى لها حكاية خاصة.'
+ },
+ {
+  file:'صورتنا بنفس اللبس.jpeg',
+  title:'نفس الستايل ❤️',
+  detail:'حتى الستايل جمعنا.'
+ },
+ {
+  file:'صورتنا حضن.jpeg',
+  title:'ذكرى حضن ❤️',
+  detail:'من الذكريات اللي ما تنسى.'
+ },
+ {
+  file:'صوره ظهرنا حضن.jpeg',
+  title:'مغامرات حلومة ومسعف قلبها',
+  detail:'أرشيف حلومة الخاص... ممنوع العبث 😂'
+ },
+ {
+  file:'صوره يدنا.jpeg',
+  title:'يدين حلومة وجابر بالعيد',
+  detail:'لقطة صغيرة وذكرى كبيرة.'
+ },
+ {
+  file:'صوره جاب.jpeg',
+  title:'المسعف صاحب الحكاية',
+  detail:'مسعف قلب حلومة... والملف يتكلم عنه.'
+ },
+ {
+  file:'صوره جابب.jpeg',
+  title:'جابر قبل وبعد التهكير 😈',
+  detail:'تم رصد المسعف في الأرشيف.'
+ }
+];
+
+function photoURL(filename){
+ return encodeURI(filename);
+}
+function loadPhoto(img,filename){
+ img.src=photoURL(filename);
+ img.onerror=()=>{
+  img.onerror=null;
+  img.alt='الصورة غير موجودة: '+filename;
+  img.style.display='none';
+  const note=document.createElement('div');
+  note.className='small';
+  note.textContent='تعذر تحميل الصورة: '+filename;
+  img.parentElement.appendChild(note);
+ };
+}
+
+/* معرض الصور المتحرك */
+let photoIndex=0;
+let carouselBuilt=false;
+let startTouchX=null;
+function renderCarousel(){
+ if(carouselBuilt)return;
+ const stage=document.getElementById('carouselStage');
+ photoData.forEach((item,i)=>{
+  const card=document.createElement('article');
+  card.className='carousel-card';
+  card.dataset.index=i;
+  const img=document.createElement('img');
+  img.alt=item.title;
+  loadPhoto(img,item.file);
+  const cap=document.createElement('div');
+  cap.className='photo-caption';
+  const title=document.createElement('strong');
+  title.textContent=item.title;
+  const hint=document.createElement('p');
+  hint.textContent='اضغط لقراءة الذكرى';
+  const detail=document.createElement('div');
+  detail.className='photo-detail';
+  detail.textContent=item.detail;
+  cap.append(title,hint);
+  card.append(img,cap,detail);
+  card.addEventListener('click',()=>{
+   if(card.classList.contains('current')){
+    card.classList.toggle('expanded');
+    effects();
+   }else{
+    photoIndex=i;
+    updateCarousel();
+   }
+  });
+  stage.appendChild(card);
+ });
+ carouselBuilt=true;
+ updateCarousel();
+}
+function updateCarousel(){
+ const cards=[...document.querySelectorAll('.carousel-card')];
+ cards.forEach((card,i)=>{
+  card.classList.remove('prev','next','current','hidden');
+  card.classList.remove('expanded');
+  if(i===photoIndex)card.classList.add('current');
+  else if(i===(photoIndex-1+cards.length)%cards.length)card.classList.add('prev');
+  else if(i===(photoIndex+1)%cards.length)card.classList.add('next');
+  else card.classList.add('hidden');
+ });
+ document.getElementById('photoCounter').textContent=(photoIndex+1)+' / '+photoData.length;
+}
+function movePhoto(direction){
+ photoIndex=(photoIndex+direction+photoData.length)%photoData.length;
+ updateCarousel();
+ effects();
+}
+const stage=document.getElementById('carouselStage');
+stage.addEventListener('touchstart',e=>{
+ startTouchX=e.changedTouches[0].screenX;
+},{passive:true});
+stage.addEventListener('touchend',e=>{
+ if(startTouchX===null)return;
+ const dx=e.changedTouches[0].screenX-startTouchX;
+ if(Math.abs(dx)>45)movePhoto(dx>0?-1:1);
+ startTouchX=null;
+},{passive:true});
+
+/* صورة جابر الشخصية */
+loadPhoto(document.getElementById('profilePhoto'),'صوره جاب.jpeg');
+
+/* لعبة جابر أبو عصير */
+function quizAnswer(choice){
+ const result=document.getElementById('quizResult');
+ if(choice===1){
+  result.textContent='تم تأكيد الهوية 😂 جابر أبو عصير صاحب المواهب العجيبة!';
+ }else if(choice===2){
+  result.textContent='إجابة صحيحة جزئيًا... العناد عنده نظام تشغيل مستقل 😂';
+ }else{
+  result.textContent='هههههه يا جابر لا تكذب على النظام، عندنا أرشيف كامل!';
+ }
+ effects();
+}
+
+/* الرسالة المخفية */
+function openSecret(id){
+ const el=document.getElementById(id);
+ el.classList.toggle('open');
+ effects();
+}
+
+/* الأغنية */
 function playSong(){
- const q=encodeURIComponent('محمد السالم اعوف الدنيا');
- window.open('https://www.youtube.com/results?search_query='+q,'_blank');
- document.getElementById('songMsg').textContent='فتحنا لك البحث عن الأغنية 🎵';
+ effects();
+ const url='https://www.youtube.com/results?search_query='+encodeURIComponent('محمد السالم اعوف الدنيا');
+ window.open(url,'_blank','noopener');
+ toast('فتحنا لك البحث عن الأغنية 🎵');
 }
+
+/* السؤال الأخير */
+function lastQuestion(){
+ const val=normalize(document.getElementById('lastAnswer').value);
+ const result=document.getElementById('lastResult');
+ if(!val){
+  result.textContent='واضح كلامي يا جابر! اكتب اسمها 😂';
+  effects();
+  return;
+ }
+ if(val.includes('حلوم')){
+  result.textContent='إجابة صحيحة يا مسعف! دلّوعة جابر هي حلومة 🤍🤍';
+  effects();
+  return;
+ }
+ result.textContent='يا جابر لا تحاول تغيّر الملف 😂 جرّب مرة ثانية!';
+ effects();
+}
+
+/* دعم زر Enter في حقول التحقق */
+document.getElementById('answer').addEventListener('keydown',e=>{
+ if(e.key==='Enter')firstVerify();
+});
+document.getElementById('jaberName').addEventListener('keydown',e=>{
+ if(e.key==='Enter')secondVerify();
+});
+document.getElementById('lastAnswer').addEventListener('keydown',e=>{
+ if(e.key==='Enter')lastQuestion();
+});
+
+/* جهّز المعرض مبكرًا */
+renderCarousel();
 </script>
 </body>
 </html>
