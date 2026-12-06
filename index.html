@@ -83,7 +83,7 @@ p{line-height:2;color:#eee}
 .terminal{direction:rtl;text-align:right;background:#030305;border:1px solid #ff174d99;border-radius:16px;padding:18px;color:#ff91b8;line-height:2.1;box-shadow:inset 0 0 25px #ff174d13,0 0 18px #ff174d22;overflow-wrap:anywhere;min-height:130px}
 .terminal .cyan{color:#65f7ff}.terminal .ok{color:#8cffb6}.terminal .warn{color:#ffd28b}
 .profile-photo{width:min(100%,340px);height:390px;object-fit:contain;background:#07050a;border:1px solid #ff4770;border-radius:20px;display:block;margin:20px auto;box-shadow:0 0 30px #ff174d55}
-.hack-screen{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;text-align:center;background:#050308f7}
+.hack-screen{position:fixed;inset:0;z-index:150;display:none;place-items:center;padding:20px;text-align:center;background:#050308f7}
 .hack-screen.show{display:grid;animation:flash .45s}
 @keyframes flash{0%{background:#fff}15%{background:#ff174d}35%{background:#070008}55%{background:#ff174d}100%{background:#050308f7}}
 .hack-title{color:#ff174d;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 10px white,0 0 25px #ff174d,0 0 60px #ff174d;animation:glitch .18s infinite alternate}
@@ -119,19 +119,19 @@ p{line-height:2;color:#eee}
 .song-disc{width:190px;aspect-ratio:1;border-radius:50%;margin:20px auto;background:radial-gradient(circle at center,#0b0710 0 13%,#ff91bb 14% 15%,#170b17 16% 20%,transparent 21%),repeating-radial-gradient(circle,#30202f 0 3px,#0c080f 4px 7px);border:5px solid #ff4770;box-shadow:0 0 25px #ff174d66;animation:spin 7s linear infinite;position:relative}
 .song-disc:after{content:"";position:absolute;inset:42%;border-radius:50%;background:#ff174d;box-shadow:0 0 15px #ff174d}
 footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
-.toast{position:fixed;z-index:90;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
+.toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* الإضافات الجديدة: شاشة التحذير والملفات السرية */
+/* شاشة التحذير */
 .warning-screen{
- position:fixed;inset:0;z-index:120;display:grid;place-items:center;
+ position:fixed;inset:0;z-index:200;display:grid;place-items:center;
  padding:20px;background:radial-gradient(circle,#321020,#050308 72%);
  text-align:center;
 }
 .warning-screen.hide{display:none}
 .warning-box{
  width:min(100%,570px);padding:28px 20px;border:1px solid #ff174d;
- border-radius:25px;background:#100711;box-shadow:0 0 35px #ff174d66, inset 0 0 30px #ff174d13;
+ border-radius:25px;background:#100711;box-shadow:0 0 35px #ff174d66,inset 0 0 30px #ff174d13;
  animation:warningPulse 1.8s infinite alternate;
 }
 @keyframes warningPulse{to{box-shadow:0 0 55px #ff174d99,inset 0 0 40px #ff174d25}}
@@ -139,6 +139,13 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .warning-title{font-size:clamp(32px,8vw,54px);font-weight:900;color:#ff315e;text-shadow:0 0 12px #ff174d,0 0 35px #ff174d}
 .warning-line{color:#ffb7ca;font-weight:800;font-size:17px;line-height:2}
 .warning-small{font-size:11px;color:#a992a3;line-height:1.9}
+.intro-hack{
+ position:fixed;inset:0;z-index:180;display:none;place-items:center;
+ padding:20px;background:#050308;text-align:center;
+}
+.intro-hack.show{display:grid}
+.intro-hack .terminal{max-width:570px;margin:20px auto}
+.intro-hack .hack-title{font-size:clamp(32px,9vw,58px)}
 .extra-launcher{
  position:fixed;z-index:30;left:12px;bottom:14px;
  border:1px solid #65f7ff;border-radius:30px;padding:10px 15px;
@@ -177,6 +184,18 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .extra-card .orbit.two{inset:10px}
 .extra-card .orbit.three{inset:20px}
 .extra-card .orbit:before{width:7px;height:7px}
+.reveal-story{
+ display:none;margin-top:16px;padding:18px;border-radius:17px;
+ border:1px solid #65f7ff88;background:linear-gradient(140deg,#0d2730,#130d19);
+ animation:pageIn .5s;
+}
+.reveal-story.open{display:block}
+.reveal-story h3{color:#65f7ff}
+.reveal-button{
+ width:100%;padding:15px;border-radius:14px;border:1px solid #65f7ff;
+ color:#d9fdff;background:linear-gradient(100deg,#0b4853,#17172c);
+ font-weight:900;box-shadow:0 0 20px #65f7ff33;
+}
 .extra-footer{text-align:center;color:#a88c9e;font-size:11px;margin:28px 0}
 @media(max-width:540px){
  main{padding:15px 12px 45px}.panel{padding:17px}
@@ -197,23 +216,39 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <div id="particles"></div>
 <div class="scanline"></div>
 
-<!-- شاشة التحذير الجديدة -->
+<!-- أول ما يفتح الرابط تظهر شاشة التحذير -->
 <div class="warning-screen" id="warningScreen">
  <div class="warning-box">
   <div class="warning-icon">⚠️</div>
-  <div class="warning-title">تم اختراق جهازك!</div>
-  <p class="warning-line">انتبه... تم تهكير جوالك والوصول لكل الملفات!</p>
+  <div class="warning-title">انتبه يا جابر!</div>
+  <p class="warning-line">تم رصد محاولة تهكير جوالك والوصول إلى ملفاتك!</p>
   <div class="terminal" style="text-align:right">
    <span class="warn">&gt; تم اكتشاف جهاز جابر...</span><br>
    <span class="ok">&gt; جاري فحص الملفات الوهمية...</span><br>
-   <span class="cyan">&gt; تم العثور على صور وذكريات خطيرة...</span><br>
+   <span class="cyan">&gt; تم العثور على أرشيف غريب...</span><br>
    <span class="warn">&gt; المسؤول عن العملية: حلومة 😈</span>
   </div>
-  <p class="warning-small">تحذير تمثيلي داخل الموقع فقط — لا يتم الوصول إلى ملفات الجهاز أو اختراقه فعلًا.</p>
-  <button class="btn" onclick="dismissWarning()">تابع إذا تجرؤ 😈</button>
+  <p class="warning-small">هذا مشهد تمثيلي داخل الموقع فقط، ولا يتم اختراق الجهاز أو الوصول إلى ملفاته الحقيقية.</p>
+  <button class="btn" onclick="startIntroHack()">تابع إذا تجرؤ 😈</button>
  </div>
 </div>
 
+<!-- مشهد التهكير الأول بعد التحذير مباشرة -->
+<div class="intro-hack" id="introHack">
+ <div>
+  <div class="hack-title">جاري التهكير...</div>
+  <div class="heart">💘</div>
+  <div class="terminal" id="introTerminal">
+   <span class="warn">&gt; بدء الاتصال...</span><br>
+   <span class="cyan">&gt; جاري فتح الأرشيف...</span><br>
+   <span class="ok">&gt; تم العثور على اسم حلومة...</span><br>
+   <span class="warn">&gt; تم تحديد الهدف: قلب جابر ❤️</span>
+  </div>
+  <p class="hack-sub">استعد يا مسعف... بدأت الحكاية!</p>
+ </div>
+</div>
+
+<!-- مشهد نجاح التحقق الأصلي -->
 <div class="hack-screen" id="hackScreen">
  <div>
   <div class="hack-title">تم التهكير بنجاح!</div>
@@ -225,10 +260,9 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <div class="toast" id="toast"></div>
 
-<!-- زر الملفات الإضافية، لا يغيّر ترتيب الصفحات الأصلية -->
 <button class="extra-launcher" onclick="openExtraFiles()">ملفات سرية إضافية ✦</button>
 
-<!-- نافذة الإضافات المستقلة -->
+<!-- نافذة الملفات الإضافية -->
 <div class="extra-overlay" id="extraOverlay">
  <div class="extra-inner">
   <div class="extra-header">
@@ -239,10 +273,9 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="center" style="padding:20px 0">
    <span class="eyebrow">ARCHIVE UNLOCKED • ملفات جانبية</span>
    <h1 class="glow">أشياء غريبة عن حلومة وجابر</h1>
-   <p class="small">هذه الإضافات انضمت للأرشيف من غير ما تلغي أي ملف قديم.</p>
+   <p class="small">كل ذكرى لها ملفها الخاص.</p>
   </div>
 
-  <!-- بداية التعارف -->
   <article class="extra-card">
    <div class="extra-date">24 / 01 / 2026</div>
    <div class="extra-kicker">THE DAY IT ALL STARTED</div>
@@ -250,7 +283,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <p>وهنا كانت حلومة إنسانة رائعة، مركّزة بحياتها، ما تعرف إنها رح تلاقي المافيا جابر ويبدأ الضياع 🙃🫢</p>
    <div class="extra-banner">
     <h3>كانت حلومة عايشة حياتها بكل هدوء...</h3>
-    <p>ولا على بالها إن لقاء عابر في أجواء الإسعاف والطوارئ رح يفتح حكاية بهذا الحجم!</p>
+    <p>ولا على بالها إن لقاء في أجواء الإسعاف والطوارئ رح يفتح حكاية بهذا الحجم!</p>
    </div>
    <div class="center">
     <div class="orbit-wrap">
@@ -262,7 +295,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    </div>
   </article>
 
-  <!-- اختلاف المود -->
   <article class="extra-card">
    <div class="extra-kicker">CASE FILE 02 • PERSONALITY DETECTED</div>
    <h2>مين مركز أكثر؟ جابر ولا حلومة؟ 😂</h2>
@@ -277,7 +309,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <p class="big center">المسعف صاحي... وحلومته دخلت عالم ثاني!</p>
   </article>
 
-  <!-- كيف حبته -->
   <article class="extra-card">
    <div class="extra-kicker">UNEXPLAINED CONNECTION</div>
    <h2>كيف هذا الجابر بالذات؟ 🫢</h2>
@@ -289,7 +320,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    </div>
   </article>
 
-  <!-- My safe place -->
   <article class="extra-card safe">
    <div class="center">
     <div class="extra-kicker">PERSONAL SECRET • HER NAME FOR HIM</div>
@@ -305,7 +335,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    </div>
   </article>
 
-  <!-- جابر وما يخفيه -->
   <article class="extra-card">
    <div class="extra-kicker">UNREAD EMOTIONS • CONFIDENTIAL</div>
    <h2>أشياء غريبة... جابر وش مخبّي بقلبه؟</h2>
@@ -321,27 +350,58 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    </div>
   </article>
 
-  <!-- عيد الميلاد -->
+  <!-- ذكرى اليوم الخاص -->
   <article class="extra-card birthday">
    <div class="extra-kicker">A DAY TO REMEMBER</div>
-   <h2 class="center">يوم ميلاد حلومة 🎂</h2>
-   <div class="birthday-art">🎂🌹🎁</div>
-   <h2 class="center">28 أكتوبر</h2>
-   <p>جابر احتفل بعيد ميلاد حلومة، اختار المكان، ورتّب الكيكة والورد، وجاب لها الساعة، وانتظرها برا...</p>
+   <h2 class="center">يوم خاص لحلومة 🎂</h2>
+   <div class="birthday-art">🎁🤍</div>
+   <h2 class="center">28 أكتوبر 2026</h2>
+   <p>يوم قرر جابر يدلع حلومته ويهتم بكل التفاصيل، وجابلها هدية، وخلى يومها ذكرى خاصة تنحفظ بالقلب.</p>
    <div class="extra-banner">
-    <h3>مو مجرد عيد ميلاد...</h3>
-    <p>كانت ذكرى فيها اهتمام وترتيب ومفاجأة، وتفاصيل تظل عالقة في الذاكرة.</p>
+    <h3>مو كل الذكريات تحتاج تفاصيل تنقال...</h3>
+    <p>بعض الأيام تنحفظ لأنها كانت مليانة اهتمام، ولأن الشخص اللي فيها يعرف كيف يخليها مميزة.</p>
    </div>
-   <div class="center">
-    <span class="tag">الكيكة 🎂</span>
-    <span class="tag">الورد 🌹</span>
-    <span class="tag">الهدية 🎁</span>
-    <span class="tag">ساعة جابر ⌚</span>
+
+   <!-- قصة اللبس المخفية بالضغط -->
+   <div class="extra-banner">
+    <h3>فيه تفصيلة ثانية في هاليوم... 🫢</h3>
+    <p>فيه لبس له حكاية خاصة بين حلومة وجابر.</p>
+    <button class="reveal-button" onclick="toggleOutfitStory()">ليش حلومة تحب هاللبس؟ اضغط واكتشف 🤍</button>
+    <div class="reveal-story" id="outfitStory">
+     <h3>سرّ اللبس اللي اختارته حلومة لجابر 💗</h3>
+     <p>هذا اللون حلومة تحبه مرررة، وهذا اللبس بالذات هي اللي اختارته لجابر لأنها تحبه عليه.</p>
+     <p>والأحلى؟ حلومة كَوَتّه لجابر ببيته 😂🫢</p>
+     <p>وبالأردن، في إربد، لبسه جابر معها... وصار اللبس نفسه ذكرى لها حكاية ما يعرف تفاصيلها إلا هم.</p>
+     <div class="center">
+      <div class="heart">🤍</div>
+      <p class="big">جابر يعشق حلومة من قلبه...</p>
+      <p>ويعرف إن حبًا مثل هذا الحب مو سهل يتكرر، ولا كل يوم يعيش الإنسان حكاية تشبه حكايتهم.</p>
+     </div>
+    </div>
    </div>
   </article>
 
+  <!-- مساحة الموقع الخاصة -->
+  <article class="extra-card safe">
+   <div class="center">
+    <div class="extra-kicker">PRIVATE SPACE • ALWAYS GROWING</div>
+    <h2 style="color:#65f7ff">مساحتنا الخاصة 🤍</h2>
+    <div class="orbit-wrap">
+     <div class="orbit"></div><div class="orbit two"></div>
+     <div class="orbit-center">🔐</div>
+    </div>
+   </div>
+   <p>هذا الموقع مساحة خاصة لحلومة وجابر، تجمع ذكرياتهم ولحظاتهم وحكاياتهم الصغيرة.</p>
+   <p>مو صفحة تنتهي عند آخر زر، ولا قصة تتوقف عند آخر شاشة...</p>
+   <div class="extra-banner">
+    <h3>الأرشيف بيتجدد باستمرار ✨</h3>
+    <p>بيتم تعديل الموقع وإضافة ذكريات ونوافذ وحكايات جديدة كل فترة؛ لأن فيه دائمًا تفاصيل تستاهل تنحفظ، وأشياء جديدة ممكن تنضاف لمساحتهم الخاصة.</p>
+   </div>
+   <p class="big center">كل مرة ترجع له... ممكن تلاقي ذكرى جديدة.</p>
+  </article>
+
   <div class="extra-footer">
-   ملف حلومة الإضافي • كل ذكرى لها مكانها 🤍
+   ملف حلومة وجابر • مساحة خاصة قابلة للتجديد 🤍
   </div>
  </div>
 </div>
@@ -357,7 +417,9 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <section class="page active center" id="p1">
  <div class="eyebrow">ملف خاص للغاية • لا يفتح إلا بإذن حلومة</div>
  <div class="orbit-wrap">
-  <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+  <div class="orbit three"></div>
   <div class="orbit-center">🤍</div>
  </div>
  <h1>حلومه قمر جابر</h1>
@@ -434,8 +496,10 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <div class="orbit-center">👑</div>
   </div>
   <h1 class="glow">حلومه قمر جابر</h1>
-  <span class="tag">دلّوعة جابر</span><span class="tag">حبيبة جابر</span>
-  <span class="tag">قمره</span><span class="tag">حلومتُه</span>
+  <span class="tag">دلّوعة جابر</span>
+  <span class="tag">حبيبة جابر</span>
+  <span class="tag">قمره</span>
+  <span class="tag">حلومتُه</span>
   <p>مو مجرد اسم في جهات الاتصال...</p>
   <p class="big">هذه حلومة اللي لها حكاية خاصة مع جابر.</p>
  </div>
@@ -491,7 +555,10 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <!-- الشاشة 8 -->
 <section class="page center" id="p8">
  <h2>🚘 أرشيف لفات السيارة</h2>
- <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orbit-center">🚘</div></div>
+ <div class="orbit-wrap">
+  <div class="orbit"></div><div class="orbit two"></div>
+  <div class="orbit-center">🚘</div>
+ </div>
  <div class="panel">
   <h2 class="glow">لفات حلومة ومسعف قلبها</h2>
   <p>فيه مشاوير تمر وتنتهي...</p>
@@ -563,7 +630,8 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h2>🎵 أغنية لها ذكريات بين حلومة وجابر</h2>
  <div class="song-disc"></div>
  <div class="panel">
-  <p class="big">أعوف الدنيا</p><h2>محمد السالم</h2>
+  <p class="big">أعوف الدنيا</p>
+  <h2>محمد السالم</h2>
   <p>بعض الأغاني ما تكون مجرد أغنية...</p>
   <p>تصير مرتبطة بذكرى، وصوت، وشخص، ولحظة ما تنسى.</p>
   <p class="small">اضغط للاستماع عبر يوتيوب.</p>
@@ -581,7 +649,10 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <!-- الشاشة 12 -->
 <section class="page center" id="p12">
- <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div><div class="orbit-center">❤️</div></div>
+ <div class="orbit-wrap">
+  <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+  <div class="orbit-center">❤️</div>
+ </div>
  <h1 class="glow">تم اعتماد جابر رسميًا</h1>
  <div class="panel">
   <p class="big">مسعف قلب حلومة 🚑</p>
@@ -601,49 +672,68 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 /* النجوم المتحركة */
 const particleRoot=document.getElementById('particles');
 for(let i=0;i<42;i++){
- const s=document.createElement('i');s.className='spark';
+ const s=document.createElement('i');
+ s.className='spark';
  s.style.left=Math.random()*100+'%';
  s.style.animationDelay=(Math.random()*9)+'s';
  s.style.animationDuration=(5+Math.random()*8)+'s';
- s.style.opacity=Math.random();particleRoot.appendChild(s);
+ s.style.opacity=Math.random();
+ particleRoot.appendChild(s);
 }
 
 /* الرسائل والتنبيهات */
 let toastTimer;
 function toast(message){
- const el=document.getElementById('toast');el.textContent=message;
- el.classList.add('show');clearTimeout(toastTimer);
+ const el=document.getElementById('toast');
+ el.textContent=message;
+ el.classList.add('show');
+ clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
 }
 
 /* الصوت الإلكتروني */
 function beepSequence(notes=[660,880,990]){
  try{
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  const ctx=new AC();if(ctx.state==='suspended')ctx.resume();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  const ctx=new AC();
+  if(ctx.state==='suspended')ctx.resume();
   notes.forEach((hz,i)=>{
-   const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+i*.13;
-   osc.type='sine';osc.frequency.value=hz;
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   const start=ctx.currentTime+i*.13;
+   osc.type='sine';
+   osc.frequency.value=hz;
    gain.gain.setValueAtTime(.0001,start);
    gain.gain.exponentialRampToValueAtTime(.10,start+.025);
    gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
-   osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.2);
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+   osc.start(start);
+   osc.stop(start+.2);
   });
  }catch(e){}
 }
 function effects(){
  beepSequence();
- try{if(navigator.vibrate)navigator.vibrate([120,60,180,60,240]);}catch(e){}
+ try{if(navigator.vibrate)navigator.vibrate([120,60,180,60,240])}catch(e){}
 }
 
-/* شاشة التحذير الجديدة */
-function dismissWarning(){
+/* التحذير ثم التهكير ثم الصفحة الأولى */
+function startIntroHack(){
  document.getElementById('warningScreen').classList.add('hide');
+ const intro=document.getElementById('introHack');
+ intro.classList.add('show');
  effects();
- toast('بدأت عملية الدخول إلى ملف حلومة وجابر 😈');
+ beepSequence([300,500,800,1000,700,1200]);
+ setTimeout(()=>{
+  intro.classList.remove('show');
+  go(1);
+  toast('تم فتح ملف حلومة وجابر 🤍');
+ },4300);
 }
 
-/* فتح وإغلاق الملفات الإضافية */
+/* الملفات الإضافية */
 function openExtraFiles(){
  document.getElementById('extraOverlay').classList.add('show');
  effects();
@@ -653,10 +743,21 @@ function closeExtraFiles(){
  effects();
 }
 
+/* إظهار قصة اللبس عند الضغط */
+function toggleOutfitStory(){
+ const story=document.getElementById('outfitStory');
+ story.classList.toggle('open');
+ effects();
+ if(story.classList.contains('open')){
+  toast('انفتح سرّ اللبس اللي اختارته حلومة لجابر 🤍');
+ }
+}
+
 /* التنقل بين الشاشات الأصلية */
 function go(n){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const target=document.getElementById('p'+n);if(target)target.classList.add('active');
+ const target=document.getElementById('p'+n);
+ if(target)target.classList.add('active');
  document.getElementById('progress').style.width=(n/12*100)+'%';
  window.scrollTo({top:0,behavior:'smooth'});
  if(n===7)renderCarousel();
@@ -664,33 +765,51 @@ function go(n){
 }
 
 /* التحقق الأول */
-function normalize(s){return s.trim().replace(/\s+/g,' ').toLowerCase()}
+function normalize(s){
+ return s.trim().replace(/\s+/g,' ').toLowerCase();
+}
 function firstVerify(){
  const val=normalize(document.getElementById('answer').value);
  const msg=document.getElementById('firstMsg');
  const accepted=['حلومه حقت جابر','حلومة حقت جابر','حلومه','حلومة'];
- if(!val){msg.textContent='يا جابر ركّز 😂 اكتب حلومه حقت جابر!';effects();return}
- if(!accepted.includes(val)){msg.textContent='خطأ يا أبو عصير 🧃 واضح إنك محتاج عصير قبل التحقق!';effects();return}
- msg.textContent='تم قبول الإجابة الأولى 🤍';effects();setTimeout(()=>go(3),650);
+ if(!val){
+  msg.textContent='يا جابر ركّز 😂 اكتب حلومه حقت جابر!';
+  effects();return;
+ }
+ if(!accepted.includes(val)){
+  msg.textContent='خطأ يا أبو عصير 🧃 واضح إنك محتاج عصير قبل التحقق!';
+  effects();return;
+ }
+ msg.textContent='تم قبول الإجابة الأولى 🤍';
+ effects();
+ setTimeout(()=>go(3),650);
 }
 
 /* التحقق الثاني */
 function secondVerify(){
- const field=document.getElementById('jaberName'),val=field.value.trim();
+ const field=document.getElementById('jaberName');
+ const val=field.value.trim();
  const msg=document.getElementById('secondMsg');
- if(!val){msg.textContent='واضح كلامي! اكتب اسمك يا جابر 😂';field.focus();effects();return}
- msg.textContent='جاري مطابقة هوية صاحب الملف...';effects();
+ if(!val){
+  msg.textContent='واضح كلامي! اكتب اسمك يا جابر 😂';
+  field.focus();effects();return;
+ }
+ msg.textContent='جاري مطابقة هوية صاحب الملف...';
+ effects();
  setTimeout(()=>{
-  const screen=document.getElementById('hackScreen');screen.classList.add('show');
+  const screen=document.getElementById('hackScreen');
+  screen.classList.add('show');
   beepSequence([300,700,1000,500,1200]);
   try{if(navigator.vibrate)navigator.vibrate([200,80,200,80,400])}catch(e){}
   setTimeout(()=>{
-   screen.classList.remove('show');go(4);toast('تم تهكير قلب جابر بنجاح ❤️');
+   screen.classList.remove('show');
+   go(4);
+   toast('تم تهكير قلب جابر بنجاح ❤️');
   },2400);
  },650);
 }
 
-/* صور GitHub بالأسماء الفعلية */
+/* أسماء الصور */
 const photoData=[
  {file:'العلاج.jpeg',title:'المسعف في مهمة إنقاذ حلومة 🚑',detail:'صورة أثناء العلاج... حتى في الذكريات، المسعف له بصمته.'},
  {file:'ايام الشباب.jpeg',title:'جابر قبل ما تهكره حلومة 😂',detail:'كان يحسب نفسه صعب الاختراق... شوفوا كيف كانت الأمور قبل ظهور حلومة.'},
@@ -707,9 +826,13 @@ function photoURL(filename){return encodeURI(filename)}
 function loadPhoto(img,filename){
  img.src=photoURL(filename);
  img.onerror=()=>{
-  img.onerror=null;img.alt='الصورة غير موجودة: '+filename;img.style.display='none';
-  const note=document.createElement('div');note.className='small';
-  note.textContent='تعذر تحميل الصورة: '+filename;img.parentElement.appendChild(note);
+  img.onerror=null;
+  img.alt='الصورة غير موجودة: '+filename;
+  img.style.display='none';
+  const note=document.createElement('div');
+  note.className='small';
+  note.textContent='تعذر تحميل الصورة: '+filename;
+  img.parentElement.appendChild(note);
  };
 }
 
@@ -719,19 +842,36 @@ function renderCarousel(){
  if(carouselBuilt)return;
  const stage=document.getElementById('carouselStage');
  photoData.forEach((item,i)=>{
-  const card=document.createElement('article');card.className='carousel-card';card.dataset.index=i;
-  const img=document.createElement('img');img.alt=item.title;loadPhoto(img,item.file);
-  const cap=document.createElement('div');cap.className='photo-caption';
-  const title=document.createElement('strong');title.textContent=item.title;
-  const hint=document.createElement('p');hint.textContent='اضغط لقراءة الذكرى';
-  const detail=document.createElement('div');detail.className='photo-detail';detail.textContent=item.detail;
-  cap.append(title,hint);card.append(img,cap,detail);stage.appendChild(card);
+  const card=document.createElement('article');
+  card.className='carousel-card';
+  card.dataset.index=i;
+  const img=document.createElement('img');
+  img.alt=item.title;
+  loadPhoto(img,item.file);
+  const cap=document.createElement('div');
+  cap.className='photo-caption';
+  const title=document.createElement('strong');
+  title.textContent=item.title;
+  const hint=document.createElement('p');
+  hint.textContent='اضغط لقراءة الذكرى';
+  const detail=document.createElement('div');
+  detail.className='photo-detail';
+  detail.textContent=item.detail;
+  cap.append(title,hint);
+  card.append(img,cap,detail);
+  stage.appendChild(card);
   card.addEventListener('click',()=>{
-   if(card.classList.contains('current')){card.classList.toggle('expanded');effects()}
-   else{photoIndex=i;updateCarousel()}
+   if(card.classList.contains('current')){
+    card.classList.toggle('expanded');
+    effects();
+   }else{
+    photoIndex=i;
+    updateCarousel();
+   }
   });
  });
- carouselBuilt=true;updateCarousel();
+ carouselBuilt=true;
+ updateCarousel();
 }
 function updateCarousel(){
  const cards=[...document.querySelectorAll('.carousel-card')];
@@ -746,14 +886,18 @@ function updateCarousel(){
 }
 function movePhoto(direction){
  photoIndex=(photoIndex+direction+photoData.length)%photoData.length;
- updateCarousel();effects();
+ updateCarousel();
+ effects();
 }
 const stage=document.getElementById('carouselStage');
-stage.addEventListener('touchstart',e=>{startTouchX=e.changedTouches[0].screenX},{passive:true});
+stage.addEventListener('touchstart',e=>{
+ startTouchX=e.changedTouches[0].screenX;
+},{passive:true});
 stage.addEventListener('touchend',e=>{
  if(startTouchX===null)return;
  const dx=e.changedTouches[0].screenX-startTouchX;
- if(Math.abs(dx)>45)movePhoto(dx>0?-1:1);startTouchX=null;
+ if(Math.abs(dx)>45)movePhoto(dx>0?-1:1);
+ startTouchX=null;
 },{passive:true});
 
 /* صورة جابر */
@@ -769,7 +913,10 @@ function quizAnswer(choice){
 }
 
 /* الرسالة المخفية */
-function openSecret(id){document.getElementById(id).classList.toggle('open');effects()}
+function openSecret(id){
+ document.getElementById(id).classList.toggle('open');
+ effects();
+}
 
 /* الأغنية */
 function playSong(){
@@ -783,15 +930,28 @@ function playSong(){
 function lastQuestion(){
  const val=normalize(document.getElementById('lastAnswer').value);
  const result=document.getElementById('lastResult');
- if(!val){result.textContent='واضح كلامي يا جابر! اكتب اسمها 😂';effects();return}
- if(val.includes('حلوم')){result.textContent='إجابة صحيحة يا مسعف! دلّوعة جابر هي حلومة 🤍🤍';effects();return}
- result.textContent='يا جابر لا تحاول تغيّر الملف 😂 جرّب مرة ثانية!';effects();
+ if(!val){
+  result.textContent='واضح كلامي يا جابر! اكتب اسمها 😂';
+  effects();return;
+ }
+ if(val.includes('حلوم')){
+  result.textContent='إجابة صحيحة يا مسعف! دلّوعة جابر هي حلومة 🤍🤍';
+  effects();return;
+ }
+ result.textContent='يا جابر لا تحاول تغيّر الملف 😂 جرّب مرة ثانية!';
+ effects();
 }
 
 /* دعم زر Enter */
-document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')firstVerify()});
-document.getElementById('jaberName').addEventListener('keydown',e=>{if(e.key==='Enter')secondVerify()});
-document.getElementById('lastAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')lastQuestion()});
+document.getElementById('answer').addEventListener('keydown',e=>{
+ if(e.key==='Enter')firstVerify();
+});
+document.getElementById('jaberName').addEventListener('keydown',e=>{
+ if(e.key==='Enter')secondVerify();
+});
+document.getElementById('lastAnswer').addEventListener('keydown',e=>{
+ if(e.key==='Enter')lastQuestion();
+});
 
 /* تجهيز معرض الصور */
 renderCarousel();
