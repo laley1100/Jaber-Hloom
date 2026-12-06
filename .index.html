@@ -4,33 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مسعف قلبي × قمر جابر</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#09090c;color:#fff;font-family:Tahoma,Arial,sans-serif;text-align:center}
-section{padding:55px 20px;max-width:850px;margin:auto}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+body{
+margin:0;background:#09090c;color:#fff;
+font-family:Tahoma,Arial,sans-serif;text-align:center
+}
+section{
+padding:55px 20px;max-width:950px;margin:auto
+}
+.hero{
+min-height:100vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;padding:25px
+}
 small,.red{color:#ff315b}
-h1{font-size:clamp(35px,8vw,65px);margin:18px 0;color:#ff315b;text-shadow:0 0 25px #ff174c}
+h1{
+font-size:clamp(35px,8vw,65px);margin:18px 0;
+color:#ff315b;text-shadow:0 0 25px #ff174c
+}
 h2{color:#ff5276;font-size:28px}
+h3{color:#ff9bad}
 p{line-height:2;color:#ddd;font-size:17px}
-.card{background:#15151c;border:1px solid #612034;border-radius:18px;padding:25px;margin:18px 0;box-shadow:0 0 25px #ff174c12}
-button{background:#ff315b;color:white;border:0;border-radius:12px;padding:15px 25px;font-size:17px;font-weight:bold;cursor:pointer;margin:10px}
+.card{
+background:#15151c;border:1px solid #612034;
+border-radius:18px;padding:25px;margin:18px 0;
+box-shadow:0 0 25px #ff174c12
+}
+button{
+background:#ff315b;color:white;border:0;border-radius:12px;
+padding:15px 25px;font-size:17px;font-weight:bold;
+cursor:pointer;margin:10px
+}
 button:hover{background:#d90e40}
-input{background:#20202a;color:white;border:1px solid #ff315b;padding:14px;border-radius:10px;font-size:17px;width:min(100%,300px);text-align:center}
+input{
+background:#20202a;color:white;border:1px solid #ff315b;
+padding:14px;border-radius:10px;font-size:17px;
+width:min(100%,300px);text-align:center
+}
 .hidden{display:none}
-.tag{display:inline-block;background:#25121a;border:1px solid #ff315b;padding:10px 15px;border-radius:30px;margin:6px;color:#ff9bad}
+.tag{
+display:inline-block;background:#25121a;border:1px solid #ff315b;
+padding:10px 15px;border-radius:30px;margin:6px;color:#ff9bad
+}
 .line{height:1px;background:#692034;margin:30px 0}
 footer{padding:35px;color:#ff7993}
+
+/* أرشيف الصور */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px
+}
+.gallery figure{
+margin:0;background:#101017;border:1px solid #612034;
+border-radius:15px;overflow:hidden
+}
+.gallery img{
+width:100%;height:280px;object-fit:cover;display:block
+}
+.gallery figcaption{
+padding:14px;color:#ff9bad;font-size:16px
+}
 </style>
 </head>
+
 <body>
 
 <div class="hero" id="start">
-<small>✦ ملف خاص وسري ✦</small>
+<small>✦ ملف خاص ✦</small>
 <h1>مسعف قلبي</h1>
 <h2>ملف جابر × حلومة</h2>
 <p>فيه ملف خاص جداً ينتظر صاحبه...</p>
-<button onclick="document.getElementById('check').classList.remove('hidden');this.style.display='none'">ابدأ التحقق ❤️</button>
+
+<button onclick="document.getElementById('check').classList.remove('hidden');this.style.display='none'">
+ابدأ التحقق ❤️
+</button>
+
 <div id="check" class="hidden">
 <p>شو لقبك عند حلومة؟</p>
 <input id="answer" placeholder="اكتب إجابتك يا مسعف">
@@ -41,6 +91,7 @@ footer{padding:35px;color:#ff7993}
 </div>
 
 <main id="content" class="hidden">
+
 <section>
 <small>تم فتح الملف بنجاح</small>
 <h1>أهلاً يا جابر ❤️</h1>
@@ -81,11 +132,50 @@ footer{padding:35px;color:#ff7993}
 </div>
 </section>
 
+<!-- أرشيف حلومة ومسعف قلبها -->
 <section>
-<h2>أرشيف الذكريات 📸</h2>
+<h2>لحظاتنا الحلوة ❤️</h2>
+<h3>أرشيف حلومة ومسعف قلبها 🚑</h3>
+
 <div class="card">
-<p>هنا مكان صورنا وذكرياتنا الحلوة.</p>
-<p class="red">قريباً نضيف صور حلومة وصور المسعف وصورنا مع بعض ❤️</p>
+<div class="gallery">
+
+<figure>
+<img src="1%20جابر" alt="جابر">
+<figcaption>مسعف قلبي ❤️</figcaption>
+</figure>
+
+<figure>
+<img src="2%20جابر" alt="جابر">
+<figcaption>جابر الحلو</figcaption>
+</figure>
+
+<figure>
+<img src="سياره%20حضن" alt="ذكرى">
+<figcaption>لحظة ما تنسى</figcaption>
+</figure>
+
+<figure>
+<img src="صورتنا%20اردن.jpeg" alt="صورتنا بالأردن">
+<figcaption>صورتنا بالأردن 🇯🇴</figcaption>
+</figure>
+
+<figure>
+<img src="صورتنا%20بنفس%20اللبس.jpeg" alt="صورتنا">
+<figcaption>نفس اللبس ونفس الحكاية</figcaption>
+</figure>
+
+<figure>
+<img src="صوره%20يدنا.jpeg" alt="أيدينا">
+<figcaption>إيدينا ❤️</figcaption>
+</figure>
+
+<figure>
+<img src="من%20ورا" alt="صورتنا من الخلف">
+<figcaption>حضن من الخلف ❤️</figcaption>
+</figure>
+
+</div>
 </div>
 </section>
 
@@ -106,6 +196,7 @@ footer{padding:35px;color:#ff7993}
 <p>تم الاستيلاء على قلب وروح جابر...</p>
 <p>الجهة المسؤولة: حلومتك ❤️</p>
 <button onclick="reveal()">اكشف الحقيقة</button>
+
 <div id="truth" class="hidden">
 <h1>ههههههههه 😂</h1>
 <h2>لا تخاف يا مسعف قلبي!</h2>
@@ -115,6 +206,7 @@ footer{padding:35px;color:#ff7993}
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>صُنع بحب... من حلومتك إلى مسعف قلبها ❤️</footer>
@@ -137,5 +229,6 @@ function reveal(){
 document.getElementById('truth').classList.remove('hidden');
 }
 </script>
+
 </body>
 </html>
