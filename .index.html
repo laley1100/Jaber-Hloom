@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسعف قلبي × قمر جابر</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090c;color:#fff;font-family:Tahoma,Arial,sans-serif;text-align:center}
+section{padding:55px 20px;max-width:850px;margin:auto}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+small,.red{color:#ff315b}
+h1{font-size:clamp(35px,8vw,65px);margin:18px 0;color:#ff315b;text-shadow:0 0 25px #ff174c}
+h2{color:#ff5276;font-size:28px}
+p{line-height:2;color:#ddd;font-size:17px}
+.card{background:#15151c;border:1px solid #612034;border-radius:18px;padding:25px;margin:18px 0;box-shadow:0 0 25px #ff174c12}
+button{background:#ff315b;color:white;border:0;border-radius:12px;padding:15px 25px;font-size:17px;font-weight:bold;cursor:pointer;margin:10px}
+button:hover{background:#d90e40}
+input{background:#20202a;color:white;border:1px solid #ff315b;padding:14px;border-radius:10px;font-size:17px;width:min(100%,300px);text-align:center}
+.hidden{display:none}
+.tag{display:inline-block;background:#25121a;border:1px solid #ff315b;padding:10px 15px;border-radius:30px;margin:6px;color:#ff9bad}
+.line{height:1px;background:#692034;margin:30px 0}
+footer{padding:35px;color:#ff7993}
+</style>
+</head>
+<body>
+
+<div class="hero" id="start">
+<small>✦ ملف خاص وسري ✦</small>
+<h1>مسعف قلبي</h1>
+<h2>ملف جابر × حلومة</h2>
+<p>فيه ملف خاص جداً ينتظر صاحبه...</p>
+<button onclick="document.getElementById('check').classList.remove('hidden');this.style.display='none'">ابدأ التحقق ❤️</button>
+<div id="check" class="hidden">
+<p>شو لقبك عند حلومة؟</p>
+<input id="answer" placeholder="اكتب إجابتك يا مسعف">
+<br>
+<button onclick="verify()">تأكيد الهوية</button>
+<p id="feedback"></p>
+</div>
+</div>
+
+<main id="content" class="hidden">
+<section>
+<small>تم فتح الملف بنجاح</small>
+<h1>أهلاً يا جابر ❤️</h1>
+<p>يا مسعف حلومة... وصلت للمكان الصح!</p>
+<div class="card">
+<h2>بطاقة المسعف</h2>
+<div class="tag">مسعف قلبي</div>
+<div class="tag">مسعف حلومة</div>
+<div class="tag">حبيبي الحلو</div>
+<div class="tag">جابر أبو عصيير 😂</div>
+<p>مو كل المسعفين يعالجون الناس... فيه مسعف له حكاية خاصة بقلب حلومة.</p>
+</div>
+</section>
+
+<section>
+<h2>وصاحبة الملف مين؟ 🌙</h2>
+<div class="card">
+<h1>قمر جابر</h1>
+<div class="tag">حلومتك</div>
+<div class="tag">حلومة الحلوة</div>
+<div class="tag">حبيبة قلب جابر</div>
+<div class="tag">دلوعة جابر</div>
+<div class="tag">اللي هكرت قلب وروح جابر</div>
+<div class="tag">حلومة اللي عملت لجابر أب قريد 😂</div>
+</div>
+</section>
+
+<section>
+<h2>حكايتنا... من وين بدأت؟</h2>
+<div class="card">
+<p>24 يناير 2026</p>
+<h2>بداية الحكاية 🚑</h2>
+<p>بداية ما كانت تشبه أي بداية... لقاء في أجواء الإسعاف، وبعدها اطمئنان وسوالف ومكالمات وضحك.</p>
+<div class="line"></div>
+<h2>وبعدين؟</h2>
+<p>صارت فيه تفاصيل صغيرة، كلمات دلع، ضحكات، ومواقف صارت جزءاً من حكايتنا.</p>
+<p>وكل واحد فينا ترك بصمته بطريقته.</p>
+</div>
+</section>
+
+<section>
+<h2>أرشيف الذكريات 📸</h2>
+<div class="card">
+<p>هنا مكان صورنا وذكرياتنا الحلوة.</p>
+<p class="red">قريباً نضيف صور حلومة وصور المسعف وصورنا مع بعض ❤️</p>
+</div>
+</section>
+
+<section>
+<h2>رسالة إلى مسعف قلبي</h2>
+<div class="card">
+<p>يا جابر...</p>
+<p>يمكن ما تعرف قد إيش بعض التفاصيل الصغيرة تظل عالقة بالذاكرة؛ مكالمة، ضحكة، كلمة حلوة، أو موقف ما ينسى.</p>
+<p>وأنا كمان لي بصمتي في حكايتك، مثل ما لك بصمتك في حكايتي.</p>
+<h2>من حلومتك... قمر جابر 🌙</h2>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>🚨 تنبيه أمني خطير!</h2>
+<h1>تم اكتشاف اختراق!</h1>
+<p>تم الاستيلاء على قلب وروح جابر...</p>
+<p>الجهة المسؤولة: حلومتك ❤️</p>
+<button onclick="reveal()">اكشف الحقيقة</button>
+<div id="truth" class="hidden">
+<h1>ههههههههه 😂</h1>
+<h2>لا تخاف يا مسعف قلبي!</h2>
+<p>ما اخترقنا جهازك ولا شيء...</p>
+<p>بس حلومة هكرت قلب وروح جابر، وعملت له أب قريد!</p>
+<h1>أحب أزعجك يا حلو ❤️</h1>
+</div>
+</div>
+</section>
+</main>
+
+<footer>صُنع بحب... من حلومتك إلى مسعف قلبها ❤️</footer>
+
+<script>
+function verify(){
+let a=document.getElementById('answer').value.trim();
+if(a.length<2){
+document.getElementById('feedback').textContent='اكتب إجابتك يا جابر 😂';
+return;
+}
+document.getElementById('feedback').textContent='تم التحقق! أهلاً بصاحب الملف ❤️';
+setTimeout(()=>{
+document.getElementById('start').style.display='none';
+document.getElementById('content').classList.remove('hidden');
+window.scrollTo(0,0);
+},900);
+}
+function reveal(){
+document.getElementById('truth').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
