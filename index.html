@@ -5,551 +5,187 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08040b">
 <title>حلومه قمر جابر 🤍🤍 ومسعف قلب حلومه</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#08040b;
- --panel:#130c17;
- --panel2:#1c1020;
- --red:#ff174d;
- --pink:#ff4c9a;
- --rose:#ff91bb;
- --white:#fff;
- --muted:#bca9b9;
- --cyan:#65f7ff;
- --gold:#ffd28b;
- --line:#ff477055;
+ --bg:#08040b;--panel:#130c17;--panel2:#1c1020;
+ --red:#ff174d;--pink:#ff4c9a;--rose:#ff91bb;
+ --white:#fff;--muted:#bca9b9;--cyan:#65f7ff;--gold:#ffd28b;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;
- min-height:100vh;
+ margin:0;min-height:100vh;
  background:
  radial-gradient(ellipse at 50% -10%,#67152f 0%,transparent 43%),
  radial-gradient(ellipse at 100% 75%,#351039 0%,transparent 38%),
  radial-gradient(ellipse at 0% 50%,#210b22 0%,transparent 35%),
  var(--bg);
- color:var(--white);
- font-family:'Cairo',sans-serif;
- overflow-x:hidden;
+ color:var(--white);font-family:'Cairo',sans-serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background-image:linear-gradient(#ff4d9110 1px,transparent 1px),linear-gradient(90deg,#ff4d9110 1px,transparent 1px);
+ background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 90%);
 }
 button,input{font:inherit}
 button{cursor:pointer}
-body:before{
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:0;
- background-image:
- linear-gradient(#ff4d9110 1px,transparent 1px),
- linear-gradient(90deg,#ff4d9110 1px,transparent 1px);
- background-size:38px 38px;
- mask-image:linear-gradient(to bottom,#000,transparent 90%);
-}
-#particles{
- position:fixed;
- inset:0;
- pointer-events:none;
- overflow:hidden;
- z-index:0;
-}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .spark{
- position:absolute;
- width:3px;
- height:3px;
- border-radius:50%;
- background:#ff9cbd;
- box-shadow:0 0 12px #ff174d,0 0 22px #ff174d;
- animation:floatUp linear infinite;
+ position:absolute;width:3px;height:3px;border-radius:50%;background:#ff9cbd;
+ box-shadow:0 0 12px #ff174d,0 0 22px #ff174d;animation:floatUp linear infinite;
 }
-@keyframes floatUp{
- from{transform:translateY(105vh) scale(.4);opacity:0}
- 15%{opacity:1}
- to{transform:translateY(-10vh) scale(1.5);opacity:0}
-}
-main{
- position:relative;
- z-index:1;
- max-width:950px;
- margin:auto;
- padding:18px 15px 65px;
-}
-.topbar{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin-bottom:20px;
-}
-.brand{
- color:#ff9fbe;
- font-weight:900;
- font-size:14px;
- text-shadow:0 0 15px #ff174d;
-}
-.live{
- border:1px solid #ff477077;
- color:#ffb0c9;
- background:#ff174d13;
- border-radius:30px;
- padding:6px 11px;
- font-size:10px;
- white-space:nowrap;
-}
-.live i{
- display:inline-block;
- width:7px;
- height:7px;
- background:#ff174d;
- border-radius:50%;
- box-shadow:0 0 10px #ff174d;
- margin-left:5px;
- animation:blink 1s infinite;
-}
+@keyframes floatUp{from{transform:translateY(105vh) scale(.4);opacity:0}15%{opacity:1}to{transform:translateY(-10vh) scale(1.5);opacity:0}}
+main{position:relative;z-index:1;max-width:950px;margin:auto;padding:18px 15px 65px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.brand{color:#ff9fbe;font-weight:900;font-size:14px;text-shadow:0 0 15px #ff174d}
+.live{border:1px solid #ff477077;color:#ffb0c9;background:#ff174d13;border-radius:30px;padding:6px 11px;font-size:10px;white-space:nowrap}
+.live i{display:inline-block;width:7px;height:7px;background:#ff174d;border-radius:50%;box-shadow:0 0 10px #ff174d;margin-left:5px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.25}}
-.progress{
- height:4px;
- background:#34202e;
- border-radius:20px;
- overflow:hidden;
- margin-bottom:25px;
-}
-.progress span{
- display:block;
- height:100%;
- width:10%;
- background:linear-gradient(90deg,#ff174d,#ff9abb,#65f7ff);
- box-shadow:0 0 18px #ff174d;
- transition:width .5s;
-}
+.progress{height:4px;background:#34202e;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,#ff174d,#ff9abb,#65f7ff);box-shadow:0 0 18px #ff174d;transition:width .5s}
 .page{display:none;animation:pageIn .65s ease}
 .page.active{display:block}
-@keyframes pageIn{
- from{opacity:0;transform:translateY(20px);filter:blur(5px)}
- to{opacity:1;transform:none;filter:blur(0)}
-}
-h1{
- font-size:clamp(34px,8vw,64px);
- line-height:1.4;
- margin:12px 0;
- text-shadow:0 0 18px #ff174d99,0 0 35px #ff174d44;
-}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.4;margin:12px 0;text-shadow:0 0 18px #ff174d99,0 0 35px #ff174d44}
 h2{font-size:clamp(23px,5vw,32px);color:#ff91b8}
 h3{color:#ff9cbd}
 p{line-height:2;color:#eee}
 .small{font-size:12px;color:var(--muted)}
 .center{text-align:center}
-.glow{
- color:#ff9fbe;
- text-shadow:0 0 8px #ff174d,0 0 25px #ff174d;
-}
+.glow{color:#ff9fbe;text-shadow:0 0 8px #ff174d,0 0 25px #ff174d}
 .big{font-size:21px;font-weight:900;color:#ff9fbe}
-.eyebrow{
- display:inline-block;
- color:#ffb1cb;
- border:1px solid #ff477088;
- background:#ff174d14;
- padding:7px 14px;
- border-radius:30px;
- font-size:12px;
- letter-spacing:.5px;
-}
-.panel{
- position:relative;
- background:linear-gradient(145deg,#241323,#110b16 75%);
- border:1px solid #ff477066;
- border-radius:23px;
- padding:22px;
- margin:18px 0;
- box-shadow:0 15px 45px #0009,0 0 25px #ff174d15,inset 0 0 25px #ff174d08;
- overflow:hidden;
-}
-.panel:after{
- content:"";
- position:absolute;
- width:120px;
- height:120px;
- border-radius:50%;
- background:#ff174d12;
- filter:blur(35px);
- top:-65px;
- left:-40px;
- pointer-events:none;
-}
-.btn{
- border:1px solid #ff9fbe;
- border-radius:13px;
- padding:13px 22px;
- color:#fff;
- font-weight:900;
- font-size:14px;
- background:linear-gradient(110deg,#ff174d,#b80d54);
- box-shadow:0 0 15px #ff174d77,0 0 32px #ff174d22;
- margin:6px;
- transition:.25s;
-}
-.btn:hover{
- transform:translateY(-3px) scale(1.02);
- box-shadow:0 0 25px #ff174d,0 0 45px #ff174d55;
-}
+.eyebrow{display:inline-block;color:#ffb1cb;border:1px solid #ff477088;background:#ff174d14;padding:7px 14px;border-radius:30px;font-size:12px}
+.panel{position:relative;background:linear-gradient(145deg,#241323,#110b16 75%);border:1px solid #ff477066;border-radius:23px;padding:22px;margin:18px 0;box-shadow:0 15px 45px #0009,0 0 25px #ff174d15,inset 0 0 25px #ff174d08;overflow:hidden}
+.panel:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#ff174d12;filter:blur(35px);top:-65px;left:-40px;pointer-events:none}
+.btn{border:1px solid #ff9fbe;border-radius:13px;padding:13px 22px;color:#fff;font-weight:900;font-size:14px;background:linear-gradient(110deg,#ff174d,#b80d54);box-shadow:0 0 15px #ff174d77,0 0 32px #ff174d22;margin:6px;transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 25px #ff174d,0 0 45px #ff174d55}
 .btn:active{transform:scale(.96)}
-.btn.secondary{
- background:#211522;
- border-color:#ff477077;
- box-shadow:none;
-}
-.btn.cyan{
- background:linear-gradient(100deg,#087b8a,#174c76);
- border-color:#65f7ff;
- box-shadow:0 0 18px #65f7ff44;
-}
-.input{
- width:100%;
- padding:15px;
- border-radius:13px;
- border:1px solid #ff477099;
- background:#08060b;
- color:white;
- text-align:center;
- outline:none;
- margin:10px 0;
- box-shadow:0 0 18px #ff174d12;
-}
-.input:focus{
- border-color:#ff9fbe;
- box-shadow:0 0 22px #ff174d66;
-}
-.tag{
- display:inline-block;
- margin:4px;
- padding:7px 13px;
- border:1px solid #ff477077;
- background:#ff174d14;
- border-radius:30px;
- color:#ffb5cd;
- font-size:12px;
-}
-.heart{
- font-size:65px;
- display:inline-block;
- filter:drop-shadow(0 0 15px #ff174d);
- animation:heartbeat 1.2s infinite;
-}
-@keyframes heartbeat{
- 0%,100%{transform:scale(1)}
- 50%{transform:scale(1.17)}
-}
-.orbit-wrap{
- width:min(78vw,330px);
- aspect-ratio:1;
- margin:25px auto;
- position:relative;
- display:grid;
- place-items:center;
-}
-.orbit{
- position:absolute;
- inset:0;
- border:1px solid #ff477077;
- border-radius:50%;
- box-shadow:0 0 20px #ff174d22,inset 0 0 20px #ff174d12;
- animation:spin 14s linear infinite;
-}
-.orbit.two{
- inset:15px;
- border-style:dashed;
- border-color:#65f7ff66;
- animation:spin 20s linear infinite reverse;
-}
-.orbit.three{
- inset:31px;
- border-color:#ff9abb66;
- animation:spin 10s linear infinite;
-}
-.orbit:before{
- content:"";
- position:absolute;
- top:9%;
- left:50%;
- width:10px;
- height:10px;
- border-radius:50%;
- background:#ff174d;
- box-shadow:0 0 16px #ff174d,0 0 30px #ff174d;
-}
+.btn.secondary{background:#211522;border-color:#ff477077;box-shadow:none}
+.btn.cyan{background:linear-gradient(100deg,#087b8a,#174c76);border-color:#65f7ff;box-shadow:0 0 18px #65f7ff44}
+.input{width:100%;padding:15px;border-radius:13px;border:1px solid #ff477099;background:#08060b;color:white;text-align:center;outline:none;margin:10px 0;box-shadow:0 0 18px #ff174d12}
+.input:focus{border-color:#ff9fbe;box-shadow:0 0 22px #ff174d66}
+.tag{display:inline-block;margin:4px;padding:7px 13px;border:1px solid #ff477077;background:#ff174d14;border-radius:30px;color:#ffb5cd;font-size:12px}
+.heart{font-size:65px;display:inline-block;filter:drop-shadow(0 0 15px #ff174d);animation:heartbeat 1.2s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.17)}}
+.orbit-wrap{width:min(78vw,330px);aspect-ratio:1;margin:25px auto;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;inset:0;border:1px solid #ff477077;border-radius:50%;box-shadow:0 0 20px #ff174d22,inset 0 0 20px #ff174d12;animation:spin 14s linear infinite}
+.orbit.two{inset:15px;border-style:dashed;border-color:#65f7ff66;animation:spin 20s linear infinite reverse}
+.orbit.three{inset:31px;border-color:#ff9abb66;animation:spin 10s linear infinite}
+.orbit:before{content:"";position:absolute;top:9%;left:50%;width:10px;height:10px;border-radius:50%;background:#ff174d;box-shadow:0 0 16px #ff174d,0 0 30px #ff174d}
 .orbit.two:before{background:#65f7ff;box-shadow:0 0 15px #65f7ff}
 .orbit.three:before{background:#ff9abb}
 @keyframes spin{to{transform:rotate(360deg)}}
-.orbit-center{
- width:125px;
- height:125px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:radial-gradient(circle,#54152d,#170a19);
- border:1px solid #ff8bab;
- box-shadow:0 0 30px #ff174d77;
- font-size:48px;
- z-index:2;
-}
-.terminal{
- direction:rtl;
- text-align:right;
- background:#030305;
- border:1px solid #ff174d99;
- border-radius:16px;
- padding:18px;
- color:#ff91b8;
- line-height:2.1;
- box-shadow:inset 0 0 25px #ff174d13,0 0 18px #ff174d22;
- overflow-wrap:anywhere;
- min-height:130px;
-}
-.terminal .cyan{color:#65f7ff}
-.terminal .ok{color:#8cffb6}
-.terminal .warn{color:#ffd28b}
-.profile-photo{
- width:min(100%,340px);
- height:390px;
- object-fit:contain;
- background:#07050a;
- border:1px solid #ff4770;
- border-radius:20px;
- display:block;
- margin:20px auto;
- box-shadow:0 0 30px #ff174d55;
-}
-.hack-screen{
- position:fixed;
- inset:0;
- z-index:50;
- display:none;
- place-items:center;
- padding:20px;
- text-align:center;
- background:#050308f7;
-}
+.orbit-center{width:125px;height:125px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#54152d,#170a19);border:1px solid #ff8bab;box-shadow:0 0 30px #ff174d77;font-size:48px;z-index:2}
+.terminal{direction:rtl;text-align:right;background:#030305;border:1px solid #ff174d99;border-radius:16px;padding:18px;color:#ff91b8;line-height:2.1;box-shadow:inset 0 0 25px #ff174d13,0 0 18px #ff174d22;overflow-wrap:anywhere;min-height:130px}
+.terminal .cyan{color:#65f7ff}.terminal .ok{color:#8cffb6}.terminal .warn{color:#ffd28b}
+.profile-photo{width:min(100%,340px);height:390px;object-fit:contain;background:#07050a;border:1px solid #ff4770;border-radius:20px;display:block;margin:20px auto;box-shadow:0 0 30px #ff174d55}
+.hack-screen{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;text-align:center;background:#050308f7}
 .hack-screen.show{display:grid;animation:flash .45s}
-@keyframes flash{
- 0%{background:#fff}
- 15%{background:#ff174d}
- 35%{background:#070008}
- 55%{background:#ff174d}
- 100%{background:#050308f7}
-}
-.hack-title{
- color:#ff174d;
- font-size:clamp(38px,10vw,70px);
- font-weight:900;
- text-shadow:0 0 10px white,0 0 25px #ff174d,0 0 60px #ff174d;
- animation:glitch .18s infinite alternate;
-}
-@keyframes glitch{
- from{transform:translateX(-2px) skewX(-1deg)}
- to{transform:translateX(2px) skewX(1deg)}
-}
+@keyframes flash{0%{background:#fff}15%{background:#ff174d}35%{background:#070008}55%{background:#ff174d}100%{background:#050308f7}}
+.hack-title{color:#ff174d;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 10px white,0 0 25px #ff174d,0 0 60px #ff174d;animation:glitch .18s infinite alternate}
+@keyframes glitch{from{transform:translateX(-2px) skewX(-1deg)}to{transform:translateX(2px) skewX(1deg)}}
 .hack-sub{font-size:20px;text-shadow:0 0 18px #ff174d}
-.scanline{
- position:fixed;
- z-index:8;
- left:0;
- top:0;
- width:100%;
- height:3px;
- pointer-events:none;
- background:#ff4770;
- box-shadow:0 0 18px #ff174d,0 0 35px #ff174d;
- animation:scan 5s linear infinite;
-}
+.scanline{position:fixed;z-index:8;left:0;top:0;width:100%;height:3px;pointer-events:none;background:#ff4770;box-shadow:0 0 18px #ff174d,0 0 35px #ff174d;animation:scan 5s linear infinite}
 @keyframes scan{to{top:100vh}}
-.storyline{
- border-right:2px solid #ff4770;
- padding-right:20px;
- margin:25px 5px;
-}
+.storyline{border-right:2px solid #ff4770;padding-right:20px;margin:25px 5px}
 .storyline article{position:relative;margin:25px 0}
-.storyline article:before{
- content:"♥";
- position:absolute;
- right:-29px;
- color:#ff4770;
- text-shadow:0 0 12px #ff174d;
-}
-.carousel-shell{
- position:relative;
- margin:20px 0;
- padding:18px 5px;
- border-radius:24px;
- background:radial-gradient(ellipse,#3b142d66,transparent 70%);
-}
-.carousel-stage{
- position:relative;
- width:100%;
- min-height:420px;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden;
-}
-.carousel-card{
- width:min(78%,380px);
- position:absolute;
- border:1px solid #ff729d99;
- border-radius:23px;
- background:linear-gradient(145deg,#271525,#0e0a12);
- overflow:hidden;
- box-shadow:0 0 30px #ff174d33;
- transition:transform .55s,opacity .55s,filter .55s;
- cursor:pointer;
-}
-.carousel-card img{
- width:100%;
- height:290px;
- display:block;
- object-fit:contain;
- background:#07050a;
-}
-.carousel-card .photo-caption{
- text-align:center;
- padding:12px 13px 16px;
-}
+.storyline article:before{content:"♥";position:absolute;right:-29px;color:#ff4770;text-shadow:0 0 12px #ff174d}
+.carousel-shell{position:relative;margin:20px 0;padding:18px 5px;border-radius:24px;background:radial-gradient(ellipse,#3b142d66,transparent 70%)}
+.carousel-stage{position:relative;width:100%;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.carousel-card{width:min(78%,380px);position:absolute;border:1px solid #ff729d99;border-radius:23px;background:linear-gradient(145deg,#271525,#0e0a12);overflow:hidden;box-shadow:0 0 30px #ff174d33;transition:transform .55s,opacity .55s,filter .55s;cursor:pointer}
+.carousel-card img{width:100%;height:290px;display:block;object-fit:contain;background:#07050a}
+.carousel-card .photo-caption{text-align:center;padding:12px 13px 16px}
 .carousel-card strong{color:#ff9fbe}
 .carousel-card p{font-size:12px;margin:5px 0}
-.carousel-card.prev{
- transform:translateX(75%) scale(.75) rotateY(-18deg);
- opacity:.42;
- filter:blur(1px);
-}
-.carousel-card.next{
- transform:translateX(-75%) scale(.75) rotateY(18deg);
- opacity:.42;
- filter:blur(1px);
-}
-.carousel-card.current{
- transform:translateX(0) scale(1);
- opacity:1;
- z-index:3;
-}
+.carousel-card.prev{transform:translateX(75%) scale(.75) rotateY(-18deg);opacity:.42;filter:blur(1px)}
+.carousel-card.next{transform:translateX(-75%) scale(.75) rotateY(18deg);opacity:.42;filter:blur(1px)}
+.carousel-card.current{transform:translateX(0) scale(1);opacity:1;z-index:3}
 .carousel-card.hidden{opacity:0;pointer-events:none}
-.carousel-controls{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:12px;
- margin-top:12px;
-}
-.arrow{
- width:48px;
- height:48px;
- border-radius:50%;
- border:1px solid #ff729d;
- background:#1b101d;
- color:white;
- font-size:22px;
- box-shadow:0 0 15px #ff174d33;
-}
-.counter{font-size:12px;color:#ffb3ca;min-width:70px;text-align:center}
-.photo-detail{
- display:none;
- text-align:center;
- color:#ffd2df;
- padding:10px;
- border-top:1px solid #ff477044;
- line-height:1.9;
- font-size:13px;
-}
+.photo-detail{display:none;text-align:center;color:#ffd2df;padding:10px;border-top:1px solid #ff477044;line-height:1.9;font-size:13px}
 .carousel-card.expanded .photo-detail{display:block}
+.carousel-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid #ff729d;background:#1b101d;color:white;font-size:22px;box-shadow:0 0 15px #ff174d33}
+.counter{font-size:12px;color:#ffb3ca;min-width:70px;text-align:center}
 .swipe-note{text-align:center;color:#bdaab9;font-size:11px}
-.game-option{
- width:100%;
- padding:14px;
- margin:7px 0;
- border:1px solid #ff477066;
- border-radius:13px;
- color:#fff;
- background:#1a101c;
- text-align:right;
- transition:.2s;
-}
+.game-option{width:100%;padding:14px;margin:7px 0;border:1px solid #ff477066;border-radius:13px;color:#fff;background:#1a101c;text-align:right;transition:.2s}
 .game-option:hover{background:#39142a;border-color:#ff8bab}
-.result{
- min-height:55px;
- margin-top:12px;
- padding:13px;
- border-radius:13px;
- background:#ff174d13;
- border:1px solid #ff477055;
- color:#ffb7ce;
- line-height:1.9;
-}
-.secret{
- border:1px dashed #ff729d99;
- border-radius:17px;
- padding:18px;
- background:#ff174d0b;
- margin:15px 0;
-}
-.secret-content{display:none}
-.secret.open .secret-content{display:block;animation:pageIn .4s}
-.secret .btn{margin-top:10px}
-.song-disc{
- width:190px;
- aspect-ratio:1;
- border-radius:50%;
- margin:20px auto;
- background:
- radial-gradient(circle at center,#0b0710 0 13%,#ff91bb 14% 15%,#170b17 16% 20%,transparent 21%),
- repeating-radial-gradient(circle,#30202f 0 3px,#0c080f 4px 7px);
- border:5px solid #ff4770;
- box-shadow:0 0 25px #ff174d66;
- animation:spin 7s linear infinite;
- position:relative;
-}
-.song-disc:after{
- content:"";
- position:absolute;
- inset:42%;
- border-radius:50%;
- background:#ff174d;
- box-shadow:0 0 15px #ff174d;
-}
+.result{min-height:55px;margin-top:12px;padding:13px;border-radius:13px;background:#ff174d13;border:1px solid #ff477055;color:#ffb7ce;line-height:1.9}
+.secret{border:1px dashed #ff729d99;border-radius:17px;padding:18px;background:#ff174d0b;margin:15px 0}
+.secret-content{display:none}.secret.open .secret-content{display:block;animation:pageIn .4s}
+.song-disc{width:190px;aspect-ratio:1;border-radius:50%;margin:20px auto;background:radial-gradient(circle at center,#0b0710 0 13%,#ff91bb 14% 15%,#170b17 16% 20%,transparent 21%),repeating-radial-gradient(circle,#30202f 0 3px,#0c080f 4px 7px);border:5px solid #ff4770;box-shadow:0 0 25px #ff174d66;animation:spin 7s linear infinite;position:relative}
+.song-disc:after{content:"";position:absolute;inset:42%;border-radius:50%;background:#ff174d;box-shadow:0 0 15px #ff174d}
 footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
-.toast{
- position:fixed;
- z-index:60;
- bottom:20px;
- left:50%;
- transform:translate(-50%,20px);
- opacity:0;
- pointer-events:none;
- padding:12px 18px;
- border:1px solid #ff729d;
- border-radius:13px;
- background:#1a0b19;
- color:#ffd8e5;
- box-shadow:0 0 25px #ff174d44;
- transition:.3s;
- width:max-content;
- max-width:90%;
- text-align:center;
- font-size:13px;
-}
+.toast{position:fixed;z-index:90;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* الإضافات الجديدة: شاشة التحذير والملفات السرية */
+.warning-screen{
+ position:fixed;inset:0;z-index:120;display:grid;place-items:center;
+ padding:20px;background:radial-gradient(circle,#321020,#050308 72%);
+ text-align:center;
+}
+.warning-screen.hide{display:none}
+.warning-box{
+ width:min(100%,570px);padding:28px 20px;border:1px solid #ff174d;
+ border-radius:25px;background:#100711;box-shadow:0 0 35px #ff174d66, inset 0 0 30px #ff174d13;
+ animation:warningPulse 1.8s infinite alternate;
+}
+@keyframes warningPulse{to{box-shadow:0 0 55px #ff174d99,inset 0 0 40px #ff174d25}}
+.warning-icon{font-size:62px;animation:heartbeat 1s infinite}
+.warning-title{font-size:clamp(32px,8vw,54px);font-weight:900;color:#ff315e;text-shadow:0 0 12px #ff174d,0 0 35px #ff174d}
+.warning-line{color:#ffb7ca;font-weight:800;font-size:17px;line-height:2}
+.warning-small{font-size:11px;color:#a992a3;line-height:1.9}
+.extra-launcher{
+ position:fixed;z-index:30;left:12px;bottom:14px;
+ border:1px solid #65f7ff;border-radius:30px;padding:10px 15px;
+ background:#07151b;color:#b9fbff;font-weight:900;font-size:12px;
+ box-shadow:0 0 18px #65f7ff55;cursor:pointer;
+}
+.extra-overlay{
+ display:none;position:fixed;inset:0;z-index:100;background:#050308f5;
+ overflow-y:auto;padding:22px 13px 40px;
+}
+.extra-overlay.show{display:block;animation:pageIn .35s}
+.extra-inner{max-width:850px;margin:auto}
+.extra-header{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:#09050cf2;padding:10px 0;z-index:2;border-bottom:1px solid #ff477044}
+.extra-close{border:1px solid #ff729d;background:#1b101d;color:white;border-radius:12px;padding:9px 14px}
+.extra-card{
+ position:relative;overflow:hidden;margin:22px 0;padding:22px;
+ border-radius:22px;border:1px solid #ff477088;
+ background:linear-gradient(145deg,#211020,#0c0910);
+ box-shadow:0 0 24px #ff174d17;
+}
+.extra-card:before{content:"";position:absolute;width:150px;height:150px;right:-70px;top:-75px;background:#ff174d20;filter:blur(30px);border-radius:50%}
+.extra-card.safe{border-color:#65f7ff88;background:linear-gradient(145deg,#101d27,#0c0910)}
+.extra-card.birthday{border-color:#ffb4cf;background:linear-gradient(145deg,#321326,#110b16)}
+.extra-date{font-size:13px;color:#65f7ff;letter-spacing:2px;font-weight:900}
+.extra-card h2{position:relative}
+.extra-card p{position:relative}
+.extra-kicker{font-size:11px;color:#ff9fbe;letter-spacing:1px}
+.extra-banner{
+ border:1px dashed #ff9fbe;border-radius:18px;padding:17px;margin:15px 0;
+ background:linear-gradient(90deg,#ff174d13,#65f7ff09);
+}
+.extra-banner h3{margin-top:0}
+.birthday-art{font-size:55px;text-align:center;filter:drop-shadow(0 0 12px #ff4c9a);animation:heartbeat 1.5s infinite}
+.extra-card .orbit-wrap{width:170px;margin:10px auto}
+.extra-card .orbit-center{width:75px;height:75px;font-size:30px}
+.extra-card .orbit.two{inset:10px}
+.extra-card .orbit.three{inset:20px}
+.extra-card .orbit:before{width:7px;height:7px}
+.extra-footer{text-align:center;color:#a88c9e;font-size:11px;margin:28px 0}
 @media(max-width:540px){
- main{padding:15px 12px 45px}
- .panel{padding:17px}
- .carousel-stage{min-height:370px}
- .carousel-card img{height:245px}
+ main{padding:15px 12px 45px}.panel{padding:17px}
+ .carousel-stage{min-height:370px}.carousel-card img{height:245px}
  .carousel-card{width:83%}
  .carousel-card.prev{transform:translateX(87%) scale(.68)}
  .carousel-card.next{transform:translateX(-87%) scale(.68)}
  .profile-photo{height:320px}
+ .extra-card{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -560,6 +196,23 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <body>
 <div id="particles"></div>
 <div class="scanline"></div>
+
+<!-- شاشة التحذير الجديدة -->
+<div class="warning-screen" id="warningScreen">
+ <div class="warning-box">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-title">تم اختراق جهازك!</div>
+  <p class="warning-line">انتبه... تم تهكير جوالك والوصول لكل الملفات!</p>
+  <div class="terminal" style="text-align:right">
+   <span class="warn">&gt; تم اكتشاف جهاز جابر...</span><br>
+   <span class="ok">&gt; جاري فحص الملفات الوهمية...</span><br>
+   <span class="cyan">&gt; تم العثور على صور وذكريات خطيرة...</span><br>
+   <span class="warn">&gt; المسؤول عن العملية: حلومة 😈</span>
+  </div>
+  <p class="warning-small">تحذير تمثيلي داخل الموقع فقط — لا يتم الوصول إلى ملفات الجهاز أو اختراقه فعلًا.</p>
+  <button class="btn" onclick="dismissWarning()">تابع إذا تجرؤ 😈</button>
+ </div>
+</div>
 
 <div class="hack-screen" id="hackScreen">
  <div>
@@ -572,21 +225,139 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <div class="toast" id="toast"></div>
 
+<!-- زر الملفات الإضافية، لا يغيّر ترتيب الصفحات الأصلية -->
+<button class="extra-launcher" onclick="openExtraFiles()">ملفات سرية إضافية ✦</button>
+
+<!-- نافذة الإضافات المستقلة -->
+<div class="extra-overlay" id="extraOverlay">
+ <div class="extra-inner">
+  <div class="extra-header">
+   <div class="brand">ملفات إضافية • حلومة وجابر</div>
+   <button class="extra-close" onclick="closeExtraFiles()">إغلاق ✕</button>
+  </div>
+
+  <div class="center" style="padding:20px 0">
+   <span class="eyebrow">ARCHIVE UNLOCKED • ملفات جانبية</span>
+   <h1 class="glow">أشياء غريبة عن حلومة وجابر</h1>
+   <p class="small">هذه الإضافات انضمت للأرشيف من غير ما تلغي أي ملف قديم.</p>
+  </div>
+
+  <!-- بداية التعارف -->
+  <article class="extra-card">
+   <div class="extra-date">24 / 01 / 2026</div>
+   <div class="extra-kicker">THE DAY IT ALL STARTED</div>
+   <h2>بداية تعارفهم... يوم ما ينسى 🚑</h2>
+   <p>وهنا كانت حلومة إنسانة رائعة، مركّزة بحياتها، ما تعرف إنها رح تلاقي المافيا جابر ويبدأ الضياع 🙃🫢</p>
+   <div class="extra-banner">
+    <h3>كانت حلومة عايشة حياتها بكل هدوء...</h3>
+    <p>ولا على بالها إن لقاء عابر في أجواء الإسعاف والطوارئ رح يفتح حكاية بهذا الحجم!</p>
+   </div>
+   <div class="center">
+    <div class="orbit-wrap">
+     <div class="orbit"></div><div class="orbit two"></div>
+     <div class="orbit-center">🚑</div>
+    </div>
+    <span class="tag">قبل المافيا جابر</span>
+    <span class="tag">بعد ظهور المسعف: ضياع رسمي 😂</span>
+   </div>
+  </article>
+
+  <!-- اختلاف المود -->
+  <article class="extra-card">
+   <div class="extra-kicker">CASE FILE 02 • PERSONALITY DETECTED</div>
+   <h2>مين مركز أكثر؟ جابر ولا حلومة؟ 😂</h2>
+   <div class="extra-banner">
+    <h3>جابر أبو عصير 🧃</h3>
+    <p>مركز وصاحي أكثر من حلومة، يعرف يتصرف، ويبدو أنه يراقب الموقف بعقل المسعف المحترف.</p>
+   </div>
+   <div class="extra-banner">
+    <h3>أما حلومة... فالوضع مختلف تمامًا 🫠</h3>
+    <p>أول ما تشوف جابر تصير خارج العالم وتنسى كل شيء. ممكن تكون مركزة في ألف موضوع، وفجأة يظهر جابر وتختفي كل المعلومات من الذاكرة 😂</p>
+   </div>
+   <p class="big center">المسعف صاحي... وحلومته دخلت عالم ثاني!</p>
+  </article>
+
+  <!-- كيف حبته -->
+  <article class="extra-card">
+   <div class="extra-kicker">UNEXPLAINED CONNECTION</div>
+   <h2>كيف هذا الجابر بالذات؟ 🫢</h2>
+   <p>حلومة بحياتها ما أعطت أحد وجه بالطريقة هذي، وما كانت تعرف ليش جابر هذا بالذات قدرت تحبه.</p>
+   <p>لكن أرواحهم غير... وفيه شعور ما تعرف تشرحه بالكلام.</p>
+   <div class="extra-banner">
+    <h3>الملف يقول:</h3>
+    <p>حلومة ما عندها تفسير لكل شيء... بس تعرف إن جابر صار شخصًا له مكان مختلف بقلبها.</p>
+   </div>
+  </article>
+
+  <!-- My safe place -->
+  <article class="extra-card safe">
+   <div class="center">
+    <div class="extra-kicker">PERSONAL SECRET • HER NAME FOR HIM</div>
+    <h2 style="color:#65f7ff;font-size:clamp(35px,9vw,57px)">MY SAFE PLACE</h2>
+    <div class="heart">🤍</div>
+    <h2>جابر</h2>
+   </div>
+   <p>حلومة سمت جابر <b>My Safe Place</b> لأنها تحبه.</p>
+   <p>لأن وجوده صار مرتبطًا عندها بشعور الأمان، ولأن مكانته عندها مختلفة عن أي شخص آخر.</p>
+   <div class="extra-banner">
+    <h3>أرواحهم غير...</h3>
+    <p>وبعض الأشخاص يصير اسمهم عندنا أكثر من مجرد اسم؛ يصير معنى وشعور وذكرى.</p>
+   </div>
+  </article>
+
+  <!-- جابر وما يخفيه -->
+  <article class="extra-card">
+   <div class="extra-kicker">UNREAD EMOTIONS • CONFIDENTIAL</div>
+   <h2>أشياء غريبة... جابر وش مخبّي بقلبه؟</h2>
+   <p>جابر أحيانًا ياخذ مواقف بقلبه، وبدل ما يصارح حلومة ويقول لها وش مضايقه، يخليها بقلبه ويسكت...</p>
+   <div class="extra-banner">
+    <h3>يا مسعف القلب، عندنا ملاحظة 😂</h3>
+    <p>حلومة مو قارئة أفكار! إذا في شيء بخاطرك، صارحها بدل ما تخليها تحاول تفك شيفرة الصمت.</p>
+   </div>
+   <div class="center">
+    <span class="tag">جابر الغامض</span>
+    <span class="tag">قسم المكابرة</span>
+    <span class="tag">ملف يحتاج توضيح</span>
+   </div>
+  </article>
+
+  <!-- عيد الميلاد -->
+  <article class="extra-card birthday">
+   <div class="extra-kicker">A DAY TO REMEMBER</div>
+   <h2 class="center">يوم ميلاد حلومة 🎂</h2>
+   <div class="birthday-art">🎂🌹🎁</div>
+   <h2 class="center">28 أكتوبر</h2>
+   <p>جابر احتفل بعيد ميلاد حلومة، اختار المكان، ورتّب الكيكة والورد، وجاب لها الساعة، وانتظرها برا...</p>
+   <div class="extra-banner">
+    <h3>مو مجرد عيد ميلاد...</h3>
+    <p>كانت ذكرى فيها اهتمام وترتيب ومفاجأة، وتفاصيل تظل عالقة في الذاكرة.</p>
+   </div>
+   <div class="center">
+    <span class="tag">الكيكة 🎂</span>
+    <span class="tag">الورد 🌹</span>
+    <span class="tag">الهدية 🎁</span>
+    <span class="tag">ساعة جابر ⌚</span>
+   </div>
+  </article>
+
+  <div class="extra-footer">
+   ملف حلومة الإضافي • كل ذكرى لها مكانها 🤍
+  </div>
+ </div>
+</div>
+
 <main>
  <header class="topbar">
   <div class="brand">حلومه قمر جابر 🤍🤍</div>
   <div class="live"><i></i> ملف سري قيد التشغيل</div>
  </header>
-
  <div class="progress"><span id="progress"></span></div>
 
 <!-- الشاشة 1 -->
 <section class="page active center" id="p1">
  <div class="eyebrow">ملف خاص للغاية • لا يفتح إلا بإذن حلومة</div>
  <div class="orbit-wrap">
-  <div class="orbit"></div>
-  <div class="orbit two"></div>
-  <div class="orbit three"></div>
+  <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
   <div class="orbit-center">🤍</div>
  </div>
  <h1>حلومه قمر جابر</h1>
@@ -659,15 +430,12 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h2 class="center">👑 صاحبة الملف السري</h2>
  <div class="panel center">
   <div class="orbit-wrap" style="width:210px">
-   <div class="orbit"></div>
-   <div class="orbit two"></div>
+   <div class="orbit"></div><div class="orbit two"></div>
    <div class="orbit-center">👑</div>
   </div>
   <h1 class="glow">حلومه قمر جابر</h1>
-  <span class="tag">دلّوعة جابر</span>
-  <span class="tag">حبيبة جابر</span>
-  <span class="tag">قمره</span>
-  <span class="tag">حلومتُه</span>
+  <span class="tag">دلّوعة جابر</span><span class="tag">حبيبة جابر</span>
+  <span class="tag">قمره</span><span class="tag">حلومتُه</span>
   <p>مو مجرد اسم في جهات الاتصال...</p>
   <p class="big">هذه حلومة اللي لها حكاية خاصة مع جابر.</p>
  </div>
@@ -688,22 +456,10 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h2 class="center">🚑 من هنا بدأت الحكاية</h2>
  <p class="center">كل حكاية لها بداية... وبدايتكم ما كانت عادية.</p>
  <div class="storyline">
-  <article>
-   <h3>أول الحكاية</h3>
-   <p>كان اللقاء في أجواء الإسعاف والطوارئ... ومن هناك بدأت حكاية ما كانت بالحسبان.</p>
-  </article>
-  <article>
-   <h3>باي حلومة 👋</h3>
-   <p>حلومة سوّت للمسعف باي بإيدها... والمسعف ضاعت علومه وداخ لما شاف الباي حق حلومة 😂</p>
-  </article>
-  <article>
-   <h3>حكاية خاصة ❤️</h3>
-   <p>بينهم لحظات مجنونة محد يعرفها ولا رح يحسها جابر مع أي بنت.</p>
-  </article>
-  <article>
-   <h3>الحقيقة الخطيرة 😏</h3>
-   <p>جابر يعشق حلومة... بس مشكلته عنيد ويكابر.</p>
-  </article>
+  <article><h3>أول الحكاية</h3><p>كان اللقاء في أجواء الإسعاف والطوارئ... ومن هناك بدأت حكاية ما كانت بالحسبان.</p></article>
+  <article><h3>باي حلومة 👋</h3><p>حلومة سوّت للمسعف باي بإيدها... والمسعف ضاعت علومه وداخ لما شاف الباي حق حلومة 😂</p></article>
+  <article><h3>حكاية خاصة ❤️</h3><p>بينهم لحظات مجنونة محد يعرفها ولا رح يحسها جابر مع أي بنت.</p></article>
+  <article><h3>الحقيقة الخطيرة 😏</h3><p>جابر يعشق حلومة... بس مشكلته عنيد ويكابر.</p></article>
  </div>
  <div class="panel center">
   <p class="big">ولو يلف الكرة الأرضية كلها...</p>
@@ -716,7 +472,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <section class="page" id="p7">
  <h2 class="center">🌀 أرشيف حلومة ومسعف قلبها</h2>
  <p class="center small">الصور تتحرك وتتبدل... اضغط على الصورة لفتح تفاصيل الذكرى.</p>
-
  <div class="carousel-shell">
   <div class="carousel-stage" id="carouselStage"></div>
   <div class="carousel-controls">
@@ -726,24 +481,17 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   </div>
   <p class="swipe-note">اسحب الصور يمينًا ويسارًا أو استخدم الأسهم ✨</p>
  </div>
-
  <div class="panel center">
   <p class="big">كل صورة لها حكاية...</p>
   <p>وكل حكاية لها مكان في أرشيف حلومة 🤍</p>
  </div>
- <div class="center">
-  <button class="btn" onclick="go(8)">التالي: لفات السيارة 🚘</button>
- </div>
+ <div class="center"><button class="btn" onclick="go(8)">التالي: لفات السيارة 🚘</button></div>
 </section>
 
 <!-- الشاشة 8 -->
 <section class="page center" id="p8">
  <h2>🚘 أرشيف لفات السيارة</h2>
- <div class="orbit-wrap">
-  <div class="orbit"></div>
-  <div class="orbit two"></div>
-  <div class="orbit-center">🚘</div>
- </div>
+ <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orbit-center">🚘</div></div>
  <div class="panel">
   <h2 class="glow">لفات حلومة ومسعف قلبها</h2>
   <p>فيه مشاوير تمر وتنتهي...</p>
@@ -775,7 +523,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p>🕵️ جابر الغامض: ملف يحتاج تحقيق.</p>
   <p>❤️ مسعف قلب حلومة: الوظيفة الأهم.</p>
  </div>
-
  <div class="panel">
   <h3>اختبار جابر السريع 😂</h3>
   <p>وش أكثر شيء يميز جابر؟</p>
@@ -784,7 +531,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <button class="game-option" onclick="quizAnswer(2)">ج) عناده ومكابرته</button>
   <div class="result" id="quizResult">اختار يا جابر... نشوف إذا تعرف نفسك 😂</div>
  </div>
-
  <div class="center"><button class="btn" onclick="go(10)">افتح رسالة حلومة 🤍</button></div>
 </section>
 
@@ -801,22 +547,15 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p class="big">أنت مسعف قلبها... وهي دلّوعة جابر وحبيبته.</p>
   <h1 class="glow">حلومه قمر جابر 🤍🤍</h1>
  </div>
-
  <div class="secret" id="secret1">
-  <div class="center">
-   <h3>🔐 رسالة مخفية لجابر</h3>
-   <button class="btn" onclick="openSecret('secret1')">افتح الرسالة السرية</button>
-  </div>
+  <div class="center"><h3>🔐 رسالة مخفية لجابر</h3><button class="btn" onclick="openSecret('secret1')">افتح الرسالة السرية</button></div>
   <div class="secret-content center">
    <p class="big">يا جابر يا حلو...</p>
    <p>ترى حلومة تحب تتأملك وتسمع صوتك، وتحب غناك لها، وتحب كل مرة تضحكون فيها سوا.</p>
    <p>وحتى لو تكابر... ترى ملفك مكشوف عند حلومة 😂❤️</p>
   </div>
  </div>
-
- <div class="center">
-  <button class="btn" onclick="go(11)">اسمع الأغنية اللي لها ذكريات 🎵</button>
- </div>
+ <div class="center"><button class="btn" onclick="go(11)">اسمع الأغنية اللي لها ذكريات 🎵</button></div>
 </section>
 
 <!-- الشاشة 11 -->
@@ -824,8 +563,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h2>🎵 أغنية لها ذكريات بين حلومة وجابر</h2>
  <div class="song-disc"></div>
  <div class="panel">
-  <p class="big">أعوف الدنيا</p>
-  <h2>محمد السالم</h2>
+  <p class="big">أعوف الدنيا</p><h2>محمد السالم</h2>
   <p>بعض الأغاني ما تكون مجرد أغنية...</p>
   <p>تصير مرتبطة بذكرى، وصوت، وشخص، ولحظة ما تنسى.</p>
   <p class="small">اضغط للاستماع عبر يوتيوب.</p>
@@ -843,12 +581,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <!-- الشاشة 12 -->
 <section class="page center" id="p12">
- <div class="orbit-wrap">
-  <div class="orbit"></div>
-  <div class="orbit two"></div>
-  <div class="orbit three"></div>
-  <div class="orbit-center">❤️</div>
- </div>
+ <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div><div class="orbit-center">❤️</div></div>
  <h1 class="glow">تم اعتماد جابر رسميًا</h1>
  <div class="panel">
   <p class="big">مسعف قلب حلومة 🚑</p>
@@ -861,67 +594,69 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <button class="btn secondary" onclick="go(1)">ارجع لبوابة الدخول 🔐</button>
 </section>
 
-<footer>
- ملف حلومة السري • مسعف قلب حلومة • 2026 🤍
-</footer>
+<footer>ملف حلومة السري • مسعف قلب حلومة • 2026 🤍</footer>
 </main>
 
 <script>
-/* إنشاء النجوم المتحركة */
+/* النجوم المتحركة */
 const particleRoot=document.getElementById('particles');
 for(let i=0;i<42;i++){
- const s=document.createElement('i');
- s.className='spark';
+ const s=document.createElement('i');s.className='spark';
  s.style.left=Math.random()*100+'%';
  s.style.animationDelay=(Math.random()*9)+'s';
  s.style.animationDuration=(5+Math.random()*8)+'s';
- s.style.opacity=Math.random();
- particleRoot.appendChild(s);
+ s.style.opacity=Math.random();particleRoot.appendChild(s);
 }
 
-/* تنبيه صغير */
+/* الرسائل والتنبيهات */
 let toastTimer;
 function toast(message){
- const el=document.getElementById('toast');
- el.textContent=message;
- el.classList.add('show');
- clearTimeout(toastTimer);
+ const el=document.getElementById('toast');el.textContent=message;
+ el.classList.add('show');clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
 }
 
-/* صوت إلكتروني من المتصفح بعد ضغط المستخدم */
+/* الصوت الإلكتروني */
 function beepSequence(notes=[660,880,990]){
  try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-  const ctx=new AC();
-  if(ctx.state==='suspended')ctx.resume();
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ctx=new AC();if(ctx.state==='suspended')ctx.resume();
   notes.forEach((hz,i)=>{
-   const osc=ctx.createOscillator();
-   const gain=ctx.createGain();
-   const start=ctx.currentTime+i*.13;
-   osc.type='sine';
-   osc.frequency.value=hz;
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+i*.13;
+   osc.type='sine';osc.frequency.value=hz;
    gain.gain.setValueAtTime(.0001,start);
    gain.gain.exponentialRampToValueAtTime(.10,start+.025);
    gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
-   osc.connect(gain);
-   gain.connect(ctx.destination);
-   osc.start(start);
-   osc.stop(start+.2);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.2);
   });
  }catch(e){}
 }
 function effects(){
  beepSequence();
- try{
-  if(navigator.vibrate)navigator.vibrate([120,60,180,60,240]);
- }catch(e){}
+ try{if(navigator.vibrate)navigator.vibrate([120,60,180,60,240]);}catch(e){}
 }
+
+/* شاشة التحذير الجديدة */
+function dismissWarning(){
+ document.getElementById('warningScreen').classList.add('hide');
+ effects();
+ toast('بدأت عملية الدخول إلى ملف حلومة وجابر 😈');
+}
+
+/* فتح وإغلاق الملفات الإضافية */
+function openExtraFiles(){
+ document.getElementById('extraOverlay').classList.add('show');
+ effects();
+}
+function closeExtraFiles(){
+ document.getElementById('extraOverlay').classList.remove('show');
+ effects();
+}
+
+/* التنقل بين الشاشات الأصلية */
 function go(n){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const target=document.getElementById('p'+n);
- if(target)target.classList.add('active');
+ const target=document.getElementById('p'+n);if(target)target.classList.add('active');
  document.getElementById('progress').style.width=(n/12*100)+'%';
  window.scrollTo({top:0,behavior:'smooth'});
  if(n===7)renderCarousel();
@@ -929,168 +664,79 @@ function go(n){
 }
 
 /* التحقق الأول */
-function normalize(s){
- return s.trim().replace(/\s+/g,' ').toLowerCase();
-}
+function normalize(s){return s.trim().replace(/\s+/g,' ').toLowerCase()}
 function firstVerify(){
  const val=normalize(document.getElementById('answer').value);
  const msg=document.getElementById('firstMsg');
  const accepted=['حلومه حقت جابر','حلومة حقت جابر','حلومه','حلومة'];
- if(!val){
-  msg.textContent='يا جابر ركّز 😂 اكتب حلومه حقت جابر!';
-  effects();
-  return;
- }
- if(!accepted.includes(val)){
-  msg.textContent='خطأ يا أبو عصير 🧃 واضح إنك محتاج عصير قبل التحقق!';
-  effects();
-  return;
- }
- msg.textContent='تم قبول الإجابة الأولى 🤍';
- effects();
- setTimeout(()=>go(3),650);
+ if(!val){msg.textContent='يا جابر ركّز 😂 اكتب حلومه حقت جابر!';effects();return}
+ if(!accepted.includes(val)){msg.textContent='خطأ يا أبو عصير 🧃 واضح إنك محتاج عصير قبل التحقق!';effects();return}
+ msg.textContent='تم قبول الإجابة الأولى 🤍';effects();setTimeout(()=>go(3),650);
 }
 
 /* التحقق الثاني */
 function secondVerify(){
- const field=document.getElementById('jaberName');
- const val=field.value.trim();
+ const field=document.getElementById('jaberName'),val=field.value.trim();
  const msg=document.getElementById('secondMsg');
- if(!val){
-  msg.textContent='واضح كلامي! اكتب اسمك يا جابر 😂';
-  field.focus();
-  effects();
-  return;
- }
- msg.textContent='جاري مطابقة هوية صاحب الملف...';
- effects();
+ if(!val){msg.textContent='واضح كلامي! اكتب اسمك يا جابر 😂';field.focus();effects();return}
+ msg.textContent='جاري مطابقة هوية صاحب الملف...';effects();
  setTimeout(()=>{
-  const screen=document.getElementById('hackScreen');
-  screen.classList.add('show');
+  const screen=document.getElementById('hackScreen');screen.classList.add('show');
   beepSequence([300,700,1000,500,1200]);
-  try{if(navigator.vibrate)navigator.vibrate([200,80,200,80,400]);}catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate([200,80,200,80,400])}catch(e){}
   setTimeout(()=>{
-   screen.classList.remove('show');
-   go(4);
-   toast('تم تهكير قلب جابر بنجاح ❤️');
+   screen.classList.remove('show');go(4);toast('تم تهكير قلب جابر بنجاح ❤️');
   },2400);
  },650);
 }
 
-/* الصور بأسماء GitHub الفعلية */
+/* صور GitHub بالأسماء الفعلية */
 const photoData=[
- {
-  file:'العلاج.jpeg',
-  title:'المسعف في مهمة إنقاذ حلومة 🚑',
-  detail:'صورة أثناء العلاج... حتى في الذكريات، المسعف له بصمته.'
- },
- {
-  file:'ايام الشباب.jpeg',
-  title:'جابر قبل ما تهكره حلومة 😂',
-  detail:'كان يحسب نفسه صعب الاختراق... شوفوا كيف كانت الأمور قبل ظهور حلومة.'
- },
- {
-  file:'طرف صورتنا.jpeg',
-  title:'طرف من حكايتنا ❤️',
-  detail:'تفاصيل صغيرة... بس معناها كبير عند حلومة.'
- },
- {
-  file:'صورتنا اردن.jpeg',
-  title:'ذكريات الأردن 🇯🇴',
-  detail:'مكان وذكرى لها حكاية خاصة.'
- },
- {
-  file:'صورتنا بنفس اللبس.jpeg',
-  title:'نفس الستايل ❤️',
-  detail:'حتى الستايل جمعنا.'
- },
- {
-  file:'صورتنا حضن.jpeg',
-  title:'ذكرى حضن ❤️',
-  detail:'من الذكريات اللي ما تنسى.'
- },
- {
-  file:'صوره ظهرنا حضن.jpeg',
-  title:'مغامرات حلومة ومسعف قلبها',
-  detail:'أرشيف حلومة الخاص... ممنوع العبث 😂'
- },
- {
-  file:'صوره يدنا.jpeg',
-  title:'يدين حلومة وجابر بالعيد',
-  detail:'لقطة صغيرة وذكرى كبيرة.'
- },
- {
-  file:'صوره جاب.jpeg',
-  title:'المسعف صاحب الحكاية',
-  detail:'مسعف قلب حلومة... والملف يتكلم عنه.'
- },
- {
-  file:'صوره جابب.jpeg',
-  title:'جابر قبل وبعد التهكير 😈',
-  detail:'تم رصد المسعف في الأرشيف.'
- }
+ {file:'العلاج.jpeg',title:'المسعف في مهمة إنقاذ حلومة 🚑',detail:'صورة أثناء العلاج... حتى في الذكريات، المسعف له بصمته.'},
+ {file:'ايام الشباب.jpeg',title:'جابر قبل ما تهكره حلومة 😂',detail:'كان يحسب نفسه صعب الاختراق... شوفوا كيف كانت الأمور قبل ظهور حلومة.'},
+ {file:'طرف صورتنا.jpeg',title:'طرف من حكايتنا ❤️',detail:'تفاصيل صغيرة... بس معناها كبير عند حلومة.'},
+ {file:'صورتنا اردن.jpeg',title:'ذكريات الأردن 🇯🇴',detail:'مكان وذكرى لها حكاية خاصة.'},
+ {file:'صورتنا بنفس اللبس.jpeg',title:'نفس الستايل ❤️',detail:'حتى الستايل جمعنا.'},
+ {file:'صورتنا حضن.jpeg',title:'ذكرى حضن ❤️',detail:'من الذكريات اللي ما تنسى.'},
+ {file:'صوره ظهرنا حضن.jpeg',title:'مغامرات حلومة ومسعف قلبها',detail:'أرشيف حلومة الخاص... ممنوع العبث 😂'},
+ {file:'صوره يدنا.jpeg',title:'يدين حلومة وجابر بالعيد',detail:'لقطة صغيرة وذكرى كبيرة.'},
+ {file:'صوره جاب.jpeg',title:'المسعف صاحب الحكاية',detail:'مسعف قلب حلومة... والملف يتكلم عنه.'},
+ {file:'صوره جابب.jpeg',title:'جابر قبل وبعد التهكير 😈',detail:'تم رصد المسعف في الأرشيف.'}
 ];
-
-function photoURL(filename){
- return encodeURI(filename);
-}
+function photoURL(filename){return encodeURI(filename)}
 function loadPhoto(img,filename){
  img.src=photoURL(filename);
  img.onerror=()=>{
-  img.onerror=null;
-  img.alt='الصورة غير موجودة: '+filename;
-  img.style.display='none';
-  const note=document.createElement('div');
-  note.className='small';
-  note.textContent='تعذر تحميل الصورة: '+filename;
-  img.parentElement.appendChild(note);
+  img.onerror=null;img.alt='الصورة غير موجودة: '+filename;img.style.display='none';
+  const note=document.createElement('div');note.className='small';
+  note.textContent='تعذر تحميل الصورة: '+filename;img.parentElement.appendChild(note);
  };
 }
 
-/* معرض الصور المتحرك */
-let photoIndex=0;
-let carouselBuilt=false;
-let startTouchX=null;
+/* معرض الصور */
+let photoIndex=0,carouselBuilt=false,startTouchX=null;
 function renderCarousel(){
  if(carouselBuilt)return;
  const stage=document.getElementById('carouselStage');
  photoData.forEach((item,i)=>{
-  const card=document.createElement('article');
-  card.className='carousel-card';
-  card.dataset.index=i;
-  const img=document.createElement('img');
-  img.alt=item.title;
-  loadPhoto(img,item.file);
-  const cap=document.createElement('div');
-  cap.className='photo-caption';
-  const title=document.createElement('strong');
-  title.textContent=item.title;
-  const hint=document.createElement('p');
-  hint.textContent='اضغط لقراءة الذكرى';
-  const detail=document.createElement('div');
-  detail.className='photo-detail';
-  detail.textContent=item.detail;
-  cap.append(title,hint);
-  card.append(img,cap,detail);
+  const card=document.createElement('article');card.className='carousel-card';card.dataset.index=i;
+  const img=document.createElement('img');img.alt=item.title;loadPhoto(img,item.file);
+  const cap=document.createElement('div');cap.className='photo-caption';
+  const title=document.createElement('strong');title.textContent=item.title;
+  const hint=document.createElement('p');hint.textContent='اضغط لقراءة الذكرى';
+  const detail=document.createElement('div');detail.className='photo-detail';detail.textContent=item.detail;
+  cap.append(title,hint);card.append(img,cap,detail);stage.appendChild(card);
   card.addEventListener('click',()=>{
-   if(card.classList.contains('current')){
-    card.classList.toggle('expanded');
-    effects();
-   }else{
-    photoIndex=i;
-    updateCarousel();
-   }
+   if(card.classList.contains('current')){card.classList.toggle('expanded');effects()}
+   else{photoIndex=i;updateCarousel()}
   });
-  stage.appendChild(card);
  });
- carouselBuilt=true;
- updateCarousel();
+ carouselBuilt=true;updateCarousel();
 }
 function updateCarousel(){
  const cards=[...document.querySelectorAll('.carousel-card')];
  cards.forEach((card,i)=>{
-  card.classList.remove('prev','next','current','hidden');
-  card.classList.remove('expanded');
+  card.classList.remove('prev','next','current','hidden','expanded');
   if(i===photoIndex)card.classList.add('current');
   else if(i===(photoIndex-1+cards.length)%cards.length)card.classList.add('prev');
   else if(i===(photoIndex+1)%cards.length)card.classList.add('next');
@@ -1100,42 +746,30 @@ function updateCarousel(){
 }
 function movePhoto(direction){
  photoIndex=(photoIndex+direction+photoData.length)%photoData.length;
- updateCarousel();
- effects();
+ updateCarousel();effects();
 }
 const stage=document.getElementById('carouselStage');
-stage.addEventListener('touchstart',e=>{
- startTouchX=e.changedTouches[0].screenX;
-},{passive:true});
+stage.addEventListener('touchstart',e=>{startTouchX=e.changedTouches[0].screenX},{passive:true});
 stage.addEventListener('touchend',e=>{
  if(startTouchX===null)return;
  const dx=e.changedTouches[0].screenX-startTouchX;
- if(Math.abs(dx)>45)movePhoto(dx>0?-1:1);
- startTouchX=null;
+ if(Math.abs(dx)>45)movePhoto(dx>0?-1:1);startTouchX=null;
 },{passive:true});
 
-/* صورة جابر الشخصية */
+/* صورة جابر */
 loadPhoto(document.getElementById('profilePhoto'),'صوره جاب.jpeg');
 
-/* لعبة جابر أبو عصير */
+/* اختبار جابر أبو عصير */
 function quizAnswer(choice){
  const result=document.getElementById('quizResult');
- if(choice===1){
-  result.textContent='تم تأكيد الهوية 😂 جابر أبو عصير صاحب المواهب العجيبة!';
- }else if(choice===2){
-  result.textContent='إجابة صحيحة جزئيًا... العناد عنده نظام تشغيل مستقل 😂';
- }else{
-  result.textContent='هههههه يا جابر لا تكذب على النظام، عندنا أرشيف كامل!';
- }
+ if(choice===1)result.textContent='تم تأكيد الهوية 😂 جابر أبو عصير صاحب المواهب العجيبة!';
+ else if(choice===2)result.textContent='إجابة صحيحة جزئيًا... العناد عنده نظام تشغيل مستقل 😂';
+ else result.textContent='هههههه يا جابر لا تكذب على النظام، عندنا أرشيف كامل!';
  effects();
 }
 
 /* الرسالة المخفية */
-function openSecret(id){
- const el=document.getElementById(id);
- el.classList.toggle('open');
- effects();
-}
+function openSecret(id){document.getElementById(id).classList.toggle('open');effects()}
 
 /* الأغنية */
 function playSong(){
@@ -1149,32 +783,17 @@ function playSong(){
 function lastQuestion(){
  const val=normalize(document.getElementById('lastAnswer').value);
  const result=document.getElementById('lastResult');
- if(!val){
-  result.textContent='واضح كلامي يا جابر! اكتب اسمها 😂';
-  effects();
-  return;
- }
- if(val.includes('حلوم')){
-  result.textContent='إجابة صحيحة يا مسعف! دلّوعة جابر هي حلومة 🤍🤍';
-  effects();
-  return;
- }
- result.textContent='يا جابر لا تحاول تغيّر الملف 😂 جرّب مرة ثانية!';
- effects();
+ if(!val){result.textContent='واضح كلامي يا جابر! اكتب اسمها 😂';effects();return}
+ if(val.includes('حلوم')){result.textContent='إجابة صحيحة يا مسعف! دلّوعة جابر هي حلومة 🤍🤍';effects();return}
+ result.textContent='يا جابر لا تحاول تغيّر الملف 😂 جرّب مرة ثانية!';effects();
 }
 
-/* دعم زر Enter في حقول التحقق */
-document.getElementById('answer').addEventListener('keydown',e=>{
- if(e.key==='Enter')firstVerify();
-});
-document.getElementById('jaberName').addEventListener('keydown',e=>{
- if(e.key==='Enter')secondVerify();
-});
-document.getElementById('lastAnswer').addEventListener('keydown',e=>{
- if(e.key==='Enter')lastQuestion();
-});
+/* دعم زر Enter */
+document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')firstVerify()});
+document.getElementById('jaberName').addEventListener('keydown',e=>{if(e.key==='Enter')secondVerify()});
+document.getElementById('lastAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')lastQuestion()});
 
-/* جهّز المعرض مبكرًا */
+/* تجهيز معرض الصور */
 renderCarousel();
 </script>
 </body>
