@@ -94,6 +94,13 @@ p{line-height:2;color:#eee}
 .storyline{border-right:2px solid #ff4770;padding-right:20px;margin:25px 5px}
 .storyline article{position:relative;margin:25px 0}
 .storyline article:before{content:"♥️";position:absolute;right:-29px;color:#ff4770;text-shadow:0 0 12px #ff174d}
+.story-toggle{
+ width:100%;text-align:right;border:1px solid #ff477077;border-radius:16px;
+ padding:15px;background:linear-gradient(145deg,#211020,#100a15);
+ color:#ffb4cd;font-weight:900;font-size:16px;
+}
+.story-reveal{display:none;padding:14px 17px;margin-top:8px;border:1px solid #65f7ff66;border-radius:14px;background:#0d1720}
+.story-reveal.open{display:block;animation:pageIn .4s}
 .carousel-shell{position:relative;margin:20px 0;padding:18px 5px;border-radius:24px;background:radial-gradient(ellipse,#3b142d66,transparent 70%)}
 .carousel-stage{position:relative;width:100%;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .carousel-card{width:min(78%,380px);position:absolute;border:1px solid #ff729d99;border-radius:23px;background:linear-gradient(145deg,#271525,#0e0a12);overflow:hidden;box-shadow:0 0 30px #ff174d33;transition:transform .55s,opacity .55s,filter .55s;cursor:pointer}
@@ -122,7 +129,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* بوابة الدخول الجديدة */
+/* بوابة الدخول */
 .warning-screen{
  position:fixed;inset:0;z-index:200;display:grid;place-items:center;
  padding:20px;background:radial-gradient(circle,#321020,#050308 72%);
@@ -221,7 +228,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <div id="particles"></div>
 <div class="scanline"></div>
 
-<!-- بوابة الدخول: ترحيب ثم تصريح ثم اسم الحبيبة -->
+<!-- بوابة الدخول -->
 <div class="warning-screen" id="warningScreen">
  <div class="warning-box">
 
@@ -256,7 +263,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  </div>
 </div>
 
-<!-- مشهد التهكير الأول بعد التحقق -->
+<!-- مشهد التهكير الأول -->
 <div class="intro-hack" id="introHack">
  <div>
   <div class="hack-title">جاري التهكير...</div>
@@ -271,7 +278,20 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  </div>
 </div>
 
-<!-- مشهد نجاح التحقق الأصلي -->
+<!-- رسالة الاختراق المطلوبة -->
+<div class="hack-screen" id="nicknameWarning">
+ <div>
+  <div class="hack-title">تحذير أمني!</div>
+  <div class="warning-icon">⚠️</div>
+  <p class="hack-sub" style="font-weight:900;line-height:2">
+   تم اختراق جهازك!<br>
+   انتبه، تم تهكير جوالك والوصول لكل الملفات
+  </p>
+  <p class="small">جاري تجهيز ملف صاحب الحكاية...</p>
+ </div>
+</div>
+
+<!-- شاشة نجاح التحقق -->
 <div class="hack-screen" id="hackScreen">
  <div>
   <div class="hack-title">تم التهكير بنجاح!</div>
@@ -286,7 +306,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <button class="extra-launcher" onclick="openExtraFiles()">ملفات سرية إضافية ✦</button>
 
-<!-- نافذة الملفات الإضافية -->
+<!-- الملفات الإضافية -->
 <div class="extra-overlay" id="extraOverlay">
  <div class="extra-inner">
   <div class="extra-header">
@@ -376,7 +396,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    </div>
   </article>
 
-  <!-- ذكرى اليوم الخاص -->
   <article class="extra-card birthday">
    <div class="extra-kicker">A DAY TO REMEMBER</div>
    <h2 class="center">يوم خاص لحلومة 🤍</h2>
@@ -388,7 +407,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
     <p>بعض الأيام تنحفظ لأنها كانت مليانة اهتمام، ولأن الشخص اللي فيها يعرف كيف يخليها مميزة.</p>
    </div>
 
-   <!-- قصة اللبس المخفية بالضغط -->
    <div class="extra-banner">
     <h3>فيه تفصيلة ثانية في هاليوم... 🫢</h3>
     <p>فيه لبس له حكاية خاصة بين حلومة وجابر.</p>
@@ -407,7 +425,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    </div>
   </article>
 
-  <!-- مساحة الموقع الخاصة -->
   <article class="extra-card safe">
    <div class="center">
     <div class="extra-kicker">PRIVATE SPACE • ALWAYS GROWING</div>
@@ -471,7 +488,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  </div>
  <div class="panel">
   <div class="heart">💗</div>
-  <p class="big">اكتب: حلومه حقت جابر</p>
+  <p class="big">اكتب حلومة حبيبة جابر</p>
   <input class="input" id="answer" placeholder="اكتب الإجابة هنا">
   <button class="btn" onclick="firstVerify()">تحقق من الإجابة</button>
   <div class="result" id="firstMsg">بانتظار الإجابة...</div>
@@ -485,13 +502,25 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   &gt; تم قبول الإجابة الأولى...<br>
   &gt; بقي التحقق من صاحب الملف...<br>
   &gt; تم رصد مسعف القلب...<br>
-  &gt; مطلوب تأكيد الاسم.
+  &gt; مطلوب تأكيد اللقب السري.
  </div>
  <h1 class="glow">لحظة يا جابر 😏</h1>
- <p class="big">اكتب اسمك يا جابر</p>
- <input class="input" id="jaberName" placeholder="اكتب اسمك يا جابر">
- <button class="btn" onclick="secondVerify()">تأكيد الهوية</button>
- <div class="result" id="secondMsg">ننتظر صاحب الملف...</div>
+ <p class="big">اكتب الاسم اللي تناديك فيه حلومة دايمًا؟</p>
+ <p class="small">تلميح: مسعف قلبي أو حبيبي الحلو</p>
+ <input class="input" id="nicknameAnswer" placeholder="اكتب لقبك عند حلومة">
+ <button class="btn" onclick="nicknameVerify()">تأكيد اللقب</button>
+ <div class="result" id="nicknameMsg">ننتظر لقب المسعف...</div>
+ <div id="jaberNameStep" style="display:none;margin-top:22px">
+  <div class="terminal">
+   <span class="ok">&gt; تم قبول اللقب السري بنجاح.</span><br>
+   <span class="cyan">&gt; اكتمل فحص الجهاز...</span><br>
+   <span class="warn">&gt; مطلوب اسم صاحب الحكاية.</span>
+  </div>
+  <h2 class="glow">صاحب الحكاية، ادخل اسم حبيب حلومة</h2>
+  <input class="input" id="jaberName" placeholder="اكتب اسم جابر">
+  <button class="btn" onclick="secondVerify()">تأكيد الهوية</button>
+  <div class="result" id="secondMsg">ننتظر صاحب الملف...</div>
+ </div>
 </section>
 
 <!-- الشاشة 4 -->
@@ -504,11 +533,11 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p>تم فتح الملف السري: حلومة قمر جابر.</p>
   <p>تم تعطيل وضع المكابرة مؤقتًا... 😂</p>
   <div class="extra-banner">
-   <h3>🇮🇶 تحديث النظام: النسخة العراقية</h3>
-   <p>مود جابر صار يحب عراقي! تم رصد كلمات حلومة وتعابيرها وهي تدخل قاموس المسعف بدون استئذان 😂</p>
-   <p>صار يقلّد كلمات حلومة وتطلع منه بعض تعابيرها من غير ما ينتبه!</p>
-   <p class="big">مستوى التأثر بحلومة: خطير جدًا! ❤️‍🔥</p>
-   <p>تم الاستيلاء على المشاعر... حتى الأشياء اللي جابر يحاول يخبيها وينكرها ويقاومها.</p>
+   <h3>تحديث النظام: تأثير حلومة على جابر 🤍</h3>
+   <p>جابر بدأ يحب الأغاني العراقية بسبب حلومة، وصار يسمعها ويربطها فيها.</p>
+   <p>والأخطر إنه التقط كلمات حلومة وتعابيرها وصار يستخدمها من كثر ما تعوّد يسمعها منها 😂</p>
+   <p>جابر يعشق حلومة، بس عنيد ويكابر ويحاول ينكر اللي بقلبه.</p>
+   <p class="big">والحقيقة؟ حلومة خلّته يعيش شعور الحب الحقيقي ❤️‍🔥</p>
   </div>
  </div>
  <div class="terminal" id="successTerminal">
@@ -517,7 +546,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <span class="cyan">&gt; المسعف: جابر</span><br>
   <span class="warn">&gt; دلّوعة القلب: حلومة</span><br>
   <span class="ok">&gt; حالة القلب والروح: تم الاختراق ❤️‍🔥</span><br>
-  <span class="cyan">&gt; وضع النسخة العراقية: نشط 🇮🇶</span>
+  <span class="cyan">&gt; مستوى التأثر بحلومة: مرتفع جدًا</span>
  </div>
  <button class="btn" onclick="go(5)">افتح ملف حلومة</button>
 </section>
@@ -544,6 +573,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <h2>جابر يحيى جابر البارقي</h2>
   <p>المهنة: مسعف قلب حلومة 🚑</p>
   <p>تاريخ الميلاد: 11 / 4 / 1988</p>
+  <p>العمر: 38 سنة</p>
   <p>البرج: الحمل ♈</p>
   <p class="small">تنبيه: العناد صفة مثبتة في هذا الملف 😂</p>
  </div>
@@ -555,10 +585,39 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h2 class="center">🚑 من هنا بدأت الحكاية</h2>
  <p class="center">كل حكاية لها بداية... وبدايتكم ما كانت عادية.</p>
  <div class="storyline">
-  <article><h3>أول الحكاية</h3><p>كان اللقاء في أجواء الإسعاف والطوارئ... ومن هناك بدأت حكاية ما كانت بالحسبان.</p></article>
-  <article><h3>باي حلومة 👋</h3><p>حلومة سوّت للمسعف باي بإيدها... والمسعف ضاعت علومه وداخ لما شاف الباي حق حلومة 😂</p></article>
-  <article><h3>حكاية خاصة ❤️</h3><p>بينهم لحظات مجنونة محد يعرفها ولا رح يحسها جابر مع أي بنت.</p></article>
-  <article><h3>الحقيقة الخطيرة 😏</h3><p>جابر يعشق حلومة... بس مشكلته عنيد ويكابر.</p></article>
+
+  <article>
+   <button class="story-toggle" onclick="toggleStory('story1')">🚑 أول الحكاية • اضغط واكتشف</button>
+   <div class="story-reveal" id="story1">
+    <h3>أول لقاء</h3>
+    <p>كان اللقاء في أجواء الإسعاف والطوارئ... ومن هناك بدأت حكاية ما كانت بالحسبان.</p>
+   </div>
+  </article>
+
+  <article>
+   <button class="story-toggle" onclick="toggleStory('story2')">👋 باي حلومة • اضغط واكتشف</button>
+   <div class="story-reveal" id="story2">
+    <h3>باي حلومة 👋</h3>
+    <p>حلومة سوّت للمسعف باي بإيدها... والمسعف ضاعت علومه وداخ لما شاف الباي حق حلومة 😂</p>
+   </div>
+  </article>
+
+  <article>
+   <button class="story-toggle" onclick="toggleStory('story3')">❤️ حكاية خاصة • اضغط واكتشف</button>
+   <div class="story-reveal" id="story3">
+    <h3>حكاية خاصة ❤️</h3>
+    <p>بينهم لحظات مجنونة محد يعرفها ولا رح يحسها جابر مع أي بنت.</p>
+   </div>
+  </article>
+
+  <article>
+   <button class="story-toggle" onclick="toggleStory('story4')">😏 الحقيقة الخطيرة • اضغط واكتشف</button>
+   <div class="story-reveal" id="story4">
+    <h3>الحقيقة الخطيرة 😏</h3>
+    <p>جابر يعشق حلومة... بس مشكلته عنيد ويكابر.</p>
+   </div>
+  </article>
+
  </div>
  <div class="panel center">
   <p class="big">ولو يلف الكرة الأرضية كلها...</p>
@@ -569,7 +628,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <!-- الشاشة 7 -->
 <section class="page" id="p7">
- <h2 class="center">🌀 أرشيف حلومة ومسعف قلبها</h2>
+ <h2 class="center">🌀 أرشيف حلومة وجابر 🤍</h2>
  <p class="center small">الصور تتحرك وتتبدل... اضغط على الصورة لفتح تفاصيل الذكرى.</p>
  <div class="carousel-shell">
   <div class="carousel-stage" id="carouselStage"></div>
@@ -582,7 +641,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  </div>
  <div class="panel center">
   <p class="big">كل صورة لها حكاية...</p>
-  <p>وكل حكاية لها مكان في أرشيف حلومة 🤍</p>
+  <p>وكل حكاية لها مكان في أرشيف حلومة وجابر 🤍</p>
  </div>
  <div class="center"><button class="btn" onclick="go(8)">التالي: لفات السيارة 🚘</button></div>
 </section>
@@ -633,6 +692,16 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <button class="game-option" onclick="quizAnswer(2)">ج) عناده ومكابرته</button>
   <div class="result" id="quizResult">اختار يا جابر... نشوف إذا تعرف نفسك 😂</div>
  </div>
+
+ <div class="panel">
+  <h3>اختبار الذاكرة الثاني 🫢</h3>
+  <p class="big">وين أول مكان حضنت حلومة فيه؟</p>
+  <button class="game-option" onclick="hugQuiz(0)">جنب الإسعاف</button>
+  <button class="game-option" onclick="hugQuiz(1)">عند المسجد</button>
+  <button class="game-option" onclick="hugQuiz(2)">بالسيارة</button>
+  <div class="result" id="hugQuizResult">نشوف ذاكرتك يا جابر... لا تخيّب ظن حلومة 😂</div>
+ </div>
+
  <div class="center"><button class="btn" onclick="go(10)">افتح رسالة حلومة 🤍</button></div>
 </section>
 
@@ -646,6 +715,9 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p>حلومة تعشق جابر، وتحب تضحك معه، وتسمع صوته، وتتأمله، وتعيش معه تفاصيل اللحظات الحلوة.</p>
   <p>تحب غناه لها، وتحب لما يشاركها أغنية، وتحس إن بعض الأغاني صارت مرتبطة بذكرياتهم.</p>
   <p>تحب لفاتهم بالسيارة، وسوالفهم، والضحك اللي ما ينتهي مع جابر أبو عصير 😂</p>
+  <p>وفيه شيء بينهم تحسه حلومة حتى لو ما عرفوا يشرحونه: قلوبهم وعقولهم تفهم بعض، وبينهم انسجام يخلي كل واحد يعرف الثاني من نبرة صوته وكلامه وتفاصيله.</p>
+  <p>وتحب حلومة إن جابر يكون على طبيعته معها؛ يحكي لها عن شخصيته الحقيقية، وعيوبه، وسوالفه، ومواقفه الغريبة والمجنونة والمثيرة، بدون ما يحاول يظهر بصورة مثالية طول الوقت.</p>
+  <p>هي تحبه مثل ما هو، بكل طباعه وتفاصيله، وتحب تشوف جوانبه المختلفة اللي ما يطلعها لكل أحد.</p>
   <p class="big">أنت مسعف قلبها... وهي دلّوعة جابر وحبيبته.</p>
   <h1 class="glow">حلومه قمر جابر 🤍🤍</h1>
  </div>
@@ -654,6 +726,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="secret-content center">
    <p class="big">يا جابر يا حلو...</p>
    <p>ترى حلومة تحب تتأملك وتسمع صوتك، وتحب غناك لها، وتحب كل مرة تضحكون فيها سوا.</p>
+   <p>وتحب لما تكون على طبيعتك معها، وتحكي لها كل سوالفك وتفاصيلك، حتى الأشياء الغريبة اللي تضحك أو تستغرب منها.</p>
    <p>وحتى لو تكابر... ترى ملفك مكشوف عند حلومة 😂❤️</p>
   </div>
  </div>
@@ -767,21 +840,21 @@ function showSweetheartCheck(){
  setTimeout(()=>document.getElementById('sweetheartName').focus(),250);
 }
 
-/* التحقق من اسم الحبيبة */
+/* توحيد الكتابة */
 function normalize(s){
  return s.trim().replace(/\s+/g,' ').toLowerCase();
 }
+
+/* التحقق من اسم الحبيبة */
 function verifySweetheart(){
  const field=document.getElementById('sweetheartName');
  const value=normalize(field.value);
  const error=document.getElementById('sweetheartError');
  const accepted=[
-  'حلومه',
-  'حلومة',
-  'حلومه قمر جابر',
-  'حلومة قمر جابر',
-  'حبيبة جابر',
-  'حبيبه جابر'
+  'حلومه','حلومة',
+  'حلومه قمر جابر','حلومة قمر جابر',
+  'حبيبة جابر','حبيبه جابر',
+  'حلومه حبيبة جابر','حلومة حبيبة جابر'
  ];
  if(!value){
   error.textContent='يا جابر! اكتب اسم حبيبتك أول 😂';
@@ -800,7 +873,7 @@ function verifySweetheart(){
  setTimeout(startIntroHack,700);
 }
 
-/* التحذير ثم التهكير ثم الصفحة الأولى */
+/* التهكير الأول بعد بوابة الدخول */
 function startIntroHack(){
  document.getElementById('warningScreen').classList.add('hide');
  const intro=document.getElementById('introHack');
@@ -812,6 +885,45 @@ function startIntroHack(){
   go(1);
   toast('تم فتح ملف حلومة وجابر 🤍');
  },4300);
+}
+
+/* التحقق من لقب جابر */
+function nicknameVerify(){
+ const field=document.getElementById('nicknameAnswer');
+ const val=normalize(field.value);
+ const msg=document.getElementById('nicknameMsg');
+ const accepted=['مسعف قلبي','حبيبي الحلو'];
+ if(!val){
+  msg.textContent='اكتب اللقب يا جابر 😂';
+  field.focus();
+  effects();
+  return;
+ }
+ if(!accepted.includes(val)){
+  msg.textContent='فشلت، حاول مرة أخرى';
+  field.focus();
+  effects();
+  return;
+ }
+ msg.textContent='تم قبول اللقب السري 🤍';
+ effects();
+ showNicknameWarning();
+}
+
+/* رسالة الاختراق المطلوبة ثم فتح خانة اسم جابر */
+function showNicknameWarning(){
+ const warning=document.getElementById('nicknameWarning');
+ warning.classList.add('show');
+ effects();
+ beepSequence([300,500,900,1200,600,1000]);
+ try{if(navigator.vibrate)navigator.vibrate([250,80,250,80,450])}catch(e){}
+ setTimeout(()=>{
+  warning.classList.remove('show');
+  document.getElementById('jaberNameStep').style.display='block';
+  document.getElementById('jaberName').focus();
+  document.getElementById('jaberNameStep').scrollIntoView({behavior:'smooth',block:'center'});
+  toast('تم فتح خطوة صاحب الحكاية 🔐');
+ },3300);
 }
 
 /* الملفات الإضافية */
@@ -834,6 +946,13 @@ function toggleOutfitStory(){
  }
 }
 
+/* فتح بطاقات بداية الحكاية */
+function toggleStory(id){
+ const story=document.getElementById(id);
+ story.classList.toggle('open');
+ effects();
+}
+
 /* التنقل بين الشاشات الأصلية */
 function go(n){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -849,9 +968,16 @@ function go(n){
 function firstVerify(){
  const val=normalize(document.getElementById('answer').value);
  const msg=document.getElementById('firstMsg');
- const accepted=['حلومه حقت جابر','حلومة حقت جابر','حلومه','حلومة'];
+ const accepted=[
+  'حلومه حبيبة جابر',
+  'حلومة حبيبة جابر',
+  'حلومه حبيبه جابر',
+  'حلومة حبيبه جابر',
+  'حلومه حقت جابر',
+  'حلومة حقت جابر'
+ ];
  if(!val){
-  msg.textContent='يا جابر ركّز 😂 اكتب حلومه حقت جابر!';
+  msg.textContent='يا جابر ركّز 😂 اكتب حلومة حبيبة جابر!';
   effects();return;
  }
  if(!accepted.includes(val)){
@@ -863,13 +989,21 @@ function firstVerify(){
  setTimeout(()=>go(3),650);
 }
 
-/* التحقق الثاني */
+/* التحقق من اسم جابر */
 function secondVerify(){
  const field=document.getElementById('jaberName');
- const val=field.value.trim();
+ const val=normalize(field.value);
  const msg=document.getElementById('secondMsg');
+ const accepted=[
+  'جابر','جابر يحيى جابر البارقي',
+  'جابر البارقي','جابر يحيى'
+ ];
  if(!val){
   msg.textContent='واضح كلامي! اكتب اسمك يا جابر 😂';
+  field.focus();effects();return;
+ }
+ if(!accepted.includes(val)){
+  msg.textContent='الاسم غير مطابق يا صاحب الحكاية... حاول مرة ثانية 😏';
   field.focus();effects();return;
  }
  msg.textContent='جاري مطابقة هوية صاحب الملف...';
@@ -887,18 +1021,18 @@ function secondVerify(){
  },650);
 }
 
-/* أسماء الصور */
+/* أسماء الصور - الترتيب المطلوب */
 const photoData=[
  {file:'العلاج.jpeg',title:'المسعف في مهمة إنقاذ حلومة 🚑',detail:'صورة أثناء العلاج... حتى في الذكريات، المسعف له بصمته.'},
  {file:'ايام الشباب.jpeg',title:'جابر قبل ما تهكره حلومة 😂',detail:'كان يحسب نفسه صعب الاختراق... شوفوا كيف كانت الأمور قبل ظهور حلومة.'},
- {file:'طرف صورتنا.jpeg',title:'طرف من حكايتنا ❤️',detail:'تفاصيل صغيرة... بس معناها كبير عند حلومة.'},
  {file:'صورتنا اردن.jpeg',title:'ذكريات الأردن 🇯🇴',detail:'مكان وذكرى لها حكاية خاصة.'},
  {file:'صورتنا بنفس اللبس.jpeg',title:'نفس الستايل ❤️',detail:'حتى الستايل جمعنا.'},
  {file:'صورتنا حضن.jpeg',title:'ذكرى حضن ❤️',detail:'من الذكريات اللي ما تنسى.'},
+ {file:'صوره جاب.jpeg',title:'المسعف صاحب الحكاية',detail:'مسعف قلب حلومة... والملف يتكلم عنه.'},
+ {file:'صوره جابب.jpeg',title:'جابر قبل وبعد التهكير 😈',detail:'تم رصد المسعف في الأرشيف.'},
  {file:'صوره ظهرنا حضن.jpeg',title:'مغامرات حلومة ومسعف قلبها',detail:'أرشيف حلومة الخاص... ممنوع العبث 😂'},
  {file:'صوره يدنا.jpeg',title:'يدين حلومة وجابر بالعيد',detail:'لقطة صغيرة وذكرى كبيرة.'},
- {file:'صوره جاب.jpeg',title:'المسعف صاحب الحكاية',detail:'مسعف قلب حلومة... والملف يتكلم عنه.'},
- {file:'صوره جابب.jpeg',title:'جابر قبل وبعد التهكير 😈',detail:'تم رصد المسعف في الأرشيف.'}
+ {file:'طرف صورتنا.jpeg',title:'طرف من حكايتنا ❤️',detail:'تفاصيل صغيرة... بس معناها كبير.'}
 ];
 function photoURL(filename){return encodeURI(filename)}
 function loadPhoto(img,filename){
@@ -990,6 +1124,17 @@ function quizAnswer(choice){
  effects();
 }
 
+/* سؤال أول حضن */
+function hugQuiz(choice){
+ const result=document.getElementById('hugQuizResult');
+ if(choice===1){
+  result.textContent='صح يا جابر! 👏🤍 الذاكرة شغّالة، أول حضن كان عند المسجد.';
+ }else{
+  result.textContent='كل ذكرياتك أنت وحلومة مجنونة، والمشكلة إنك وعدتها بأشياء كثير... إن شاء الله تنفذ وعودك بس 😉😉😉🚑';
+ }
+ effects();
+}
+
 /* الرسالة المخفية */
 function openSecret(id){
  document.getElementById(id).classList.toggle('open');
@@ -1026,6 +1171,9 @@ document.getElementById('sweetheartName').addEventListener('keydown',e=>{
 });
 document.getElementById('answer').addEventListener('keydown',e=>{
  if(e.key==='Enter')firstVerify();
+});
+document.getElementById('nicknameAnswer').addEventListener('keydown',e=>{
+ if(e.key==='Enter')nicknameVerify();
 });
 document.getElementById('jaberName').addEventListener('keydown',e=>{
  if(e.key==='Enter')secondVerify();
