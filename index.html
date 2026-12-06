@@ -1,5 +1,139 @@
 <!DOCTYPE html>
-<html lang="ar">
-<head><meta charset="UTF-8"><title>اختبار جابر</title></head>
-<body><h1>مسعف قلبي ❤️</h1><p>الموقع اشتغل!</p></body>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسعف قلبي × قمر جابر</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08090d;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
+header{text-align:center;padding:65px 18px 45px;background:radial-gradient(circle at top,#421027,#08090d 70%)}
+h1{font-size:clamp(30px,7vw,54px);margin:12px 0;color:#ff477e}
+h2{color:#ff477e}
+p{line-height:2;color:#d4d4dc}
+small{color:#aaa}
+button{background:#ff477e;color:#fff;border:0;border-radius:25px;padding:13px 24px;font-size:16px;cursor:pointer}
+input{background:#151720;border:1px solid #ff477e;color:white;border-radius:12px;padding:13px;text-align:center;width:min(280px,90%)}
+section{max-width:900px;margin:30px auto;padding:28px 20px}
+.panel{background:#11131b;border:1px solid #29232d;border-radius:18px;padding:24px;margin:18px 0}
+.center{text-align:center}
+.glow{color:#ff477e;text-shadow:0 0 15px #ff477e}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gallery img{width:100%;height:270px;object-fit:cover;border-radius:15px;border:1px solid #39303a}
+.hidden{display:none}
+.tag{display:inline-block;border:1px solid #ff477e;color:#ff8cad;border-radius:20px;padding:7px 13px;margin:5px}
+footer{text-align:center;padding:40px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<div class="glow">ملف خاص • ممنوع العبث</div>
+<h1>مسعف قلبي × قمر جابر</h1>
+<p>فيه شخص واحد قدر يخترق النظام...</p>
+<button onclick="document.getElementById('verify').scrollIntoView({behavior:'smooth'})">افتح الملف السري</button>
+</header>
+
+<section id="verify" class="center">
+<div class="panel">
+<h2>🔐 التحقق من الهوية</h2>
+<p>جاري البحث عن مسعف قلبي...</p>
+<input id="name" placeholder="اكتب اسمك يا جابر">
+<br><br>
+<button onclick="unlock()">تحقق من الهوية</button>
+<p id="result"></p>
+</div>
+</section>
+
+<div id="content" class="hidden">
+
+<section class="center">
+<h2>تم اختراق الملف بنجاح ❤️</h2>
+<p>أهلًا بصاحب القلب اللي هكر قلب حلومة بدون استئذان.</p>
+</section>
+
+<section>
+<h2>🖤 بطاقة صاحب الملف</h2>
+<div class="panel">
+<h3>جابر يحيى جابر البارقي</h3>
+<p>المهنة: مسعف 🚑</p>
+<p>تاريخ الميلاد: 11 / 4 / 1988</p>
+<p>البرج: الحمل ♈</p>
+<p>العمر: 38 سنة</p>
+<div class="tag">مسعف قلبي</div>
+<div class="tag">حبيب قلب حلومة</div>
+<div class="tag">جابر الحلو</div>
+</div>
+</section>
+
+<section>
+<h2>💗 حكايتنا</h2>
+<div class="panel">
+<p>بعض الأشخاص يدخلون حياتنا صدفة، وبعدها يصير لهم مكان ما يشبه أحد.</p>
+<p>ومن أول الحكاية إلى اليوم، فيه تفاصيل صغيرة وضحكات ولحظات صارت جزءًا من ذاكرتنا.</p>
+<p>وهذا الملف جمعناه عشان تظل اللحظات الحلوة موجودة ❤️</p>
+</div>
+</section>
+
+<section>
+<h2>📸 أرشيف لحظاتنا الحلوة</h2>
+<div class="gallery">
+<img src="1%20جابر.jpg" alt="جابر">
+<img src="2%20جابر.jpg" alt="جابر">
+<img src="سياره%20حضن.jpg" alt="ذكرى">
+<img src="صورتنا%20اردن.jpg" alt="صورتنا">
+<img src="صورتنا%20بنفس%20اللبس.jpg" alt="صورتنا">
+<img src="صوره%20يدنا.jpg" alt="أيدينا">
+<img src="من%20ورا.jpg" alt="ذكرى">
+</div>
+</section>
+
+<section>
+<h2>🕵️ ملف جابر السري: كل الشخصيات في شخص واحد</h2>
+<div class="panel">
+<p>لحظة... جاري التأكد من هوية جابر... هل هذه النسخة الصاحية فعلًا؟ 😂</p>
+<div class="tag">جابر الصاحي</div>
+<div class="tag">جابر أبو عصير</div>
+<div class="tag">جابر أبو بنات</div>
+<div class="tag">جابر المشاغب</div>
+<div class="tag">جابر الغامض</div>
+<div class="tag">صاحب المواهب الشيطانية</div>
+<div class="tag">مسعف قلبي وروحي</div>
+<p>تم التعرف على جميع نسخ جابر بنجاح. لا توجد نسخة بريئة في النظام! 😂</p>
+</div>
+</section>
+
+<section class="center">
+<h2>🎵 أغنيتنا</h2>
+<p>اعوف الدنيا – محمد السالم</p>
+<a href="https://www.youtube.com/watch?v=T2yIXCE-Gq0" target="_blank">
+<button>شغّل الأغنية على يوتيوب 🎧</button>
+</a>
+</section>
+
+<section class="center">
+<div class="panel">
+<h2>رسالة من حلومة لقمر جابر ❤️</h2>
+<p>يا مسعف قلبي، مهما كثرت شخصياتك ومواهبك الشيطانية، تظل لك نسخة خاصة بقلبي.</p>
+<p class="glow">من حلومة... إلى مسعف قلبها.</p>
+</div>
+</section>
+
+</div>
+
+<footer>صُنع بكل الحب ❤️ | ملف مسعف قلبي وقمر جابر</footer>
+
+<script>
+function unlock(){
+const n=document.getElementById('name').value.trim();
+if(!n){document.getElementById('result').textContent='اكتب اسمك أول يا جابر 😂';return;}
+document.getElementById('result').textContent='جاري التحقق...';
+setTimeout(()=>{
+document.getElementById('content').classList.remove('hidden');
+document.getElementById('result').textContent='تم التحقق بنجاح ❤️';
+document.getElementById('content').scrollIntoView({behavior:'smooth'});
+},1000);
+}
+</script>
+</body>
 </html>
