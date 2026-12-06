@@ -3,137 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مسعف قلبي × قمر جابر</title>
+<meta name="theme-color" content="#08050d">
+<title>ملف مسعف قلبي | جابر × حلومة</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--p:#ff397e;--r:#ff174e;--bg:#08050d;--card:#15101c;--muted:#b6aab8}
 *{box-sizing:border-box}
-body{margin:0;background:#08090d;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
-header{text-align:center;padding:65px 18px 45px;background:radial-gradient(circle at top,#421027,#08090d 70%)}
-h1{font-size:clamp(30px,7vw,54px);margin:12px 0;color:#ff477e}
-h2{color:#ff477e}
-p{line-height:2;color:#d4d4dc}
-small{color:#aaa}
-button{background:#ff477e;color:#fff;border:0;border-radius:25px;padding:13px 24px;font-size:16px;cursor:pointer}
-input{background:#151720;border:1px solid #ff477e;color:white;border-radius:12px;padding:13px;text-align:center;width:min(280px,90%)}
-section{max-width:900px;margin:30px auto;padding:28px 20px}
-.panel{background:#11131b;border:1px solid #29232d;border-radius:18px;padding:24px;margin:18px 0}
+body{margin:0;background:var(--bg);color:white;font-family:Cairo,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,#67103b66,transparent 42%),radial-gradient(ellipse at 90% 90%,#28104c66,transparent 40%)}
+body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.08;background:repeating-linear-gradient(transparent 0 3px,#fff 4px)}
+#app{position:relative;z-index:1}
+.page{display:none;min-height:100vh;padding:35px 16px 50px;align-items:center;justify-content:center}
+.page.active{display:flex;animation:enter .65s ease both}
+.wrap{width:min(760px,100%);margin:auto}
+@keyframes enter{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 .center{text-align:center}
-.glow{color:#ff477e;text-shadow:0 0 15px #ff477e}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gallery img{width:100%;height:270px;object-fit:cover;border-radius:15px;border:1px solid #39303a}
-.hidden{display:none}
-.tag{display:inline-block;border:1px solid #ff477e;color:#ff8cad;border-radius:20px;padding:7px 13px;margin:5px}
-footer{text-align:center;padding:40px;color:#aaa}
+.kicker{font-size:11px;letter-spacing:3px;color:#ff77a7;font-weight:800}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.35;margin:16px 0}
+h2{font-size:clamp(23px,6vw,36px);margin:12px 0}
+p{color:#d0c5d2;line-height:2}
+.neon{color:#ff75a6;text-shadow:0 0 12px #ff347d,0 0 32px #ff347d66}
+.panel{background:linear-gradient(145deg,#1c1423ee,#0d0a13f5);border:1px solid #ff397e66;border-radius:24px;padding:24px;box-shadow:0 0 40px #ff397e15}
+.btn{border:1px solid #ff397e;background:linear-gradient(110deg,#ff246b,#a90050);color:white;border-radius:14px;padding:13px 22px;font-weight:900;box-shadow:0 0 22px #ff397e44;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 32px #ff397e99}
+.btn.alt{background:#17131f;border-color:#514054;box-shadow:none}
+.actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:23px}
+.orb{width:125px;height:125px;border:1px solid #ff397e;border-radius:50%;display:grid;place-items:center;font-size:48px;margin:25px auto;box-shadow:0 0 25px #ff397e,inset 0 0 30px #ff397e33;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 48px #ff397e}}
+.terminal{background:#050409;border:1px solid #423044;border-radius:15px;text-align:left;direction:ltr;padding:18px;color:#ff8db5;font:14px/2 monospace}
+.bar{height:5px;background:#302432;border-radius:9px;overflow:hidden;margin:22px 0}
+.bar span{display:block;width:0;height:100%;background:#ff397e;box-shadow:0 0 15px #ff397e;transition:width 1.5s}
+.blink{animation:blink 1s infinite}@keyframes blink{50%{opacity:0}}
+input{width:min(330px,100%);padding:15px;border-radius:12px;background:#090710;border:1px solid #ff397e;color:white;text-align:center;outline:none;margin-top:10px;font:inherit}
+input:focus{box-shadow:0 0 20px #ff397e66}
+.person{width:min(290px,80%);height:330px;object-fit:cover;border-radius:22px;border:2px solid #ff397e;box-shadow:0 0 35px #ff397e66;margin:18px auto;display:block}
+.role{font-size:clamp(24px,6vw,36px);font-weight:900;color:#ff83ad;text-shadow:0 0 20px #ff397e66}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.info div{background:#0c0912;border:1px solid #39303f;border-radius:13px;padding:12px}
+.info small{display:block;color:#a99bab;font-size:12px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.photo{overflow:hidden;border-radius:16px;border:1px solid #ff397e77;background:#120d18}
+.photo img{width:100%;height:220px;object-fit:cover;display:block;cursor:zoom-in;transition:.4s}
+.photo img:hover{transform:scale(1.06)}
+.photo span{display:block;text-align:center;padding:9px;color:#ff9abc;font-size:12px}
+.missing{height:220px;display:grid;place-items:center;padding:12px;text-align:center;color:#ff9abc;font-size:12px}
+.tag{display:inline-block;border:1px solid #ff397e88;color:#ff9abc;border-radius:25px;padding:7px 13px;margin:5px;font-size:13px}
+.hack{background:linear-gradient(145deg,#31091c,#100912);border:1px solid #ff245f;border-radius:20px;padding:23px;box-shadow:0 0 40px #ff174455}
+.warning{color:#ff527c;font-weight:900;font-size:clamp(25px,6vw,42px)}
+.big{font-size:clamp(42px,10vw,70px);font-weight:900}
+footer{text-align:center;color:#827483;font-size:12px;margin-top:28px}
+#modal{display:none;position:fixed;inset:0;background:#000e;z-index:20;align-items:center;justify-content:center;padding:15px}
+#modal.open{display:flex}
+#modal img{max-width:95vw;max-height:85vh;border-radius:16px}
+#modal button{position:absolute;top:18px;left:18px;background:#ff397e;color:white;border:0;border-radius:50%;width:42px;height:42px;font-size:22px}
+@media(max-width:480px){.panel{padding:18px}.photo img,.missing{height:175px}.gallery{gap:8px}}
 </style>
 </head>
 <body>
+<div id="app">
 
-<header>
-<div class="glow">ملف خاص • ممنوع العبث</div>
-<h1>مسعف قلبي × قمر جابر</h1>
-<p>فيه شخص واحد قدر يخترق النظام...</p>
-<button onclick="document.getElementById('verify').scrollIntoView({behavior:'smooth'})">افتح الملف السري</button>
-</header>
+<section class="page active" id="p1">
+<div class="wrap center">
+<div class="kicker">HLOOM SECURITY SYSTEM • 2026</div>
+<div class="orb">♥</div>
+<h1 class="neon">تم رصد جهاز غريب</h1>
+<p>هناك شخص يحاول الدخول إلى عالم حلومة...</p>
+<div class="terminal">
+<div>> Initializing secret file...</div>
+<div>> Target detected: JABER</div>
+<div>> Connection established</div>
+<div>> Waiting for authorization <span class="blink">_</span></div>
+</div>
+<div class="bar"><span id="bar1"></span></div>
+<p>ملف خاص جدًا... الدخول لصاحب القلب فقط.</p>
+<button class="btn" onclick="go(2)">ابدأ الاختراق ←</button>
+<footer>ملف سري • جابر × حلومة</footer>
+</div>
+</section>
 
-<section id="verify" class="center">
+<section class="page" id="p2">
+<div class="wrap center">
+<div class="kicker">IDENTITY CHECK • 02</div>
+<h1 class="neon">إثبات الهوية</h1>
 <div class="panel">
-<h2>🔐 التحقق من الهوية</h2>
-<p>جاري البحث عن مسعف قلبي...</p>
-<input id="name" placeholder="اكتب اسمك يا جابر">
-<br><br>
-<button onclick="unlock()">تحقق من الهوية</button>
-<p id="result"></p>
+<div class="orb">🔐</div>
+<h2>مين أنت يا صاحب الملف؟</h2>
+<p>النظام يحتاج يتأكد من هوية الشخص المطلوب.</p>
+<input id="nameInput" placeholder="اكتب اسمك يا جابر">
+<div class="actions">
+<button class="btn" onclick="verify()">تحقق من الهوية</button>
+<button class="btn alt" onclick="go(1)">رجوع</button>
+</div>
+<p id="verifyMsg" class="neon"></p>
+</div>
 </div>
 </section>
 
-<div id="content" class="hidden">
-
-<section class="center">
-<h2>تم اختراق الملف بنجاح ❤️</h2>
-<p>أهلًا بصاحب القلب اللي هكر قلب حلومة بدون استئذان.</p>
-</section>
-
-<section>
-<h2>🖤 بطاقة صاحب الملف</h2>
+<section class="page" id="p3">
+<div class="wrap center">
+<div class="kicker">IDENTITY CONFIRMED • 03</div>
+<div class="orb">❤️</div>
+<h1 class="neon">تم التعرف على الهوية!</h1>
+<p>تم العثور على الشخص الذي نبحث عنه...</p>
 <div class="panel">
-<h3>جابر يحيى جابر البارقي</h3>
-<p>المهنة: مسعف 🚑</p>
-<p>تاريخ الميلاد: 11 / 4 / 1988</p>
-<p>البرج: الحمل ♈</p>
-<p>العمر: 38 سنة</p>
-<div class="tag">مسعف قلبي</div>
-<div class="tag">حبيب قلب حلومة</div>
-<div class="tag">جابر الحلو</div>
+<img class="person" src="صوره%20جاب.jpeg" alt="جابر"
+onerror="this.style.display='none';document.getElementById('profileError').style.display='block'">
+<div id="profileError" style="display:none;color:#ff8db5;padding:20px">تعذر تحميل صورة جابر. راجعي اسم الملف.</div>
+<h2>جابر يحيى جابر البارقي</h2>
+<div class="role">حبيب قلب حلومة ❤️</div>
+<div class="info">
+<div><small>المهنة</small>مسعف 🚑</div>
+<div><small>اللقب</small>مسعف قلبي</div>
+<div><small>تاريخ الميلاد</small>11 / 4 / 1988</div>
+<div><small>البرج</small>الحمل ♈</div>
+</div>
+<p>تم منح صاحب الهوية صلاحية الدخول إلى الأرشيف.</p>
+</div>
+<div class="actions">
+<button class="btn" onclick="go(4)">افتح أرشيف الذكريات ←</button>
+<button class="btn alt" onclick="go(2)">رجوع</button>
+</div>
 </div>
 </section>
 
-<section>
-<h2>💗 حكايتنا</h2>
-<div class="panel">
-<p>بعض الأشخاص يدخلون حياتنا صدفة، وبعدها يصير لهم مكان ما يشبه أحد.</p>
-<p>ومن أول الحكاية إلى اليوم، فيه تفاصيل صغيرة وضحكات ولحظات صارت جزءًا من ذاكرتنا.</p>
-<p>وهذا الملف جمعناه عشان تظل اللحظات الحلوة موجودة ❤️</p>
+<section class="page" id="p4">
+<div class="wrap">
+<div class="center">
+<div class="kicker">MEMORY ARCHIVE • 04</div>
+<h1 class="neon">أرشيف حلومة وجابر</h1>
+<p>كل صورة وراها حكاية... وكل حكاية لها مكان بالقلب.</p>
+</div>
+<div class="gallery" id="gallery"></div>
+<div class="actions">
+<button class="btn alt" onclick="go(3)">← بطاقة جابر</button>
+<button class="btn" onclick="go(5)">المفاجأة الأخيرة 🔥</button>
+</div>
 </div>
 </section>
 
-<section>
-<h2>📸 أرشيف لحظاتنا الحلوة</h2>
-<div class="gallery">
-<img src="1%20جابر.jpg" alt="جابر">
-<img src="2%20جابر.jpg" alt="جابر">
-<img src="سياره%20حضن.jpg" alt="ذكرى">
-<img src="صورتنا%20اردن.jpg" alt="صورتنا">
-<img src="صورتنا%20بنفس%20اللبس.jpg" alt="صورتنا">
-<img src="صوره%20يدنا.jpg" alt="أيدينا">
-<img src="من%20ورا.jpg" alt="ذكرى">
+<section class="page" id="p5">
+<div class="wrap center">
+<div class="kicker">SYSTEM BREACHED • FINAL STAGE</div>
+<div class="hack">
+<div class="warning">⚠ تم اختراق جهازك ⚠</div>
+<div class="big neon">100%</div>
+<h2>تمت السيطرة على قلبك!</h2>
+<p>جاري تثبيت التحديث الجديد...</p>
+<div class="bar"><span id="barFinal"></span></div>
+<h2 class="neon">تم تهكير حبيبي وصار زيي يسمع عراقي 😂❤️</h2>
+<p>تم تغيير إعدادات الذوق الموسيقي بنجاح.</p>
+<div class="tag">تم تثبيت حب حلومة</div>
+<div class="tag">تم تفعيل الأغاني العراقية</div>
+<div class="tag">تم تعطيل وضع البراءة</div>
+</div>
+<div class="panel" style="margin-top:18px">
+<h2>🎵 وقت الأغنية يا مسعف قلبي</h2>
+<p>اضغط لتشغيل «اعوف الدنيا» لمحمد السالم.</p>
+<button class="btn" onclick="music()">شغّل أغنيتنا 🎧</button>
+<p id="musicMsg"></p>
+</div>
+<h2 class="neon">من حلومة إلى مسعف قلبها ❤️</h2>
+<div class="actions">
+<button class="btn alt" onclick="go(1)">إعادة التجربة</button>
+<button class="btn" onclick="go(4)">العودة للذكريات</button>
+</div>
+<footer>هذا الاختراق مزحة حب من حلومة 😂</footer>
 </div>
 </section>
-
-<section>
-<h2>🕵️ ملف جابر السري: كل الشخصيات في شخص واحد</h2>
-<div class="panel">
-<p>لحظة... جاري التأكد من هوية جابر... هل هذه النسخة الصاحية فعلًا؟ 😂</p>
-<div class="tag">جابر الصاحي</div>
-<div class="tag">جابر أبو عصير</div>
-<div class="tag">جابر أبو بنات</div>
-<div class="tag">جابر المشاغب</div>
-<div class="tag">جابر الغامض</div>
-<div class="tag">صاحب المواهب الشيطانية</div>
-<div class="tag">مسعف قلبي وروحي</div>
-<p>تم التعرف على جميع نسخ جابر بنجاح. لا توجد نسخة بريئة في النظام! 😂</p>
-</div>
-</section>
-
-<section class="center">
-<h2>🎵 أغنيتنا</h2>
-<p>اعوف الدنيا – محمد السالم</p>
-<a href="https://www.youtube.com/watch?v=T2yIXCE-Gq0" target="_blank">
-<button>شغّل الأغنية على يوتيوب 🎧</button>
-</a>
-</section>
-
-<section class="center">
-<div class="panel">
-<h2>رسالة من حلومة لقمر جابر ❤️</h2>
-<p>يا مسعف قلبي، مهما كثرت شخصياتك ومواهبك الشيطانية، تظل لك نسخة خاصة بقلبي.</p>
-<p class="glow">من حلومة... إلى مسعف قلبها.</p>
-</div>
-</section>
-
 </div>
 
-<footer>صُنع بكل الحب ❤️ | ملف مسعف قلبي وقمر جابر</footer>
+<div id="modal" onclick="closeModal()">
+<button aria-label="إغلاق">×</button>
+<img id="modalImg" alt="صورة من الذكريات">
+</div>
 
 <script>
-function unlock(){
-const n=document.getElementById('name').value.trim();
-if(!n){document.getElementById('result').textContent='اكتب اسمك أول يا جابر 😂';return;}
-document.getElementById('result').textContent='جاري التحقق...';
-setTimeout(()=>{
-document.getElementById('content').classList.remove('hidden');
-document.getElementById('result').textContent='تم التحقق بنجاح ❤️';
-document.getElementById('content').scrollIntoView({behavior:'smooth'});
-},1000);
+function go(n){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(n===1)setTimeout(()=>document.getElementById('bar1').style.width='100%',100);
+ if(n===5)setTimeout(()=>document.getElementById('barFinal').style.width='100%',100);
+ if(n===2){document.getElementById('verifyMsg').textContent='';document.getElementById('nameInput').value='';}
+ if(navigator.vibrate)navigator.vibrate([80,40,120]);
 }
+
+function verify(){
+ const name=document.getElementById('nameInput').value.trim();
+ const msg=document.getElementById('verifyMsg');
+ if(!name){msg.textContent='اكتب اسمك أول يا جابر 😂';return;}
+ msg.textContent='جاري فحص الهوية...';
+ if(navigator.vibrate)navigator.vibrate([100,60,100,60,180]);
+ setTimeout(()=>{msg.textContent='تم التحقق بنجاح ❤️';setTimeout(()=>go(3),700);},1500);
+}
+
+const photos=[
+ ['صورتنا اردن.jpeg','ذكريات الأردن 🇯🇴'],
+ ['صورتنا بنفس اللبس.jpeg','نفس الستايل ❤️'],
+ ['صورتنا حضن.jpeg','لحظة حلوة'],
+ ['صوره جاب.jpeg','مسعف قلبي'],
+ ['صوره جابب.jpeg','جابر الحلو'],
+ ['صوره ظهرنا حضن.jpeg','ذكرى من الخلف'],
+ ['صوره يدنا.jpeg','إيدينا ❤️'],
+ ['صورتنا طرف.jpeg','من أرشيفنا']
+];
+
+const gallery=document.getElementById('gallery');
+photos.forEach(([file,label])=>{
+ const card=document.createElement('div');
+ card.className='photo';
+ const img=document.createElement('img');
+ img.src=encodeURI(file);
+ img.alt=label;
+ img.loading='lazy';
+ img.onclick=()=>openModal(img.src);
+ img.onerror=()=>{
+  const missing=document.createElement('div');
+  missing.className='missing';
+  missing.textContent='تعذر تحميل: '+file;
+  img.replaceWith(missing);
+ };
+ const caption=document.createElement('span');
+ caption.textContent=label;
+ card.append(img,caption);
+ gallery.appendChild(card);
+});
+
+function openModal(src){
+ document.getElementById('modalImg').src=src;
+ document.getElementById('modal').classList.add('open');
+}
+function closeModal(){
+ document.getElementById('modal').classList.remove('open');
+}
+function music(){
+ document.getElementById('musicMsg').textContent='افتحي يوتيوب لتشغيل الأغنية 🎶';
+ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('اعوف الدنيا محمد السالم'),'_blank');
+}
+document.getElementById('nameInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')verify();
+});
 </script>
 </body>
 </html>
