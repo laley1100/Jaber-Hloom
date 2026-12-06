@@ -93,7 +93,7 @@ p{line-height:2;color:#eee}
 @keyframes scan{to{top:100vh}}
 .storyline{border-right:2px solid #ff4770;padding-right:20px;margin:25px 5px}
 .storyline article{position:relative;margin:25px 0}
-.storyline article:before{content:"♥";position:absolute;right:-29px;color:#ff4770;text-shadow:0 0 12px #ff174d}
+.storyline article:before{content:"♥️";position:absolute;right:-29px;color:#ff4770;text-shadow:0 0 12px #ff174d}
 .carousel-shell{position:relative;margin:20px 0;padding:18px 5px;border-radius:24px;background:radial-gradient(ellipse,#3b142d66,transparent 70%)}
 .carousel-stage{position:relative;width:100%;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .carousel-card{width:min(78%,380px);position:absolute;border:1px solid #ff729d99;border-radius:23px;background:linear-gradient(145deg,#271525,#0e0a12);overflow:hidden;box-shadow:0 0 30px #ff174d33;transition:transform .55s,opacity .55s,filter .55s;cursor:pointer}
@@ -122,7 +122,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* شاشة التحذير */
+/* بوابة الدخول الجديدة */
 .warning-screen{
  position:fixed;inset:0;z-index:200;display:grid;place-items:center;
  padding:20px;background:radial-gradient(circle,#321020,#050308 72%);
@@ -139,6 +139,11 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .warning-title{font-size:clamp(32px,8vw,54px);font-weight:900;color:#ff315e;text-shadow:0 0 12px #ff174d,0 0 35px #ff174d}
 .warning-line{color:#ffb7ca;font-weight:800;font-size:17px;line-height:2}
 .warning-small{font-size:11px;color:#a992a3;line-height:1.9}
+.gate-step{display:none;animation:pageIn .45s ease}
+.gate-step.active{display:block}
+.gate-input{width:100%;padding:15px;border-radius:13px;border:1px solid #65f7ff99;background:#08060b;color:white;text-align:center;outline:none;margin:14px 0;box-shadow:0 0 18px #65f7ff12}
+.gate-input:focus{border-color:#65f7ff;box-shadow:0 0 22px #65f7ff55}
+.gate-error{min-height:28px;color:#ff91b8;font-size:13px;line-height:1.8}
 .intro-hack{
  position:fixed;inset:0;z-index:180;display:none;place-items:center;
  padding:20px;background:#050308;text-align:center;
@@ -216,24 +221,42 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <div id="particles"></div>
 <div class="scanline"></div>
 
-<!-- أول ما يفتح الرابط تظهر شاشة التحذير -->
+<!-- بوابة الدخول: ترحيب ثم تصريح ثم اسم الحبيبة -->
 <div class="warning-screen" id="warningScreen">
  <div class="warning-box">
-  <div class="warning-icon">⚠️</div>
-  <div class="warning-title">انتبه يا جابر!</div>
-  <p class="warning-line">تم رصد محاولة تهكير جوالك والوصول إلى ملفاتك!</p>
-  <div class="terminal" style="text-align:right">
-   <span class="warn">&gt; تم اكتشاف جهاز جابر...</span><br>
-   <span class="ok">&gt; جاري فحص الملفات الوهمية...</span><br>
-   <span class="cyan">&gt; تم العثور على أرشيف غريب...</span><br>
-   <span class="warn">&gt; المسؤول عن العملية: حلومة 😈</span>
+
+  <div class="gate-step active" id="gateWelcome">
+   <div class="warning-icon">🚑</div>
+   <div class="warning-title">أهلًا يا جابر!</div>
+   <p class="warning-line">ركز يا جابر! الموقع مليان تفاصيل حاول تركززز وتكتشف كل شي بنفسك وذكاءك 😎🚑</p>
+   <div class="orbit-wrap" style="width:150px">
+    <div class="orbit"></div><div class="orbit two"></div>
+    <div class="orbit-center">🤍</div>
+   </div>
+   <button class="btn" onclick="showJaberGate()">التالي ←</button>
   </div>
-  <p class="warning-small">هذا مشهد تمثيلي داخل الموقع فقط، ولا يتم اختراق الجهاز أو الوصول إلى ملفاته الحقيقية.</p>
-  <button class="btn" onclick="startIntroHack()">تابع إذا تجرؤ 😈</button>
+
+  <div class="gate-step" id="gatePermission">
+   <div class="warning-icon">⛔</div>
+   <div class="warning-title">ممنوع الدخول</div>
+   <p class="warning-line">ممنوع الدخول لغير المصرّح لهم</p>
+   <p class="warning-small">هذه مساحة خاصة... والدخول يحتاج تصريحًا خاصًا.</p>
+   <button class="btn" onclick="showSweetheartCheck()">اضغط هنا للدخول</button>
+  </div>
+
+  <div class="gate-step" id="gateIdentity">
+   <div class="warning-icon">🔐</div>
+   <div class="warning-title">التحقق من الهوية</div>
+   <p class="warning-line">اكتب اسم حبيبتك</p>
+   <input class="gate-input" id="sweetheartName" placeholder="اسم حبيبتك..." autocomplete="off">
+   <div class="gate-error" id="sweetheartError"></div>
+   <button class="btn cyan" onclick="verifySweetheart()">تأكيد الهوية 🤍</button>
+  </div>
+
  </div>
 </div>
 
-<!-- مشهد التهكير الأول بعد التحذير مباشرة -->
+<!-- مشهد التهكير الأول بعد التحقق -->
 <div class="intro-hack" id="introHack">
  <div>
   <div class="hack-title">جاري التهكير...</div>
@@ -252,8 +275,9 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <div class="hack-screen" id="hackScreen">
  <div>
   <div class="hack-title">تم التهكير بنجاح!</div>
-  <p class="hack-sub">تم الاستيلاء على قلب جابر ❤️</p>
+  <p class="hack-sub">تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥</p>
   <div class="heart">💘</div>
+  <p>تم تهكير قلبه وتهكير روحه... وتهكسر كل شي فيه من تأثير حلومة 😂🤍</p>
   <p>السبب: حلومة قمر جابر</p>
  </div>
 </div>
@@ -279,7 +303,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <article class="extra-card">
    <div class="extra-date">24 / 01 / 2026</div>
    <div class="extra-kicker">THE DAY IT ALL STARTED</div>
-   <h2>بداية تعارفهم... يوم ما ينسى 🚑</h2>
+   <h2>بداية تعارفهم يوم ما ينسى 24/01/2026 🚑</h2>
    <p>وهنا كانت حلومة إنسانة رائعة، مركّزة بحياتها، ما تعرف إنها رح تلاقي المافيا جابر ويبدأ الضياع 🙃🫢</p>
    <div class="extra-banner">
     <h3>كانت حلومة عايشة حياتها بكل هدوء...</h3>
@@ -342,6 +366,8 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <div class="extra-banner">
     <h3>يا مسعف القلب، عندنا ملاحظة 😂</h3>
     <p>حلومة مو قارئة أفكار! إذا في شيء بخاطرك، صارحها بدل ما تخليها تحاول تفك شيفرة الصمت.</p>
+    <p>احكِ لحلومة كل اللي بخاطرك، لا تخبّي الزعل ولا تخلّيها تحتار في صمتك. المصارحة بينكم مهمة، وخصص لها وقتًا واهتمامًا، حتى لو كان وقتًا بسيطًا كل يوم. حلومة تحتاج تحس إن لها مكانًا في يومك، مو إنها تنتظر وقت فراغك دائمًا 🤍</p>
+    <p class="big">تنبيه للمسعف: المصارحة مو اختيار إضافي! 😂</p>
    </div>
    <div class="center">
     <span class="tag">جابر الغامض</span>
@@ -353,7 +379,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <!-- ذكرى اليوم الخاص -->
   <article class="extra-card birthday">
    <div class="extra-kicker">A DAY TO REMEMBER</div>
-   <h2 class="center">يوم خاص لحلومة 🎂</h2>
+   <h2 class="center">يوم خاص لحلومة 🤍</h2>
    <div class="birthday-art">🎁🤍</div>
    <h2 class="center">28 أكتوبر 2026</h2>
    <p>يوم قرر جابر يدلع حلومته ويهتم بكل التفاصيل، وجابلها هدية، وخلى يومها ذكرى خاصة تنحفظ بالقلب.</p>
@@ -474,15 +500,24 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h1 class="glow">أهلًا يا جابر!</h1>
  <div class="panel">
   <h2>تم التهكير بنجاح</h2>
-  <p class="big">تم الاستيلاء على قلب جابر ❤️</p>
+  <p class="big">تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥</p>
   <p>تم فتح الملف السري: حلومة قمر جابر.</p>
   <p>تم تعطيل وضع المكابرة مؤقتًا... 😂</p>
+  <div class="extra-banner">
+   <h3>🇮🇶 تحديث النظام: النسخة العراقية</h3>
+   <p>مود جابر صار يحب عراقي! تم رصد كلمات حلومة وتعابيرها وهي تدخل قاموس المسعف بدون استئذان 😂</p>
+   <p>صار يقلّد كلمات حلومة وتطلع منه بعض تعابيرها من غير ما ينتبه!</p>
+   <p class="big">مستوى التأثر بحلومة: خطير جدًا! ❤️‍🔥</p>
+   <p>تم الاستيلاء على المشاعر... حتى الأشياء اللي جابر يحاول يخبيها وينكرها ويقاومها.</p>
+  </div>
  </div>
  <div class="terminal" id="successTerminal">
   <span class="ok">&gt; الهوية: مؤكدة</span><br>
   <span class="ok">&gt; الملف: مفتوح</span><br>
   <span class="cyan">&gt; المسعف: جابر</span><br>
-  <span class="warn">&gt; دلّوعة القلب: حلومة</span>
+  <span class="warn">&gt; دلّوعة القلب: حلومة</span><br>
+  <span class="ok">&gt; حالة القلب والروح: تم الاختراق ❤️‍🔥</span><br>
+  <span class="cyan">&gt; وضع النسخة العراقية: نشط 🇮🇶</span>
  </div>
  <button class="btn" onclick="go(5)">افتح ملف حلومة</button>
 </section>
@@ -719,6 +754,52 @@ function effects(){
  try{if(navigator.vibrate)navigator.vibrate([120,60,180,60,240])}catch(e){}
 }
 
+/* توجيه خطوات بوابة جابر */
+function showJaberGate(){
+ document.getElementById('gateWelcome').classList.remove('active');
+ document.getElementById('gatePermission').classList.add('active');
+ effects();
+}
+function showSweetheartCheck(){
+ document.getElementById('gatePermission').classList.remove('active');
+ document.getElementById('gateIdentity').classList.add('active');
+ effects();
+ setTimeout(()=>document.getElementById('sweetheartName').focus(),250);
+}
+
+/* التحقق من اسم الحبيبة */
+function normalize(s){
+ return s.trim().replace(/\s+/g,' ').toLowerCase();
+}
+function verifySweetheart(){
+ const field=document.getElementById('sweetheartName');
+ const value=normalize(field.value);
+ const error=document.getElementById('sweetheartError');
+ const accepted=[
+  'حلومه',
+  'حلومة',
+  'حلومه قمر جابر',
+  'حلومة قمر جابر',
+  'حبيبة جابر',
+  'حبيبه جابر'
+ ];
+ if(!value){
+  error.textContent='يا جابر! اكتب اسم حبيبتك أول 😂';
+  field.focus();
+  effects();
+  return;
+ }
+ if(!accepted.includes(value)){
+  error.textContent='هممم... الإجابة مو صحيحة! فكّر زين يا مسعف 😏';
+  field.focus();
+  effects();
+  return;
+ }
+ error.textContent='تم التعرف على حبيبة جابر بنجاح 🤍';
+ effects();
+ setTimeout(startIntroHack,700);
+}
+
 /* التحذير ثم التهكير ثم الصفحة الأولى */
 function startIntroHack(){
  document.getElementById('warningScreen').classList.add('hide');
@@ -765,9 +846,6 @@ function go(n){
 }
 
 /* التحقق الأول */
-function normalize(s){
- return s.trim().replace(/\s+/g,' ').toLowerCase();
-}
 function firstVerify(){
  const val=normalize(document.getElementById('answer').value);
  const msg=document.getElementById('firstMsg');
@@ -804,7 +882,7 @@ function secondVerify(){
   setTimeout(()=>{
    screen.classList.remove('show');
    go(4);
-   toast('تم تهكير قلب جابر بنجاح ❤️');
+   toast('تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥');
   },2400);
  },650);
 }
@@ -943,6 +1021,9 @@ function lastQuestion(){
 }
 
 /* دعم زر Enter */
+document.getElementById('sweetheartName').addEventListener('keydown',e=>{
+ if(e.key==='Enter')verifySweetheart();
+});
 document.getElementById('answer').addEventListener('keydown',e=>{
  if(e.key==='Enter')firstVerify();
 });
