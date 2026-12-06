@@ -4,86 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مسعف قلبي × قمر جابر</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;background:#09090c;color:#fff;
-font-family:Tahoma,Arial,sans-serif;text-align:center
-}
-section{
-padding:55px 20px;max-width:950px;margin:auto
-}
-.hero{
-min-height:100vh;display:flex;flex-direction:column;
-justify-content:center;align-items:center;padding:25px
-}
-small,.red{color:#ff315b}
-h1{
-font-size:clamp(35px,8vw,65px);margin:18px 0;
-color:#ff315b;text-shadow:0 0 25px #ff174c
-}
-h2{color:#ff5276;font-size:28px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#08080d;color:#fff;font-family:Tahoma,Arial,sans-serif;text-align:center}
+section{padding:55px 18px;max-width:950px;margin:auto}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px}
+h1{font-size:clamp(35px,8vw,65px);color:#ff315b;text-shadow:0 0 25px #ff174c;margin:18px 0}
+h2{color:#ff5276}
 h3{color:#ff9bad}
-p{line-height:2;color:#ddd;font-size:17px}
-.card{
-background:#15151c;border:1px solid #612034;
-border-radius:18px;padding:25px;margin:18px 0;
-box-shadow:0 0 25px #ff174c12
-}
-button{
-background:#ff315b;color:white;border:0;border-radius:12px;
-padding:15px 25px;font-size:17px;font-weight:bold;
-cursor:pointer;margin:10px
-}
+p{line-height:2;color:#ddd;font-size:16px}
+small{color:#ff5276}
+.card{background:#15151c;border:1px solid #612034;border-radius:18px;padding:23px;margin:17px 0;box-shadow:0 0 25px #ff174c12}
+button{background:#ff315b;color:white;border:0;border-radius:12px;padding:14px 23px;font-size:16px;font-weight:bold;cursor:pointer;margin:9px}
 button:hover{background:#d90e40}
-input{
-background:#20202a;color:white;border:1px solid #ff315b;
-padding:14px;border-radius:10px;font-size:17px;
-width:min(100%,300px);text-align:center
-}
-.hidden{display:none}
-.tag{
-display:inline-block;background:#25121a;border:1px solid #ff315b;
-padding:10px 15px;border-radius:30px;margin:6px;color:#ff9bad
-}
-.line{height:1px;background:#692034;margin:30px 0}
+input{background:#20202a;color:white;border:1px solid #ff315b;padding:14px;border-radius:10px;font-size:16px;text-align:center;width:min(100%,300px)}
+.hidden{display:none!important}
+.tag{display:inline-block;background:#25121a;border:1px solid #ff315b;padding:10px 14px;border-radius:30px;margin:6px;color:#ff9bad}
+.line{height:1px;background:#692034;margin:25px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.personality{padding:18px;background:#101017;border:1px solid #612034;border-radius:15px}
+.gallery figure{margin:0;background:#101017;border:1px solid #612034;border-radius:15px;overflow:hidden}
+.gallery img{width:100%;height:270px;object-fit:cover;display:block}
+.gallery figcaption{padding:13px;color:#ff9bad}
+.pulse{animation:pulse 1.5s infinite}
+.blink{animation:blink .7s infinite}
+@keyframes pulse{50%{transform:scale(1.035);text-shadow:0 0 35px #ff174c}}
+@keyframes blink{50%{opacity:.3}}
+.terminal{background:#050505;color:#ff5276;text-align:right;padding:18px;border-radius:12px;font-family:monospace;line-height:2}
+.music iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:12px}
 footer{padding:35px;color:#ff7993}
-
-/* أرشيف الصور */
-.gallery{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px
-}
-.gallery figure{
-margin:0;background:#101017;border:1px solid #612034;
-border-radius:15px;overflow:hidden
-}
-.gallery img{
-width:100%;height:280px;object-fit:cover;display:block
-}
-.gallery figcaption{
-padding:14px;color:#ff9bad;font-size:16px
-}
 </style>
 </head>
-
 <body>
 
 <div class="hero" id="start">
-<small>✦ ملف خاص ✦</small>
-<h1>مسعف قلبي</h1>
+<small>✦ نظام الملفات العاطفية ✦</small>
+<h1 class="pulse">مسعف قلبي</h1>
 <h2>ملف جابر × حلومة</h2>
-<p>فيه ملف خاص جداً ينتظر صاحبه...</p>
-
-<button onclick="document.getElementById('check').classList.remove('hidden');this.style.display='none'">
-ابدأ التحقق ❤️
-</button>
+<p>تم رصد ملف سري... لا يُفتح إلا لصاحبه 🚨</p>
+<button onclick="startCheck()">ابدأ التحقق من الهوية ❤️</button>
 
 <div id="check" class="hidden">
+<div class="terminal">
+<div>جاري الاتصال بملف جابر...</div>
+<div>فحص القلب والروح...</div>
+<div class="blink">بانتظار صاحب الملف...</div>
+</div>
+<h2>لحظة... جاري التأكد من هوية المسعف 😂</h2>
 <p>شو لقبك عند حلومة؟</p>
-<input id="answer" placeholder="اكتب إجابتك يا مسعف">
+<input id="answer" placeholder="اكتب إجابتك يا جابر">
 <br>
 <button onclick="verify()">تأكيد الهوية</button>
 <p id="feedback"></p>
@@ -98,11 +68,32 @@ padding:14px;color:#ff9bad;font-size:16px
 <p>يا مسعف حلومة... وصلت للمكان الصح!</p>
 <div class="card">
 <h2>بطاقة المسعف</h2>
-<div class="tag">مسعف قلبي</div>
-<div class="tag">مسعف حلومة</div>
-<div class="tag">حبيبي الحلو</div>
-<div class="tag">جابر أبو عصيير 😂</div>
-<p>مو كل المسعفين يعالجون الناس... فيه مسعف له حكاية خاصة بقلب حلومة.</p>
+<h2>جابر يحيى جابر البارقي</h2>
+<p>الميلاد: 11 أبريل 1988</p>
+<p>العمر: 38 سنة</p>
+<p>البرج: الحمل ♈</p>
+<p>المهنة: مسعف 🚑</p>
+<div class="tag">مسعف قلبي وروحي</div>
+<div class="tag">حبيب قلبي جابر</div>
+<div class="tag">مسعف قلب حلومة</div>
+<div class="tag">حبيب عيون حلومة</div>
+</div>
+</section>
+
+<section>
+<h2>ملف جابر السري 😂</h2>
+<p>شخص واحد... وشخصيات كثيرة جدًا!</p>
+<div class="grid">
+<div class="personality"><h3>🚑 مسعف قلبي</h3><p>المسعف اللي له مكانة غير.</p></div>
+<div class="personality"><h3>❤️ جابر الرومانسي</h3><p>حبيب قلب حلومة وروحها.</p></div>
+<div class="personality"><h3>🥤 جابر أبو عصير</h3><p>شخصية المزح والدلع.</p></div>
+<div class="personality"><h3>😇 جابر الصاحي</h3><p>النسخة اللي نحب نتحقق منها أول 😂</p></div>
+<div class="personality"><h3>🤣 جابر أبو بنات</h3><p>لقب المشاغبة والمزح.</p></div>
+<div class="personality"><h3>😈 جابر المشاغب</h3><p>صاحب المواهب الشيطانية.</p></div>
+<div class="personality"><h3>🥰 جابر الحلو</h3><p>حبيب حلومة المدلل.</p></div>
+<div class="personality"><h3>🫢 جابر الغامض</h3><p>كل يوم له سالفة جديدة.</p></div>
+<div class="personality"><h3>😂 جابر أبو سوالف</h3><p>إذا بدأ يحكي ما يخلص.</p></div>
+<div class="personality"><h3>🚨 جابر المسعف</h3><p>حتى قلب حلومة يحتاج إسعافه.</p></div>
 </div>
 </section>
 
@@ -122,60 +113,62 @@ padding:14px;color:#ff9bad;font-size:16px
 <section>
 <h2>حكايتنا... من وين بدأت؟</h2>
 <div class="card">
-<p>24 يناير 2026</p>
-<h2>بداية الحكاية 🚑</h2>
-<p>بداية ما كانت تشبه أي بداية... لقاء في أجواء الإسعاف، وبعدها اطمئنان وسوالف ومكالمات وضحك.</p>
+<h2>24 يناير 2026 🚑</h2>
+<p>بداية الحكاية في أجواء الإسعاف...</p>
 <div class="line"></div>
 <h2>وبعدين؟</h2>
-<p>صارت فيه تفاصيل صغيرة، كلمات دلع، ضحكات، ومواقف صارت جزءاً من حكايتنا.</p>
-<p>وكل واحد فينا ترك بصمته بطريقته.</p>
+<p>اطمئنان وسوالف ومكالمات وضحك وكلمات دلع.</p>
+<p>وصارت لنا تفاصيل وذكريات تخصنا إحنا الاثنين.</p>
+<div class="line"></div>
+<h2>وكل يوم له حكاية</h2>
+<p>من أول مكالمة إلى الضحكات والمواقف واللحظات اللي ما تنسى.</p>
 </div>
 </section>
 
-<!-- أرشيف حلومة ومسعف قلبها -->
 <section>
 <h2>لحظاتنا الحلوة ❤️</h2>
 <h3>أرشيف حلومة ومسعف قلبها 🚑</h3>
-
 <div class="card">
-<div class="gallery">
-
+<div class="grid gallery">
 <figure>
-<img src="1%20جابر" alt="جابر">
+<img src="1%20جابر.jpg" alt="جابر">
 <figcaption>مسعف قلبي ❤️</figcaption>
 </figure>
-
 <figure>
-<img src="2%20جابر" alt="جابر">
+<img src="2%20جابر.jpg" alt="جابر">
 <figcaption>جابر الحلو</figcaption>
 </figure>
-
 <figure>
-<img src="سياره%20حضن" alt="ذكرى">
-<figcaption>لحظة ما تنسى</figcaption>
+<img src="سياره%20حضن.jpg" alt="ذكرى السيارة والحضن">
+<figcaption>ذكرى حلوة</figcaption>
 </figure>
-
 <figure>
-<img src="صورتنا%20اردن.jpeg" alt="صورتنا بالأردن">
+<img src="صورتنا%20اردن.jpg" alt="صورتنا بالأردن">
 <figcaption>صورتنا بالأردن 🇯🇴</figcaption>
 </figure>
-
 <figure>
-<img src="صورتنا%20بنفس%20اللبس.jpeg" alt="صورتنا">
-<figcaption>نفس اللبس ونفس الحكاية</figcaption>
+<img src="صورتنا%20بنفس%20اللبس.jpg" alt="صورتنا بنفس اللبس">
+<figcaption>نفس اللبس ❤️</figcaption>
 </figure>
-
 <figure>
-<img src="صوره%20يدنا.jpeg" alt="أيدينا">
+<img src="صوره%20يدنا.jpg" alt="صورة يدينا">
 <figcaption>إيدينا ❤️</figcaption>
 </figure>
-
 <figure>
-<img src="من%20ورا" alt="صورتنا من الخلف">
-<figcaption>حضن من الخلف ❤️</figcaption>
+<img src="من%20ورا.jpg" alt="صورتنا من الخلف">
+<figcaption>حضن من الخلف</figcaption>
 </figure>
-
 </div>
+</div>
+</section>
+
+<section>
+<h2>أغنيتنا 🎵</h2>
+<div class="card music">
+<h3>اعوف الدنيا – محمد السالم</h3>
+<p>اضغط تشغيل واسمعها يا مسعف قلبي ❤️</p>
+<iframe src="https://www.youtube.com/embed/T2yIXCE-Gq0" title="اعوف الدنيا - محمد السالم" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<p><a href="https://www.youtube.com/watch?v=T2yIXCE-Gq0" target="_blank" style="color:#ff7993">فتح الأغنية في يوتيوب</a></p>
 </div>
 </section>
 
@@ -183,26 +176,31 @@ padding:14px;color:#ff9bad;font-size:16px
 <h2>رسالة إلى مسعف قلبي</h2>
 <div class="card">
 <p>يا جابر...</p>
-<p>يمكن ما تعرف قد إيش بعض التفاصيل الصغيرة تظل عالقة بالذاكرة؛ مكالمة، ضحكة، كلمة حلوة، أو موقف ما ينسى.</p>
-<p>وأنا كمان لي بصمتي في حكايتك، مثل ما لك بصمتك في حكايتي.</p>
+<p>إنت مو بس مسعف في حكاية حلومة، إنت حبيب قلبها وروحها، وصاحب ضحكتها وسوالفها وذكرياتها الحلوة.</p>
+<p>بكل شخصياتك ومزحك ومشاكساتك... إلك مكانتك الخاصة.</p>
 <h2>من حلومتك... قمر جابر 🌙</h2>
 </div>
 </section>
 
 <section>
 <div class="card">
-<h2>🚨 تنبيه أمني خطير!</h2>
-<h1>تم اكتشاف اختراق!</h1>
-<p>تم الاستيلاء على قلب وروح جابر...</p>
-<p>الجهة المسؤولة: حلومتك ❤️</p>
+<small>تنبيه أمني عاجل</small>
+<h1 class="pulse">🚨 تم اكتشاف اختراق!</h1>
+<p>جاري فحص قلب جابر وروحه...</p>
+<div class="terminal">
+<div>جاري تحليل المشاعر...</div>
+<div>جاري البحث عن صاحب القلب...</div>
+<div class="blink">تم تحديد الموقع: عند حلومة ❤️</div>
+</div>
+<p>تم رصد عملية استيلاء عاطفي غير مصرح بها 😂</p>
 <button onclick="reveal()">اكشف الحقيقة</button>
-
 <div id="truth" class="hidden">
-<h1>ههههههههه 😂</h1>
-<h2>لا تخاف يا مسعف قلبي!</h2>
-<p>ما اخترقنا جهازك ولا شيء...</p>
-<p>بس حلومة هكرت قلب وروح جابر، وعملت له أب قريد!</p>
-<h1>أحب أزعجك يا حلو ❤️</h1>
+<h1>ههههههههه 😂❤️</h1>
+<h2>العملية تمت بنجاح!</h2>
+<p>الجهة المسؤولة: حلومتك.</p>
+<p>التهمة: هكرت قلب وروح جابر وعملت لهم أب قريد.</p>
+<h1>أحب أزعجك يا مسعف قلبي ❤️</h1>
+<p>تم التعرف على جميع نسخ جابر بنجاح... لا توجد نسخة بريئة في النظام 😂</p>
 </div>
 </div>
 </section>
@@ -212,23 +210,38 @@ padding:14px;color:#ff9bad;font-size:16px
 <footer>صُنع بحب... من حلومتك إلى مسعف قلبها ❤️</footer>
 
 <script>
+function vibrate(){
+try{
+if(navigator.vibrate) navigator.vibrate([180,100,180]);
+}catch(e){}
+}
+function startCheck(){
+vibrate();
+document.getElementById('check').classList.remove('hidden');
+}
 function verify(){
+vibrate();
 let a=document.getElementById('answer').value.trim();
+let f=document.getElementById('feedback');
 if(a.length<2){
-document.getElementById('feedback').textContent='اكتب إجابتك يا جابر 😂';
+f.textContent='اكتب إجابتك يا مسعف 😂';
 return;
 }
-document.getElementById('feedback').textContent='تم التحقق! أهلاً بصاحب الملف ❤️';
+f.textContent='جاري التحقق من جميع شخصيات جابر...';
+setTimeout(()=>{
+vibrate();
+f.textContent='تم التعرف على جابر بكل شخصياته 😂❤️';
+},700);
 setTimeout(()=>{
 document.getElementById('start').style.display='none';
 document.getElementById('content').classList.remove('hidden');
 window.scrollTo(0,0);
-},900);
+},1700);
 }
 function reveal(){
+vibrate();
 document.getElementById('truth').classList.remove('hidden');
 }
 </script>
-
 </body>
 </html>
