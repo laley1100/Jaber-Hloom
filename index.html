@@ -322,7 +322,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p class="hack-sub">تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥</p>
   <div class="heart">💘</div>
   <p>تم اختراق قلبه وروحه... وانهار نظام المكابرة عنده من تأثير حلومة 😂🤍</p>
-  <p>السبب: حلومة حبيبة جابر</p>
+  <p>السبب: حلومه</p>
   <p class="small">جاري فتح الهوية الرقمية لصاحب الحكاية...</p>
  </div>
 </div>
@@ -529,7 +529,51 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  </div>
 </section>
 
-<section class="page center" id="p4">
+<!-- الشاشة الرابعة: بطاقة هوية جابر قبل الترحيب -->
+<section class="page" id="p4">
+ <h2 class="center glow">🪪 الهوية الرقمية لصاحب الحكاية</h2>
+ <p class="center small">جاري فتح السجل الخاص... يرجى الانتظار حتى اكتمال التحقق.</p>
+
+ <div class="panel center">
+  <div class="identity-card" id="identityCard">
+   <div class="identity-heading">JABER • PERSONAL IDENTITY</div>
+   <div class="identity-stamp">السجل الشخصي • سري للغاية</div>
+   <div class="identity-status" id="identityStatus">جاري التحقق من الهوية...</div>
+   <div class="identity-progress"><span id="identityProgress"></span></div>
+
+   <div class="identity-line show">
+    <div class="identity-label">الاسم الكامل</div>
+    <div class="identity-name-wrap">
+     <div class="identity-name" id="typedJaberName" dir="rtl"></div>
+     <span class="identity-cursor" id="identityCursor"></span>
+    </div>
+   </div>
+
+   <div class="identity-photo" id="identityPhotoWrap">
+    <img id="profilePhoto" class="profile-photo" alt="صورة جابر">
+   </div>
+
+   <div class="identity-line" id="idAge"><span class="identity-label">العمر:</span><span class="identity-value" id="ageValue"></span></div>
+   <div class="identity-line" id="idBirth"><span class="identity-label">تاريخ الميلاد:</span><span class="identity-value" id="birthValue"></span></div>
+   <div class="identity-line" id="idJob"><span class="identity-label">المهنة:</span><span class="identity-value" id="jobValue"></span></div>
+   <div class="identity-line" id="idNickname"><span class="identity-label">لقبه عند حلومة:</span><span class="identity-value" id="nicknameValue"></span></div>
+   <div class="identity-line" id="idZodiac"><span class="identity-label">البرج:</span><span class="identity-value" id="zodiacValue"></span></div>
+   <div class="identity-line" id="idSpecial"><span class="identity-label">الحالة:</span><span class="identity-value" id="specialValue"></span></div>
+   <div class="identity-finish" id="identityFinish">✓ اكتمل التحقق من هوية صاحب الحكاية</div>
+  </div>
+  <p class="small">تنبيه: العناد صفة مثبتة في هذا السجل 😂</p>
+ </div>
+
+ <div class="center">
+  <button class="btn" id="identityNextBtn" onclick="go(5)" style="display:none">
+   متابعة إلى الترحيب بجابر 🤍
+  </button>
+  <p class="small" id="identityWaitText">انتظر اكتمال التحقق من الهوية...</p>
+ </div>
+</section>
+
+<!-- الشاشة الخامسة: الترحيب بجابر بعد الهوية -->
+<section class="page center" id="p5">
  <div class="heart">💘</div>
  <h1 class="glow">أهلًا يا جابر!</h1>
  <div class="panel">
@@ -579,50 +623,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <span class="ok">&gt; حالة القلب والروح: تم الاختراق ❤️‍🔥</span><br>
   <span class="cyan">&gt; مستوى التأثر بحلومة: مرتفع جدًا</span>
  </div>
- <button class="btn" onclick="go(5)">اكتشف عالم حلومة</button>
-</section>
-
-<!-- الشاشة الخامسة: هوية جابر مباشرة -->
-<section class="page" id="p5">
- <h2 class="center glow">🪪 الهوية الرقمية لصاحب الحكاية</h2>
- <p class="center small">جاري فتح السجل الخاص... يرجى الانتظار حتى اكتمال التحقق.</p>
-
- <div class="panel center">
-  <div class="identity-card" id="identityCard">
-   <div class="identity-heading">JABER • PERSONAL IDENTITY</div>
-   <div class="identity-stamp">السجل الشخصي • سري للغاية</div>
-   <div class="identity-status" id="identityStatus">جاري التحقق من الهوية...</div>
-   <div class="identity-progress"><span id="identityProgress"></span></div>
-
-   <div class="identity-line show">
-    <div class="identity-label">الاسم الكامل</div>
-    <div class="identity-name-wrap">
-     <div class="identity-name" id="typedJaberName" dir="rtl"></div>
-     <span class="identity-cursor" id="identityCursor"></span>
-    </div>
-   </div>
-
-   <div class="identity-photo" id="identityPhotoWrap">
-    <img id="profilePhoto" class="profile-photo" alt="صورة جابر">
-   </div>
-
-   <div class="identity-line" id="idAge"><span class="identity-label">العمر:</span><span class="identity-value" id="ageValue"></span></div>
-   <div class="identity-line" id="idBirth"><span class="identity-label">تاريخ الميلاد:</span><span class="identity-value" id="birthValue"></span></div>
-   <div class="identity-line" id="idJob"><span class="identity-label">المهنة:</span><span class="identity-value" id="jobValue"></span></div>
-   <div class="identity-line" id="idNickname"><span class="identity-label">لقبه عند حلومة:</span><span class="identity-value" id="nicknameValue"></span></div>
-   <div class="identity-line" id="idZodiac"><span class="identity-label">البرج:</span><span class="identity-value" id="zodiacValue"></span></div>
-   <div class="identity-line" id="idSpecial"><span class="identity-label">الحالة:</span><span class="identity-value" id="specialValue"></span></div>
-   <div class="identity-finish" id="identityFinish">✓ اكتمل التحقق من هوية صاحب الحكاية</div>
-  </div>
-  <p class="small">تنبيه: العناد صفة مثبتة في هذا السجل 😂</p>
- </div>
-
- <div class="center">
-  <button class="btn" id="identityNextBtn" onclick="go(6)" style="display:none">
-   اكتشف بداية الحكاية 🤍
-  </button>
-  <p class="small" id="identityWaitText">انتظر اكتمال التحقق من الهوية...</p>
- </div>
+ <button class="btn" onclick="go(6)">اكتشف عالم حلومة</button>
 </section>
 
 <section class="page" id="p6">
@@ -760,7 +761,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <footer>أرشيف حلومة الخاص • مسعف قلب حلومة • 2026 🤍</footer>
 </main>
-
 <script>
 /* النجوم المتحركة */
 const particleRoot=document.getElementById('particles');
@@ -955,13 +955,16 @@ function toggleIntro(id){
  }
 }
 
-/* بطاقة هوية جابر: كتابة عربية متصلة */
+/* بطاقة هوية جابر: كتابة الاسم العربي */
 let identityStarted=false;
 let identityCompleted=false;
 let identityTimers=[];
 
 function clearIdentityTimers(){
- identityTimers.forEach(clearTimeout);
+ identityTimers.forEach(timer=>{
+  clearTimeout(timer);
+  clearInterval(timer);
+ });
  identityTimers=[];
 }
 function later(fn,delay){
@@ -995,10 +998,12 @@ function typeIdentityName(){
  output.textContent='';
  cursor.style.display='block';
  document.getElementById('identityStatus').textContent='جاري التحقق من الاسم الكامل...';
+
  typeText(output,name,155,()=>{
   cursor.style.display='none';
   setIdentityProgress(25);
   document.getElementById('identityStatus').textContent='تمت مطابقة الاسم... جاري تحميل الصورة';
+
   later(()=>{
    const photoWrap=document.getElementById('identityPhotoWrap');
    photoWrap.classList.add('show');
@@ -1064,8 +1069,8 @@ function startJaberIdentity(){
 /* التنقل بين الشاشات */
 function go(n){
 
- /* منع الانتقال قبل اكتمال هوية جابر */
- if(n===6 && !identityCompleted){
+ /* منع الوصول إلى شاشة الترحيب قبل اكتمال بطاقة الهوية */
+ if(n===5 && !identityCompleted){
   toast('لحظة يا جابر... خلّ الهوية تكتمل أولًا 🪪');
   effects();
   return;
@@ -1080,7 +1085,9 @@ function go(n){
 
  window.scrollTo({top:0,behavior:'smooth'});
 
- if(n===5)startJaberIdentity();
+ /* بدء طباعة الهوية عند فتح الشاشة الرابعة */
+ if(n===4)startJaberIdentity();
+
  if(n===7)renderCarousel();
 
  effects();
@@ -1121,8 +1128,11 @@ function secondVerify(){
   try{if(navigator.vibrate)navigator.vibrate([200,80,200,80,400])}catch(e){}
   setTimeout(()=>{
    screen.classList.remove('show');
+
+   /* بعد التهكير تفتح بطاقة الهوية أولًا */
    go(4);
-   toast('تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥');
+
+   toast('تم التحقق من صاحب الحكاية... جاري فتح هويته 🪪');
   },7500);
  },650);
 }
