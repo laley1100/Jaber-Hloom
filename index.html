@@ -119,7 +119,7 @@ p{line-height:2;color:#eee}
 .game-option:hover{background:#39142a;border-color:#ff8bab}
 .result{min-height:55px;margin-top:12px;padding:13px;border-radius:13px;background:#ff174d13;border:1px solid #ff477055;color:#ffb7ce;line-height:1.9}
 .secret{border:1px dashed #ff729d99;border-radius:17px;padding:18px;background:#ff174d0b;margin:15px 0}
-.secret-content{display:none}.secret.open .secret-content{display:block;animation:pageIn .4s}
+.secret-content{display:none}.secret.open .secret-content{display:block}
 .song-disc{width:190px;aspect-ratio:1;border-radius:50%;margin:20px auto;background:radial-gradient(circle at center,#0b0710 0 13%,#ff91bb 14% 15%,#170b17 16% 20%,transparent 21%),repeating-radial-gradient(circle,#30202f 0 3px,#0c080f 4px 7px);border:5px solid #ff4770;box-shadow:0 0 25px #ff174d66;animation:spin 7s linear infinite;position:relative}
 .song-disc:after{content:"";position:absolute;inset:42%;border-radius:50%;background:#ff174d;box-shadow:0 0 15px #ff174d}
 footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
@@ -241,7 +241,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
     وقد تظهر بعض المعلومات تدريجيًا بعد إتمام مراحل التحقق.
     <br>تابع بحذر وتركيز.
    </p>
-   <button class="btn" onclick="showJaberGate()">قرأت التنبيه — متابعة الدخول ←</button>
+   <button class="btn" id="gateNextBtn" type="button">قرأت التنبيه — متابعة الدخول ←</button>
   </div>
 
   <div class="gate-step" id="gatePermission">
@@ -515,7 +515,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <div class="panel">
   <h2>ملف حكاية ما كانت بالحسبان 🤍</h2>
   <p class="big">قبل ما يظهر جابر في حياة أحلام...</p>
-  <p>أحلام بحياتها ما كانت تعطي أحد وجه، وكثير حاولوا يلفتون انتباهها، لكنها ما كانت تفتح الباب لأي أحد بسهولة.</p>
+  <p>أحلام بحياتها ما كانت تعطي أحد وجه، وكثير حاولوا يلفتوا انتباهها، لكنها ما كانت تفتح الباب لأي أحد بسهولة.</p>
   <p>كانت عايشة حياتها، وعندها عالمها الخاص، وما كانت تتخيل إن شخصًا ممكن يغيّر نظرتها للأشياء بهذا الشكل.</p>
 
   <button class="intro-action" onclick="toggleIntro('introStep2')">طيب... وين كان جابر من كل هذا؟ اضغط واكتشف 🔐</button>
@@ -811,8 +811,11 @@ function effects(){
 
 /* بوابة الدخول */
 function showJaberGate(){
- document.getElementById('gateWelcome').classList.remove('active');
- document.getElementById('gatePermission').classList.add('active');
+ const welcome=document.getElementById('gateWelcome');
+ const permission=document.getElementById('gatePermission');
+ if(!welcome||!permission)return;
+ welcome.classList.remove('active');
+ permission.classList.add('active');
  effects();
 }
 function showSweetheartCheck(){
@@ -1155,6 +1158,22 @@ document.getElementById('lastAnswer').addEventListener('keydown',e=>{if(e.key===
 
 /* تجهيز معرض الصور */
 renderCarousel();
+
+/* إصلاح احتياطي لزر أول شاشة */
+document.addEventListener('click',function(e){
+ const button=e.target.closest('#gateNextBtn');
+ if(!button)return;
+
+ const welcome=document.getElementById('gateWelcome');
+ const permission=document.getElementById('gatePermission');
+
+ if(welcome&&permission){
+  welcome.classList.remove('active');
+  permission.classList.add('active');
+  effects();
+ }
+},true);
 </script>
 </body>
 </html>
+
