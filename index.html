@@ -321,7 +321,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="hack-title">تم التهكير بنجاح!</div>
   <p class="hack-sub">تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥</p>
   <div class="heart">💘</div>
-  <p>تم تهكير قلبه وتهكير روحه... وتهكسر كل شي فيه من تأثير حلومة 😂🤍</p>
+  <p>تم اختراق قلبه وروحه... وانهار نظام المكابرة عنده من تأثير حلومة 😂🤍</p>
   <p>السبب: حلومة حبيبة جابر</p>
   <p class="small">جاري فتح الهوية الرقمية لصاحب الحكاية...</p>
  </div>
@@ -617,7 +617,12 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p class="small">تنبيه: العناد صفة مثبتة في هذا السجل 😂</p>
  </div>
 
- <div class="center"><button class="btn" onclick="go(6)">اكتشف بداية الحكاية</button></div>
+ <div class="center">
+  <button class="btn" id="identityNextBtn" onclick="go(6)" style="display:none">
+   اكتشف بداية الحكاية 🤍
+  </button>
+  <p class="small" id="identityWaitText">انتظر اكتمال التحقق من الهوية...</p>
+ </div>
 </section>
 
 <section class="page" id="p6">
@@ -952,7 +957,9 @@ function toggleIntro(id){
 
 /* بطاقة هوية جابر: كتابة عربية متصلة */
 let identityStarted=false;
+let identityCompleted=false;
 let identityTimers=[];
+
 function clearIdentityTimers(){
  identityTimers.forEach(clearTimeout);
  identityTimers=[];
@@ -1012,17 +1019,35 @@ function typeIdentityFields(){
   {line:'idZodiac',value:'zodiacValue',text:'الحمل ♈'},
   {line:'idSpecial',value:'specialValue',text:'صاحب حكاية حلومة ومسعف قلبها ❤️'}
  ];
+
  fields.forEach((item,index)=>{
   later(()=>{
    const line=document.getElementById(item.line);
    const value=document.getElementById(item.value);
    line.classList.add('show');
    value.textContent='';
+
    typeText(value,item.text,85,()=>{
     setIdentityProgress(42+((index+1)/fields.length)*58);
+
     if(index===fields.length-1){
      document.getElementById('identityStatus').textContent='تم التحقق من الهوية بنجاح';
      document.getElementById('identityFinish').classList.add('show');
+
+     identityCompleted=true;
+
+     const nextBtn=document.getElementById('identityNextBtn');
+     const waitText=document.getElementById('identityWaitText');
+
+     if(nextBtn){
+      nextBtn.style.display='inline-block';
+      nextBtn.classList.add('show');
+     }
+
+     if(waitText){
+      waitText.style.display='none';
+     }
+
      beepSequence([660,880,990,1200]);
      toast('اكتملت هوية صاحب الحكاية 🤍');
     }
@@ -1038,13 +1063,26 @@ function startJaberIdentity(){
 
 /* التنقل بين الشاشات */
 function go(n){
+
+ /* منع الانتقال قبل اكتمال هوية جابر */
+ if(n===6 && !identityCompleted){
+  toast('لحظة يا جابر... خلّ الهوية تكتمل أولًا 🪪');
+  effects();
+  return;
+ }
+
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
  const target=document.getElementById('p'+n);
  if(target)target.classList.add('active');
+
  document.getElementById('progress').style.width=(n/12*100)+'%';
+
  window.scrollTo({top:0,behavior:'smooth'});
+
  if(n===5)startJaberIdentity();
  if(n===7)renderCarousel();
+
  effects();
 }
 
