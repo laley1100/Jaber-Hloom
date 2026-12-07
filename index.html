@@ -125,41 +125,20 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* بوابة الدخول - إصلاح عرض الزر على الجوال */
+/* بوابة الدخول */
 .warning-screen{
- position:fixed;
- inset:0;
- z-index:200;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow-y:auto;
- overflow-x:hidden;
- -webkit-overflow-scrolling:touch;
- overscroll-behavior:contain;
+ position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+ overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
  padding:12px 12px max(18px, env(safe-area-inset-bottom));
- background:radial-gradient(circle,#321020,#050308 72%);
- text-align:center;
+ background:radial-gradient(circle,#321020,#050308 72%);text-align:center;
 }
 .warning-screen.hide{display:none}
-
 .warning-box{
- position:relative;
- z-index:201;
- width:100%;
- max-width:570px;
- max-height:calc(100vh - 30px);
- max-height:calc(100dvh - 30px);
- flex-shrink:0;
- overflow-y:auto;
- overflow-x:hidden;
- -webkit-overflow-scrolling:touch;
- overscroll-behavior:contain;
- margin:auto;
- padding:22px 18px 16px;
- border:1px solid #ff174d;
- border-radius:25px;
- background:#100711;
+ position:relative;z-index:201;width:100%;max-width:570px;
+ max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);
+ flex-shrink:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+ overscroll-behavior:contain;margin:auto;padding:22px 18px 16px;
+ border:1px solid #ff174d;border-radius:25px;background:#100711;
  box-shadow:0 0 35px #ff174d66,inset 0 0 30px #ff174d13;
  animation:warningPulse 1.8s infinite alternate;
 }
@@ -173,32 +152,15 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .gate-input{width:100%;padding:15px;border-radius:13px;border:1px solid #65f7ff99;background:#08060b;color:white;text-align:center;outline:none;margin:14px 0;box-shadow:0 0 18px #65f7ff12}
 .gate-input:focus{border-color:#65f7ff;box-shadow:0 0 22px #65f7ff55}
 .gate-error{min-height:28px;color:#ff91b8;font-size:13px;line-height:1.8}
-
-/* زر المتابعة يبقى ظاهرًا أسفل صندوق التحذير */
 #gateNextBtn{
- position:sticky;
- bottom:0;
- z-index:205;
- display:block;
- width:100%;
- min-height:58px;
- margin:14px 0 0;
- padding:15px 12px;
- border:1px solid #ffb2ca;
- border-radius:14px;
- background:linear-gradient(110deg,#ff174d,#b80d54);
- color:#fff;
- font-size:15px;
- font-weight:900;
- box-shadow:0 -8px 20px #100711,0 0 20px #ff174d99;
- pointer-events:auto;
- touch-action:manipulation;
- -webkit-tap-highlight-color:transparent;
- cursor:pointer;
+ position:sticky;bottom:0;z-index:205;display:block;width:100%;min-height:58px;
+ margin:14px 0 0;padding:15px 12px;border:1px solid #ffb2ca;border-radius:14px;
+ background:linear-gradient(110deg,#ff174d,#b80d54);color:#fff;font-size:15px;
+ font-weight:900;box-shadow:0 -8px 20px #100711,0 0 20px #ff174d99;
+ pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;
 }
 #gateNextBtn:active{transform:scale(.97)}
 .warning-box button{pointer-events:auto;touch-action:manipulation}
-
 .intro-hack{position:fixed;inset:0;z-index:180;display:none;place-items:center;padding:20px;background:#050308;text-align:center}
 .intro-hack.show{display:grid}
 .intro-hack .terminal{max-width:570px;margin:20px auto}
@@ -252,6 +214,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .intro-reveal.open{display:block}
 .intro-reveal p{margin:5px 0 12px}
 .intro-action{width:100%;text-align:right;border:1px solid #ff729d;border-radius:15px;padding:15px;background:linear-gradient(145deg,#251222,#100a15);color:#ffb4cd;font-weight:900;margin-top:12px}
+
 @media(max-width:540px){
  main{padding:15px 12px 45px}.panel{padding:17px}
  .carousel-stage{min-height:370px}.carousel-card img{height:245px}
@@ -339,10 +302,10 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="hack-title">تم اختراق جهازك!</div>
   <div class="warning-icon">🚨</div>
   <p class="hack-sub" style="font-weight:900;line-height:2">
-   انتبه! تم تهكير جوالك والوصول لكل الملفات
+   انتبه! تم تهكير جوالك والوصول لكل البيانات
   </p>
-  <p class="small">تم رصد بيانات الجهاز والملفات والصور...</p>
-  <p class="small">تم العثور على معلومات وذكريات خاصة...</p>
+  <p class="small">تم رصد معلومات تجريبية ضمن تجربة الموقع...</p>
+  <p class="small">تم العثور على ذكريات خاصة...</p>
   <p class="small">النظام ينتظر تدخلك لاستعادة المعلومات!</p>
   <p class="small" style="color:#ff315e;font-weight:900">
    لا تغلق الصفحة قبل إتمام محاولة الاستعادة.
@@ -360,24 +323,24 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="heart">💘</div>
   <p>تم تهكير قلبه وتهكير روحه... وتهكسر كل شي فيه من تأثير حلومة 😂🤍</p>
   <p>السبب: حلومة حبيبة جابر</p>
-  <p class="small">جاري فتح الملف الشخصي لصاحب الحكاية...</p>
+  <p class="small">جاري فتح الهوية الرقمية لصاحب الحكاية...</p>
  </div>
 </div>
 
 <div class="toast" id="toast"></div>
-<button class="extra-launcher" onclick="openExtraFiles()">ملفات سرية إضافية ✦</button>
+<button class="extra-launcher" onclick="openExtraFiles()">مساحات خاصة إضافية ✦</button>
 
-<!-- الملفات الإضافية -->
+<!-- المساحات الإضافية -->
 <div class="extra-overlay" id="extraOverlay">
  <div class="extra-inner">
   <div class="extra-header">
-   <div class="brand">ملفات إضافية • حلومة وجابر</div>
+   <div class="brand">أرشيف حلومة وجابر</div>
    <button class="extra-close" onclick="closeExtraFiles()">إغلاق ✕</button>
   </div>
   <div class="center" style="padding:20px 0">
-   <span class="eyebrow">ARCHIVE UNLOCKED • ملفات جانبية</span>
+   <span class="eyebrow">ARCHIVE UNLOCKED • PRIVATE MEMORIES</span>
    <h1 class="glow">أشياء غريبة عن حلومة وجابر</h1>
-   <p class="small">كل ذكرى لها ملفها الخاص.</p>
+   <p class="small">كل ذكرى لها سجلها الخاص.</p>
   </div>
 
   <article class="extra-card">
@@ -399,7 +362,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   </article>
 
   <article class="extra-card">
-   <div class="extra-kicker">CASE FILE 02 • PERSONALITY DETECTED</div>
+   <div class="extra-kicker">CASE RECORD 02 • PERSONALITY DETECTED</div>
    <h2>مين مركز أكثر؟ جابر ولا حلومة؟ 😂</h2>
    <div class="extra-banner">
     <h3>جابر أبو عصير 🧃</h3>
@@ -418,7 +381,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <p>حلومة بحياتها ما أعطت أحد وجه بالطريقة هذي، وما كانت تعرف ليش جابر هذا بالذات قدرت تحبه.</p>
    <p>لكن أرواحهم غير... وفيه شعور ما تعرف تشرحه بالكلام.</p>
    <div class="extra-banner">
-    <h3>الملف يقول:</h3>
+    <h3>السجل يقول:</h3>
     <p>حلومة ما عندها تفسير لكل شيء... بس تعرف إن جابر صار شخصًا له مكان مختلف بقلبها.</p>
    </div>
   </article>
@@ -448,7 +411,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
     <p class="big">تنبيه للمسعف: المصارحة مو اختيار إضافي! 😂</p>
    </div>
    <div class="center">
-    <span class="tag">جابر الغامض</span><span class="tag">قسم المكابرة</span><span class="tag">ملف يحتاج توضيح</span>
+    <span class="tag">جابر الغامض</span><span class="tag">قسم المكابرة</span><span class="tag">سجل يحتاج توضيح</span>
    </div>
   </article>
 
@@ -494,19 +457,19 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    </div>
    <p class="big center">كل مرة ترجع له... ممكن تلاقي ذكرى جديدة.</p>
   </article>
-  <div class="extra-footer">ملف حلومة وجابر • مساحة خاصة قابلة للتجديد 🤍</div>
+  <div class="extra-footer">أرشيف حلومة وجابر • مساحة خاصة قابلة للتجديد 🤍</div>
  </div>
 </div>
 
 <main>
 <header class="topbar">
  <div class="brand">حلومه حبيبة جابر 🤍</div>
- <div class="live"><i></i> ملف سري قيد التشغيل</div>
+ <div class="live"><i></i> سجل خاص قيد التشغيل</div>
 </header>
 <div class="progress"><span id="progress"></span></div>
 
 <section class="page active center" id="p1">
- <div class="eyebrow">ملف خاص للغاية • لا يفتح إلا بإذن حلومة</div>
+ <div class="eyebrow">مساحة خاصة للغاية • لا تفتح إلا بإذن حلومة</div>
  <div class="orbit-wrap">
   <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
   <div class="orbit-center">🤍</div>
@@ -514,7 +477,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h1>حلومه حبيبة جابر</h1>
  <p class="big">ومسعف قلب حلومه 🚑</p>
  <div class="panel">
-  <p>تم العثور على ملف مشفّر باسم:</p>
+  <p>تم العثور على سجل مشفّر باسم:</p>
   <h2 class="glow">جابر يحيى جابر البارقي</h2>
   <p class="small">هناك شخصان فقط داخل هذه الحكاية...</p>
   <span class="tag">المسعف جابر</span><span class="tag">دلّوعة جابر</span>
@@ -527,7 +490,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h2>التحقق الأول من الهوية</h2>
  <div class="terminal">
   &gt; جاري فحص صلاحية الدخول...<br>
-  &gt; تم العثور على ملف حلومة...<br>
+  &gt; تم العثور على سجل حلومة...<br>
   &gt; سؤال الأمان الأول: من هي دلّوعة جابر؟
  </div>
  <div class="panel">
@@ -543,7 +506,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h2>التحقق الثاني من الهوية</h2>
  <div class="terminal">
   &gt; تم قبول الإجابة الأولى...<br>
-  &gt; بقي التحقق من صاحب الملف...<br>
+  &gt; بقي التحقق من صاحب الحكاية...<br>
   &gt; تم رصد مسعف القلب...<br>
   &gt; مطلوب تأكيد اللقب السري.
  </div>
@@ -562,7 +525,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <h2 class="glow">صاحب الحكاية، ادخل اسم حبيب حلومة</h2>
   <input class="input" id="jaberName" placeholder="اكتب اسم جابر">
   <button class="btn" onclick="secondVerify()">تأكيد الهوية</button>
-  <div class="result" id="secondMsg">ننتظر صاحب الملف...</div>
+  <div class="result" id="secondMsg">ننتظر صاحب الحكاية...</div>
  </div>
 </section>
 
@@ -570,7 +533,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <div class="heart">💘</div>
  <h1 class="glow">أهلًا يا جابر!</h1>
  <div class="panel">
-  <h2>ملف حكاية ما كانت بالحسبان 🤍</h2>
+  <h2>حكاية ما كانت بالحسبان 🤍</h2>
   <p class="big">قبل ما يظهر جابر في حياة أحلام...</p>
   <p>أحلام بحياتها ما كانت تعطي أحد وجه، وكثير حاولوا يلفتوا انتباهها، لكنها ما كانت تفتح الباب لأي أحد بسهولة.</p>
   <p>كانت عايشة حياتها، وعندها عالمها الخاص، وما كانت تتخيل إن شخصًا ممكن يغيّر نظرتها للأشياء بهذا الشكل.</p>
@@ -597,7 +560,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <p>حلومة صارت له مكان أمان؛ يقدر يكون على طبيعته معها ويحكي من غير خوف من حكم أو سوء فهم. وهي تحب شخصياته كلها، بكل اختلافاتها وتفاصيلها.</p>
    <p>وجابر يعشق حبيبته، ويعرف إنها أكثر بنت مميزة في حياته، ومستحيل أحد بالدنيا يحبه قد أحلام 🤍</p>
    <p class="big">وجابر يسمي حلومة: قمري 🌙🤍</p>
-   <button class="intro-action" onclick="toggleIntro('introStep5')">آخر اعتراف في الملف... اضغط ❤️</button>
+   <button class="intro-action" onclick="toggleIntro('introStep5')">آخر اعتراف في السجل... اضغط ❤️</button>
   </div>
 
   <div class="intro-reveal" id="introStep5">
@@ -610,33 +573,27 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  </div>
  <div class="terminal" id="successTerminal">
   <span class="ok">&gt; الهوية: مؤكدة</span><br>
-  <span class="ok">&gt; الملف: مفتوح</span><br>
+  <span class="ok">&gt; السجل: مفتوح</span><br>
   <span class="cyan">&gt; المسعف: جابر</span><br>
   <span class="warn">&gt; دلّوعة القلب: حلومة</span><br>
   <span class="ok">&gt; حالة القلب والروح: تم الاختراق ❤️‍🔥</span><br>
   <span class="cyan">&gt; مستوى التأثر بحلومة: مرتفع جدًا</span>
  </div>
- <button class="btn" onclick="go(5)">افتح ملف حلومة</button>
+ <button class="btn" onclick="go(5)">اكتشف عالم حلومة</button>
 </section>
 
+<!-- الشاشة الخامسة: هوية جابر مباشرة -->
 <section class="page" id="p5">
- <h2 class="center">👑 صاحبة الملف السري</h2>
- <div class="panel center">
-  <div class="orbit-wrap" style="width:210px">
-   <div class="orbit"></div><div class="orbit two"></div><div class="orbit-center">👑</div>
-  </div>
-  <h1 class="glow">حلومه حبيبة جابر</h1>
-  <span class="tag">دلّوعة جابر</span><span class="tag">حبيبة جابر</span><span class="tag">قمره</span><span class="tag">حلومتُه</span>
-  <p>مو مجرد اسم في جهات الاتصال...</p>
-  <p class="big">هذه حلومة اللي لها حكاية خاصة مع جابر.</p>
- </div>
+ <h2 class="center glow">🪪 الهوية الرقمية لصاحب الحكاية</h2>
+ <p class="center small">جاري فتح السجل الخاص... يرجى الانتظار حتى اكتمال التحقق.</p>
 
  <div class="panel center">
   <div class="identity-card" id="identityCard">
-   <div class="identity-heading">JABER • PERSONAL IDENTITY FILE</div>
-   <div class="identity-stamp">ملف صاحب الحكاية • سري للغاية</div>
+   <div class="identity-heading">JABER • PERSONAL IDENTITY</div>
+   <div class="identity-stamp">السجل الشخصي • سري للغاية</div>
    <div class="identity-status" id="identityStatus">جاري التحقق من الهوية...</div>
    <div class="identity-progress"><span id="identityProgress"></span></div>
+
    <div class="identity-line show">
     <div class="identity-label">الاسم الكامل</div>
     <div class="identity-name-wrap">
@@ -644,9 +601,11 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
      <span class="identity-cursor" id="identityCursor"></span>
     </div>
    </div>
+
    <div class="identity-photo" id="identityPhotoWrap">
     <img id="profilePhoto" class="profile-photo" alt="صورة جابر">
    </div>
+
    <div class="identity-line" id="idAge"><span class="identity-label">العمر:</span><span class="identity-value" id="ageValue"></span></div>
    <div class="identity-line" id="idBirth"><span class="identity-label">تاريخ الميلاد:</span><span class="identity-value" id="birthValue"></span></div>
    <div class="identity-line" id="idJob"><span class="identity-label">المهنة:</span><span class="identity-value" id="jobValue"></span></div>
@@ -655,8 +614,9 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <div class="identity-line" id="idSpecial"><span class="identity-label">الحالة:</span><span class="identity-value" id="specialValue"></span></div>
    <div class="identity-finish" id="identityFinish">✓ اكتمل التحقق من هوية صاحب الحكاية</div>
   </div>
-  <p class="small">تنبيه: العناد صفة مثبتة في هذا الملف 😂</p>
+  <p class="small">تنبيه: العناد صفة مثبتة في هذا السجل 😂</p>
  </div>
+
  <div class="center"><button class="btn" onclick="go(6)">اكتشف بداية الحكاية</button></div>
 </section>
 
@@ -680,7 +640,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="carousel-stage" id="carouselStage"></div>
   <div class="carousel-controls">
    <button class="arrow" onclick="movePhoto(-1)" aria-label="الصورة السابقة">❯</button>
-   <span class="counter" id="photoCounter">1 / 10</span>
+   <span class="counter" id="photoCounter">1 / 11</span>
    <button class="arrow" onclick="movePhoto(1)" aria-label="الصورة التالية">❮</button>
   </div>
   <p class="swipe-note">اسحب الصور يمينًا ويسارًا أو استخدم الأسهم ✨</p>
@@ -698,15 +658,15 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p class="big">السيارة تعرف سوالف أكثر مننا 😂</p>
  </div>
  <div class="panel">
-  <h3>ملف الذكريات المتحركة</h3>
+  <h3>أرشيف الذكريات المتحركة</h3>
   <p>ضحك وسوالف ولفّات، وأوقات يصير فيها الطريق نفسه ذكرى.</p>
   <p>وحلومة؟ تحب تتأمل جابر وتسرق النظرات وهي معه ❤️</p>
  </div>
- <button class="btn" onclick="go(9)">افتح ملف جابر أبو عصير 🧃</button>
+ <button class="btn" onclick="go(9)">اكتشف شخصية جابر أبو عصير 🧃</button>
 </section>
 
 <section class="page" id="p9">
- <h2 class="center">🧃 ملف جابر أبو عصير</h2>
+ <h2 class="center">🧃 سجل جابر أبو عصير</h2>
  <div class="panel center">
   <div class="heart">😂</div><h1 class="glow">جابر أبو عصير</h1>
   <p class="big">الإنسان اللي ضحكه مع حلومة ما ينتهي!</p>
@@ -717,7 +677,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p>🧃 جابر أبو عصير: صاحب القرارات المنعشة.</p>
   <p>😎 جابر الصاحي: النسخة الرسمية.</p>
   <p>😏 جابر العنيد: يكابر حتى لو الدليل قدامه.</p>
-  <p>🕵️ جابر الغامض: ملف يحتاج تحقيق.</p>
+  <p>🕵️ جابر الغامض: سجل يحتاج تحقيق.</p>
   <p>❤️ مسعف قلب حلومة: الوظيفة الأهم.</p>
  </div>
  <div class="panel">
@@ -757,7 +717,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <p class="big">يا جابر يا حلو...</p>
    <p>ترى حلومة تحب تتأملك وتسمع صوتك، وتحب غناك لها، وتحب كل مرة تضحكون فيها سوا.</p>
    <p>وتحب لما تكون على طبيعتك معها، وتحكي لها كل سوالفك وتفاصيلك، حتى الأشياء الغريبة اللي تضحك أو تستغرب منها.</p>
-   <p>وحتى لو تكابر... ترى ملفك مكشوف عند حلومة 😂❤️</p>
+   <p>وحتى لو تكابر... ترى أسرارك مكشوفة عند حلومة 😂❤️</p>
   </div>
  </div>
  <div class="center"><button class="btn" onclick="go(11)">اسمع الأغنية اللي لها ذكريات 🎵</button></div>
@@ -793,7 +753,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <button class="btn secondary" onclick="go(1)">ارجع لبوابة الدخول 🔐</button>
 </section>
 
-<footer>ملف حلومة السري • مسعف قلب حلومة • 2026 🤍</footer>
+<footer>أرشيف حلومة الخاص • مسعف قلب حلومة • 2026 🤍</footer>
 </main>
 
 <script>
@@ -931,7 +891,7 @@ function startIntroHack(){
  effects();beepSequence([300,500,800,1000,700,1200]);
  setTimeout(()=>{
   intro.classList.remove('show');
-  go(1);toast('تم فتح ملف حلومة وجابر 🤍');
+  go(1);toast('تم فتح مساحة حلومة وجابر 🤍');
  },4300);
 }
 
@@ -968,7 +928,7 @@ function continueAfterWarning(){
  toast('بدأت محاولة استعادة المعلومات 🔐');
 }
 
-/* الملفات الإضافية */
+/* المساحات الإضافية */
 function openExtraFiles(){document.getElementById('extraOverlay').classList.add('show');effects()}
 function closeExtraFiles(){document.getElementById('extraOverlay').classList.remove('show');effects()}
 function toggleOutfitStory(){
@@ -1064,7 +1024,7 @@ function typeIdentityFields(){
      document.getElementById('identityStatus').textContent='تم التحقق من الهوية بنجاح';
      document.getElementById('identityFinish').classList.add('show');
      beepSequence([660,880,990,1200]);
-     toast('اكتمل ملف صاحب الحكاية 🤍');
+     toast('اكتملت هوية صاحب الحكاية 🤍');
     }
    });
   },index===0?400:4000*index);
@@ -1114,7 +1074,7 @@ function secondVerify(){
  ];
  if(!val){msg.textContent='واضح كلامي! اكتب اسمك يا جابر 😂';field.focus();effects();return}
  if(!accepted.includes(val)){msg.textContent='الاسم غير مطابق يا صاحب الحكاية... حاول مرة ثانية 😏';field.focus();effects();return}
- msg.textContent='جاري مطابقة هوية صاحب الملف...';
+ msg.textContent='جاري مطابقة هوية صاحب الحكاية...';
  effects();
  setTimeout(()=>{
   const screen=document.getElementById('hackScreen');
@@ -1134,9 +1094,10 @@ const photoData=[
  {file:'العلاج.jpeg',title:'المسعف في مهمة إنقاذ حلومة 🚑',detail:'صورة أثناء العلاج... حتى في الذكريات، المسعف له بصمته.'},
  {file:'ايام الشباب.jpeg',title:'جابر قبل ما تهكره حلومة 😂',detail:'كان يحسب نفسه صعب الاختراق... شوفوا كيف كانت الأمور قبل ظهور حلومة.'},
  {file:'صورتنا اردن.jpeg',title:'ذكريات الأردن 🇯🇴',detail:'مكان وذكرى لها حكاية خاصة.'},
+ {file:'صورتنا اربد.jpeg',title:'إربد... ذكرى تجمعنا 🤍',detail:'إربد صارت أحلى بصورة جمعت حلومة وجابر... ذكرى صغيرة بمكان له حكاية كبيرة.'},
  {file:'صورتنا بنفس اللبس.jpeg',title:'نفس الستايل ❤️',detail:'حتى الستايل جمعنا.'},
  {file:'صورتنا حضن.jpeg',title:'ذكرى حضن ❤️',detail:'من الذكريات اللي ما تنسى.'},
- {file:'صوره جاب.jpeg',title:'المسعف صاحب الحكاية',detail:'مسعف قلب حلومة... والملف يتكلم عنه.'},
+ {file:'صوره جاب.jpeg',title:'المسعف صاحب الحكاية',detail:'مسعف قلب حلومة... والسجل يتكلم عنه.'},
  {file:'صوره جابب.jpeg',title:'جابر قبل وبعد التهكير 😈',detail:'تم رصد المسعف في الأرشيف.'},
  {file:'صوره ظهرنا حضن.jpeg',title:'مغامرات حلومة ومسعف قلبها',detail:'أرشيف حلومة الخاص... ممنوع العبث 😂'},
  {file:'صوره يدنا.jpeg',title:'يدين حلومة وجابر بالعيد',detail:'لقطة صغيرة وذكرى كبيرة.'},
@@ -1224,7 +1185,7 @@ function lastQuestion(){
  const result=document.getElementById('lastResult');
  if(!val){result.textContent='واضح كلامي يا جابر! اكتب اسمها 😂';effects();return}
  if(val.includes('حلوم')){result.textContent='إجابة صحيحة يا مسعف! دلّوعة جابر هي حلومة 🤍🤍';effects();return}
- result.textContent='يا جابر لا تحاول تغيّر الملف 😂 جرّب مرة ثانية!';
+ result.textContent='يا جابر لا تحاول تغيّر السجل 😂 جرّب مرة ثانية!';
  effects();
 }
 
