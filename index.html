@@ -125,16 +125,42 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* بوابة الدخول */
+/* بوابة الدخول - إصلاح عرض الزر على الجوال */
 .warning-screen{
- position:fixed;inset:0;z-index:200;display:grid;place-items:center;
- padding:20px;background:radial-gradient(circle,#321020,#050308 72%);
+ position:fixed;
+ inset:0;
+ z-index:200;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow-y:auto;
+ overflow-x:hidden;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior:contain;
+ padding:12px 12px max(18px, env(safe-area-inset-bottom));
+ background:radial-gradient(circle,#321020,#050308 72%);
  text-align:center;
 }
 .warning-screen.hide{display:none}
+
 .warning-box{
- width:min(100%,570px);padding:28px 20px;border:1px solid #ff174d;
- border-radius:25px;background:#100711;box-shadow:0 0 35px #ff174d66,inset 0 0 30px #ff174d13;
+ position:relative;
+ z-index:201;
+ width:100%;
+ max-width:570px;
+ max-height:calc(100vh - 30px);
+ max-height:calc(100dvh - 30px);
+ flex-shrink:0;
+ overflow-y:auto;
+ overflow-x:hidden;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior:contain;
+ margin:auto;
+ padding:22px 18px 16px;
+ border:1px solid #ff174d;
+ border-radius:25px;
+ background:#100711;
+ box-shadow:0 0 35px #ff174d66,inset 0 0 30px #ff174d13;
  animation:warningPulse 1.8s infinite alternate;
 }
 @keyframes warningPulse{to{box-shadow:0 0 55px #ff174d99,inset 0 0 40px #ff174d25}}
@@ -147,6 +173,32 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .gate-input{width:100%;padding:15px;border-radius:13px;border:1px solid #65f7ff99;background:#08060b;color:white;text-align:center;outline:none;margin:14px 0;box-shadow:0 0 18px #65f7ff12}
 .gate-input:focus{border-color:#65f7ff;box-shadow:0 0 22px #65f7ff55}
 .gate-error{min-height:28px;color:#ff91b8;font-size:13px;line-height:1.8}
+
+/* زر المتابعة يبقى ظاهرًا أسفل صندوق التحذير */
+#gateNextBtn{
+ position:sticky;
+ bottom:0;
+ z-index:205;
+ display:block;
+ width:100%;
+ min-height:58px;
+ margin:14px 0 0;
+ padding:15px 12px;
+ border:1px solid #ffb2ca;
+ border-radius:14px;
+ background:linear-gradient(110deg,#ff174d,#b80d54);
+ color:#fff;
+ font-size:15px;
+ font-weight:900;
+ box-shadow:0 -8px 20px #100711,0 0 20px #ff174d99;
+ pointer-events:auto;
+ touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;
+ cursor:pointer;
+}
+#gateNextBtn:active{transform:scale(.97)}
+.warning-box button{pointer-events:auto;touch-action:manipulation}
+
 .intro-hack{position:fixed;inset:0;z-index:180;display:none;place-items:center;padding:20px;background:#050308;text-align:center}
 .intro-hack.show{display:grid}
 .intro-hack .terminal{max-width:570px;margin:20px auto}
@@ -208,6 +260,12 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  .carousel-card.next{transform:translateX(-87%) scale(.68)}
  .profile-photo{height:320px}
  .extra-card{padding:18px}
+ .warning-screen{padding:8px 9px max(12px,env(safe-area-inset-bottom))}
+ .warning-box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);padding:18px 14px 12px}
+ .warning-icon{font-size:48px}
+ .warning-line{font-size:15px}
+ .warning-small{font-size:10px}
+ #gateNextBtn{min-height:58px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -817,9 +875,31 @@ function showJaberGate(){
  permission.classList.add('active');
  effects();
 }
+
+/* ربط مباشر لزر أول شاشة */
+const firstGateButton=document.getElementById('gateNextBtn');
+if(firstGateButton){
+ firstGateButton.addEventListener('click',function(){
+  const welcome=document.getElementById('gateWelcome');
+  const permission=document.getElementById('gatePermission');
+
+  if(!welcome||!permission)return;
+
+  welcome.classList.remove('active');
+  permission.classList.add('active');
+
+  document.getElementById('warningScreen').scrollTop=0;
+  document.querySelector('.warning-box').scrollTop=0;
+
+  effects();
+ });
+}
+
 function showSweetheartCheck(){
  document.getElementById('gatePermission').classList.remove('active');
  document.getElementById('gateIdentity').classList.add('active');
+ document.getElementById('warningScreen').scrollTop=0;
+ document.querySelector('.warning-box').scrollTop=0;
  effects();
  setTimeout(()=>document.getElementById('sweetheartName').focus(),250);
 }
@@ -1158,21 +1238,6 @@ document.getElementById('lastAnswer').addEventListener('keydown',e=>{if(e.key===
 /* تجهيز معرض الصور */
 renderCarousel();
 
-/* إصلاح احتياطي لزر أول شاشة */
-document.addEventListener('click',function(e){
- const button=e.target.closest('#gateNextBtn');
- if(!button)return;
-
- const welcome=document.getElementById('gateWelcome');
- const permission=document.getElementById('gatePermission');
-
- if(welcome&&permission){
-  welcome.classList.remove('active');
-  permission.classList.add('active');
-  effects();
- }
-},true);
 </script>
 </body>
 </html>
-
