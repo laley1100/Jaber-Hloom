@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08040b">
-<title>حلومه قمر جابر 🤍🤍 ومسعف قلب حلومه</title>
+<title>حلومه حبيبة جابر 🤍 ومسعف قلب حلومه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -208,6 +209,54 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  color:#d9fdff;background:linear-gradient(100deg,#0b4853,#17172c);
  font-weight:900;box-shadow:0 0 20px #65f7ff33;
 }
+
+/* بطاقة هوية جابر المتحركة */
+.identity-card{
+ position:relative;overflow:hidden;
+ border:1px solid #65f7ff88;border-radius:22px;
+ padding:20px 16px;margin-top:18px;
+ background:linear-gradient(145deg,#101c29,#160b19 75%);
+ box-shadow:0 0 30px #65f7ff18,0 0 25px #ff174d18;
+}
+.identity-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,transparent 0 5px,#65f7ff08 6px 7px);
+}
+.identity-heading{
+ color:#65f7ff;font-size:12px;font-weight:900;
+ letter-spacing:2px;margin-bottom:15px;
+}
+.identity-line{
+ opacity:0;transform:translateY(9px);
+ transition:opacity .5s,transform .5s;
+ margin:12px 0;padding:10px 12px;
+ border:1px solid #65f7ff35;border-radius:12px;
+ background:#050b12;color:#f5eaf2;line-height:1.9;
+}
+.identity-line.show{opacity:1;transform:none}
+.identity-label{color:#65f7ff;font-weight:900}
+.identity-photo{
+ opacity:0;transform:scale(.92);
+ transition:opacity .9s,transform .9s;
+ display:none;
+}
+.identity-photo.show{display:block;opacity:1;transform:scale(1)}
+.identity-cursor{
+ display:inline-block;width:8px;height:20px;
+ background:#65f7ff;vertical-align:middle;
+ margin-right:4px;animation:blink .65s infinite;
+}
+.identity-name{
+ color:#ff9fbe;font-size:clamp(24px,6vw,35px);
+ font-weight:900;min-height:55px;
+ text-shadow:0 0 15px #ff174d66;
+}
+.identity-stamp{
+ display:inline-block;padding:6px 12px;
+ border:1px solid #65f7ff77;border-radius:20px;
+ color:#65f7ff;font-size:10px;letter-spacing:1px;
+ margin-top:8px;
+}
 .extra-footer{text-align:center;color:#a88c9e;font-size:11px;margin:28px 0}
 @media(max-width:540px){
  main{padding:15px 12px 45px}.panel{padding:17px}
@@ -288,6 +337,8 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    انتبه، تم تهكير جوالك والوصول لكل الملفات
   </p>
   <p class="small">جاري تجهيز ملف صاحب الحكاية...</p>
+  <p class="small">تم رصد الصور والذكريات والملفات السرية...</p>
+  <p class="small">لا تحاول إغلاق النظام يا جابر! 😈</p>
  </div>
 </div>
 
@@ -298,7 +349,8 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p class="hack-sub">تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥</p>
   <div class="heart">💘</div>
   <p>تم تهكير قلبه وتهكير روحه... وتهكسر كل شي فيه من تأثير حلومة 😂🤍</p>
-  <p>السبب: حلومة قمر جابر</p>
+  <p>السبب: حلومة حبيبة جابر</p>
+  <p class="small">جاري فتح الملف الشخصي لصاحب الحكاية...</p>
  </div>
 </div>
 
@@ -412,10 +464,10 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
     <p>فيه لبس له حكاية خاصة بين حلومة وجابر.</p>
     <button class="reveal-button" onclick="toggleOutfitStory()">ليش حلومة تحب هاللبس؟ اضغط واكتشف 🤍</button>
     <div class="reveal-story" id="outfitStory">
-     <h3>سرّ اللبس اللي اختارته حلومة لجابر 💗</h3>
-     <p>هذا اللون حلومة تحبه مرررة، وهذا اللبس بالذات هي اللي اختارته لجابر لأنها تحبه عليه.</p>
-     <p>والأحلى؟ حلومة كَوَتّه لجابر ببيته 😂🫢</p>
-     <p>وبالأردن، في إربد، لبسه جابر معها... وصار اللبس نفسه ذكرى لها حكاية ما يعرف تفاصيلها إلا هم.</p>
+     <h3>اللبس المميز في يوم ميلاد حلومة 💗</h3>
+     <p>هذا اللبس له حكاية خاصة؛ حلومة وجابر اختاروه سوا، واتفقوا على الستايل واللون اللي عجبهم.</p>
+     <p>وبعدين أحلام أخذت القميص وكوته بنفسها في بيت جابر 😂🫢</p>
+     <p>وبالأردن، في إربد، لبس جابر القميص اللي اختاروه سوا... وصارت هالتفصيلة ذكرى حلوة ومميزة من يوم ميلاد حلومة 🤍</p>
      <div class="center">
       <div class="heart">🤍</div>
       <p class="big">جابر يعشق حلومة من قلبه...</p>
@@ -451,7 +503,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <main>
  <header class="topbar">
-  <div class="brand">حلومه قمر جابر 🤍🤍</div>
+  <div class="brand">حلومه حبيبة جابر 🤍</div>
   <div class="live"><i></i> ملف سري قيد التشغيل</div>
  </header>
  <div class="progress"><span id="progress"></span></div>
@@ -465,7 +517,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="orbit three"></div>
   <div class="orbit-center">🤍</div>
  </div>
- <h1>حلومه قمر جابر</h1>
+ <h1>حلومه حبيبة جابر</h1>
  <p class="big">ومسعف قلب حلومه 🚑</p>
  <div class="panel">
   <p>تم العثور على ملف مشفّر باسم:</p>
@@ -530,8 +582,18 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <div class="panel">
   <h2>تم التهكير بنجاح</h2>
   <p class="big">تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥</p>
-  <p>تم فتح الملف السري: حلومة قمر جابر.</p>
+  <p>تم فتح الملف السري: حلومة حبيبة جابر.</p>
   <p>تم تعطيل وضع المكابرة مؤقتًا... 😂</p>
+
+  <div class="extra-banner">
+   <h3>ملف الثقة والأمان بين جابر وحلومته 🤍</h3>
+   <p>قلب جابر تعلّق بحلومته، وصار يحكيلها عن كل شيء ويصارحها بأمور كثيرة عن حياته وشخصيته.</p>
+   <p>وثق فيها لدرجة إنه أخذها بيته؛ لأنه مطمئن لها وواثق فيها، وشاركها أشياء وأسرارًا ما كان يحكيها لأي أحد بسهولة.</p>
+   <p>حلومة صارت له مكان أمان، الشخص اللي يقدر يكون على طبيعته معها ويحكي بدون خوف من حكم أو سوء فهم. هي ما تحكم عليه، بالعكس تحب شخصياته كلها، بكل اختلافاتها وتفاصيلها.</p>
+   <p>وجابر يعشق حبيبته، ويعرف إنها أكثر بنت مميزة في حياته، ومستحيل أحد بالدنيا يحبه قد أحلام 🤍</p>
+   <p class="big">وجابر يسمي حلومة: قمري 🌙🤍</p>
+  </div>
+
   <div class="extra-banner">
    <h3>تحديث النظام: تأثير حلومة على جابر 🤍</h3>
    <p>جابر بدأ يحب الأغاني العراقية بسبب حلومة، وصار يسمعها ويربطها فيها.</p>
@@ -559,7 +621,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <div class="orbit"></div><div class="orbit two"></div>
    <div class="orbit-center">👑</div>
   </div>
-  <h1 class="glow">حلومه قمر جابر</h1>
+  <h1 class="glow">حلومه حبيبة جابر</h1>
   <span class="tag">دلّوعة جابر</span>
   <span class="tag">حبيبة جابر</span>
   <span class="tag">قمره</span>
@@ -567,14 +629,40 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p>مو مجرد اسم في جهات الاتصال...</p>
   <p class="big">هذه حلومة اللي لها حكاية خاصة مع جابر.</p>
  </div>
+
  <div class="panel center">
-  <h3>صاحب الحكاية ❤️</h3>
-  <img id="profilePhoto" class="profile-photo" alt="صورة جابر">
-  <h2>جابر يحيى جابر البارقي</h2>
-  <p>المهنة: مسعف قلب حلومة 🚑</p>
-  <p>تاريخ الميلاد: 11 / 4 / 1988</p>
-  <p>العمر: 38 سنة</p>
-  <p>البرج: الحمل ♈</p>
+  <div class="identity-card" id="identityCard">
+   <div class="identity-heading">JABER • PERSONAL IDENTITY FILE</div>
+   <div class="identity-stamp">ملف صاحب الحكاية • سري للغاية</div>
+
+   <div class="identity-line show">
+    <div class="identity-label">الاسم الكامل</div>
+    <div class="identity-name" id="typedJaberName"></div>
+   </div>
+
+   <div class="identity-photo" id="identityPhotoWrap">
+    <img id="profilePhoto" class="profile-photo" alt="صورة جابر">
+   </div>
+
+   <div class="identity-line" id="idAge">
+    <span class="identity-label">العمر:</span> 38 سنة
+   </div>
+   <div class="identity-line" id="idBirth">
+    <span class="identity-label">تاريخ الميلاد:</span> 11 / 4 / 1988
+   </div>
+   <div class="identity-line" id="idJob">
+    <span class="identity-label">المهنة:</span> مسعف 🚑
+   </div>
+   <div class="identity-line" id="idNickname">
+    <span class="identity-label">لقبه عند حلومة:</span> مسعف قلب حلومة وحبيبها الحلو 🤍
+   </div>
+   <div class="identity-line" id="idZodiac">
+    <span class="identity-label">البرج:</span> الحمل ♈
+   </div>
+   <div class="identity-line" id="idSpecial">
+    <span class="identity-label">الحالة:</span> صاحب حكاية حلومة ومسعف قلبها ❤️
+   </div>
+  </div>
   <p class="small">تنبيه: العناد صفة مثبتة في هذا الملف 😂</p>
  </div>
  <div class="center"><button class="btn" onclick="go(6)">اكتشف بداية الحكاية</button></div>
@@ -719,7 +807,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p>وتحب حلومة إن جابر يكون على طبيعته معها؛ يحكي لها عن شخصيته الحقيقية، وعيوبه، وسوالفه، ومواقفه الغريبة والمجنونة والمثيرة، بدون ما يحاول يظهر بصورة مثالية طول الوقت.</p>
   <p>هي تحبه مثل ما هو، بكل طباعه وتفاصيله، وتحب تشوف جوانبه المختلفة اللي ما يطلعها لكل أحد.</p>
   <p class="big">أنت مسعف قلبها... وهي دلّوعة جابر وحبيبته.</p>
-  <h1 class="glow">حلومه قمر جابر 🤍🤍</h1>
+  <h1 class="glow">حلومه حبيبة قلب جابر 🤍🤍</h1>
  </div>
  <div class="secret" id="secret1">
   <div class="center"><h3>🔐 رسالة مخفية لجابر</h3><button class="btn" onclick="openSecret('secret1')">افتح الرسالة السرية</button></div>
@@ -767,7 +855,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p>ودلّوعة جابر هي حلومة.</p>
   <p>والضحك مع جابر أبو عصير مستمر...</p>
   <p>والذكريات لها أرشيف ما يخلص.</p>
-  <h1>حلومه قمر جابر 🤍🤍</h1>
+  <h1>حلومه حبيبة قلب جابر 🤍🤍</h1>
  </div>
  <button class="btn" onclick="go(7)">ارجع للأرشيف الجميل 📸</button>
  <button class="btn secondary" onclick="go(1)">ارجع لبوابة الدخول 🔐</button>
@@ -822,6 +910,28 @@ function beepSequence(notes=[660,880,990]){
   });
  }catch(e){}
 }
+
+/* صوت الكتابة على لوحة المفاتيح */
+function keyboardClick(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  const ctx=new AC();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type='square';
+  osc.frequency.setValueAtTime(850+Math.random()*250,ctx.currentTime);
+  gain.gain.setValueAtTime(.0001,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.004);
+  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.035);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime+.04);
+  osc.onended=()=>ctx.close();
+ }catch(e){}
+}
+
 function effects(){
  beepSequence();
  try{if(navigator.vibrate)navigator.vibrate([120,60,180,60,240])}catch(e){}
@@ -923,7 +1033,7 @@ function showNicknameWarning(){
   document.getElementById('jaberName').focus();
   document.getElementById('jaberNameStep').scrollIntoView({behavior:'smooth',block:'center'});
   toast('تم فتح خطوة صاحب الحكاية 🔐');
- },3300);
+ },8500);
 }
 
 /* الملفات الإضافية */
@@ -953,6 +1063,51 @@ function toggleStory(id){
  effects();
 }
 
+/* تشغيل بطاقة هوية جابر بالترتيب */
+let identityStarted=false;
+function typeIdentityName(){
+ const name='جابر يحيى جابر البارقي';
+ const output=document.getElementById('typedJaberName');
+ const cursor=document.createElement('span');
+ cursor.className='identity-cursor';
+ output.appendChild(cursor);
+
+ let index=0;
+ const typing=setInterval(()=>{
+  if(index<name.length){
+   cursor.insertAdjacentText('beforebegin',name[index]);
+   keyboardClick();
+   index++;
+  }else{
+   clearInterval(typing);
+   setTimeout(()=>{
+    const photoWrap=document.getElementById('identityPhotoWrap');
+    photoWrap.classList.add('show');
+    loadPhoto(document.getElementById('profilePhoto'),'صوره جاب.jpeg');
+    beepSequence([600,850,1100]);
+
+    const fields=['idAge','idBirth','idJob','idNickname','idZodiac','idSpecial'];
+    fields.forEach((id,i)=>{
+     setTimeout(()=>{
+      const field=document.getElementById(id);
+      field.classList.add('show');
+      keyboardClick();
+      if(i===fields.length-1){
+       setTimeout(()=>toast('اكتمل ملف صاحب الحكاية 🤍'),500);
+      }
+     },1000+(i*850));
+    });
+   },700);
+  }
+ },145);
+}
+
+function startJaberIdentity(){
+ if(identityStarted)return;
+ identityStarted=true;
+ setTimeout(typeIdentityName,500);
+}
+
 /* التنقل بين الشاشات الأصلية */
 function go(n){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -960,6 +1115,7 @@ function go(n){
  if(target)target.classList.add('active');
  document.getElementById('progress').style.width=(n/12*100)+'%';
  window.scrollTo({top:0,behavior:'smooth'});
+ if(n===5)startJaberIdentity();
  if(n===7)renderCarousel();
  effects();
 }
@@ -1017,7 +1173,7 @@ function secondVerify(){
    screen.classList.remove('show');
    go(4);
    toast('تم تهكير قلب جابر وروحه بنجاح ❤️‍🔥');
-  },2400);
+  },7500);
  },650);
 }
 
@@ -1112,9 +1268,6 @@ stage.addEventListener('touchend',e=>{
  startTouchX=null;
 },{passive:true});
 
-/* صورة جابر */
-loadPhoto(document.getElementById('profilePhoto'),'صوره جاب.jpeg');
-
 /* اختبار جابر أبو عصير */
 function quizAnswer(choice){
  const result=document.getElementById('quizResult');
@@ -1187,3 +1340,4 @@ renderCarousel();
 </script>
 </body>
 </html>
+
