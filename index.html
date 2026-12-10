@@ -959,7 +959,7 @@ function nicknameVerify(){
  const msg=document.getElementById('nicknameMsg');
  const accepted=['مسعف قلبي','حبيبي الحلو'];
  if(!val){msg.textContent='اكتب اللقب يا جابر 😂';field.focus();effects();return}
- if(!accepted.includes(val)){msg.textContent='فشلت، غلط فكر كمان ;field.focus();effects();return}
+ if(!accepted.includes(val)){msg.textContent='فشلت، غلط فكر كمان ';field.focus();effects();return}
  msg.textContent='تم قبول اللقب السري 🤍';
  effects();showNicknameWarning();
 }
