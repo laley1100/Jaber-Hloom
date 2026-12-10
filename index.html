@@ -504,12 +504,11 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <h2>التحقق الأول من الهوية</h2>
  <div class="terminal">
   &gt; جاري فحص صلاحية الدخول...<br>
-  &gt; تحذير..<br>
   &gt; سؤال الأمان الأول: من هي دلّوعة جابر؟
  </div>
  <div class="panel">
   <div class="heart">💗</div>
-  <p class="big">التلميح والتغشيش🫣اكتب حلومة حبيبة جابر</p>
+  <p class="big">من هي دلوعة جابر</p>
   <input class="input" id="answer" placeholder="اكتب الإجابة هنا">
   <button class="btn" onclick="firstVerify()">تحقق من الإجابة</button>
   <div class="result" id="firstMsg">بانتظار الإجابة...</div>
@@ -1186,7 +1185,7 @@ function firstVerify(){
   'حلومه حقت جابر','حلومة حقت جابر'
  ];
  if(!val){msg.textContent='يا جابر ركّز 😂 فكر كويس   !';effects();return}
- if(!accepted.includes(val)){msg.textContent='خطأ يا أبو عصير 🧃 واضح إنك محتاج عصير قبل التحقق اكتب حلومه حبيبة جاب !';effects();return}
+ if(!accepted.includes(val)){msg.textContent='خطأ يا أبو عصير 🧃 واضح إنك محتاج عصير قبل تجاوب، بغششك لاني شوي احبك🫢 اكتب حلومه حبيبة جابر !';effects();return}
  msg.textContent='تم قبول الإجابة الأولى 🤍';
  effects();setTimeout(()=>go(3),650);
 }
