@@ -88,9 +88,25 @@ p{line-height:2;color:#eee}
 @keyframes flash{0%{background:#fff}15%{background:#ff174d}35%{background:#070008}55%{background:#ff174d}100%{background:#050308f7}}
 .hack-title{color:#ff174d;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 10px white,0 0 25px #ff174d,0 0 60px #ff174d;animation:glitch .18s infinite alternate}
 @keyframes glitch{from{transform:translateX(-2px) skewX(-1deg)}to{transform:translateX(2px) skewX(1deg)}}
-.hack-sub{font-size:20px;text-shadow:0 0 18px #ff174d}
-.scanline{position:fixed;z-index:8;left:0;top:0;width:100%;height:3px;pointer-events:none;background:#ff4770;box-shadow:0 0 18px #ff174d,0 0 35px #ff174d;animation:scan 5s linear infinite}
-@keyframes scan{to{top:100vh}}
+
+/* خط المسح: لا يظهر إلا وقت الانتقال */
+.scanline{
+ position:fixed;z-index:8;left:0;top:0;width:100%;height:3px;
+ pointer-events:none;background:#ff4770;
+ box-shadow:0 0 18px #ff174d,0 0 35px #ff174d;
+ opacity:0;visibility:hidden;
+}
+.scanline.active{
+ visibility:visible;opacity:1;
+ animation:scan 1.15s ease-in-out forwards;
+}
+@keyframes scan{
+ 0%{top:0;opacity:0}
+ 12%{opacity:1}
+ 85%{opacity:1}
+ 100%{top:100vh;opacity:0}
+}
+
 .storyline{border-right:2px solid #ff4770;padding-right:20px;margin:25px 5px}
 .storyline article{position:relative;margin:25px 0}
 .storyline article:before{content:"♥️";position:absolute;right:-29px;color:#ff4770;text-shadow:0 0 12px #ff174d}
@@ -125,107 +141,99 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* بوابة الدخول */
-.warning-screen{
- position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
- overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
- padding:12px 12px max(18px, env(safe-area-inset-bottom));
- background:radial-gradient(circle,#321020,#050308 72%);text-align:center;
+/* البالونات التفاعلية */
+.balloon-zone{
+ position:relative;min-height:330px;margin:25px 0 15px;
+ border:1px solid #ff729d55;border-radius:25px;overflow:hidden;
+ background:
+ radial-gradient(circle at 50% 50%,#ff174d12,transparent 65%),
+ linear-gradient(145deg,#170c1b,#09070e);
+ box-shadow:inset 0 0 35px #ff174d12,0 0 25px #ff174d12;
 }
-.warning-screen.hide{display:none}
-.warning-box{
- position:relative;z-index:201;width:100%;max-width:570px;
- max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);
- flex-shrink:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
- overscroll-behavior:contain;margin:auto;padding:22px 18px 16px;
- border:1px solid #ff174d;border-radius:25px;background:#100711;
- box-shadow:0 0 35px #ff174d66,inset 0 0 30px #ff174d13;
- animation:warningPulse 1.8s infinite alternate;
+.balloon-zone:before{
+ content:"اضغط على كل بالون واكتشف الرسالة";
+ position:absolute;top:12px;left:0;right:0;
+ color:#ffb6ce;font-size:11px;text-align:center;letter-spacing:.5px;
 }
-@keyframes warningPulse{to{box-shadow:0 0 55px #ff174d99,inset 0 0 40px #ff174d25}}
-.warning-icon{font-size:62px;animation:heartbeat 1s infinite}
-.warning-title{font-size:clamp(32px,8vw,54px);font-weight:900;color:#ff315e;text-shadow:0 0 12px #ff174d,0 0 35px #ff174d}
-.warning-line{color:#ffb7ca;font-weight:800;font-size:17px;line-height:2}
-.warning-small{font-size:11px;color:#a992a3;line-height:1.9}
-.gate-step{display:none;animation:pageIn .45s ease}
-.gate-step.active{display:block}
-.gate-input{width:100%;padding:15px;border-radius:13px;border:1px solid #65f7ff99;background:#08060b;color:white;text-align:center;outline:none;margin:14px 0;box-shadow:0 0 18px #65f7ff12}
-.gate-input:focus{border-color:#65f7ff;box-shadow:0 0 22px #65f7ff55}
-.gate-error{min-height:28px;color:#ff91b8;font-size:13px;line-height:1.8}
-#gateNextBtn{
- position:sticky;bottom:0;z-index:205;display:block;width:100%;min-height:58px;
- margin:14px 0 0;padding:15px 12px;border:1px solid #ffb2ca;border-radius:14px;
- background:linear-gradient(110deg,#ff174d,#b80d54);color:#fff;font-size:15px;
- font-weight:900;box-shadow:0 -8px 20px #100711,0 0 20px #ff174d99;
- pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;
+.balloon{
+ position:absolute;width:104px;height:126px;border:0;
+ border-radius:50% 50% 46% 46%;
+ color:#fff;font-size:29px;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:inset -10px -8px 18px #0004,inset 8px 8px 18px #ffffff44,0 0 25px #ff4c9a55;
+ animation:balloonFloat 3.5s ease-in-out infinite;
+ transition:transform .25s,opacity .3s;
 }
-#gateNextBtn:active{transform:scale(.97)}
-.warning-box button{pointer-events:auto;touch-action:manipulation}
-.intro-hack{position:fixed;inset:0;z-index:180;display:none;place-items:center;padding:20px;background:#050308;text-align:center}
-.intro-hack.show{display:grid}
-.intro-hack .terminal{max-width:570px;margin:20px auto}
-.intro-hack .hack-title{font-size:clamp(32px,9vw,58px)}
-.extra-launcher{position:fixed;z-index:30;left:12px;bottom:14px;border:1px solid #65f7ff;border-radius:30px;padding:11px 16px;background:linear-gradient(110deg,#07151b,#102a32);color:#d9fdff;font-weight:900;font-size:12px;box-shadow:0 0 18px #65f7ff55;cursor:pointer;animation:archivePulse 2.8s infinite;touch-action:manipulation}
-@keyframes archivePulse{0%,100%{box-shadow:0 0 12px #65f7ff44}50%{box-shadow:0 0 25px #65f7ff99,0 0 38px #65f7ff33}}
-.extra-overlay{display:none;position:fixed;inset:0;z-index:100;background:#050308f5;overflow-y:auto;padding:22px 13px 40px}
-.extra-overlay.show{display:block;animation:pageIn .35s}
-.extra-inner{max-width:850px;margin:auto}
-.extra-header{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:#09050cf2;padding:10px 0;z-index:2;border-bottom:1px solid #ff477044}
-.extra-close{border:1px solid #ff729d;background:#1b101d;color:white;border-radius:12px;padding:9px 14px}
-.extra-card{position:relative;overflow:hidden;margin:22px 0;padding:22px;border-radius:22px;border:1px solid #ff477088;background:linear-gradient(145deg,#211020,#0c0910);box-shadow:0 0 24px #ff174d17}
-.extra-card:before{content:"";position:absolute;width:150px;height:150px;right:-70px;top:-75px;background:#ff174d20;filter:blur(30px);border-radius:50%}
-.extra-card.safe{border-color:#65f7ff88;background:linear-gradient(145deg,#101d27,#0c0910)}
-.extra-card.birthday{border-color:#ffb4cf;background:linear-gradient(145deg,#321326,#110b16)}
-.extra-date{font-size:13px;color:#65f7ff;letter-spacing:2px;font-weight:900}
-.extra-card h2{position:relative}
-.extra-card p{position:relative}
-.extra-kicker{font-size:11px;color:#ff9fbe;letter-spacing:1px}
-.extra-banner{border:1px dashed #ff9fbe;border-radius:18px;padding:17px;margin:15px 0;background:linear-gradient(90deg,#ff174d13,#65f7ff09)}
-.extra-banner h3{margin-top:0}
-.birthday-art{font-size:55px;text-align:center;filter:drop-shadow(0 0 12px #ff4c9a);animation:heartbeat 1.5s infinite}
-.extra-card .orbit-wrap{width:170px;margin:10px auto}
-.extra-card .orbit-center{width:75px;height:75px;font-size:30px}
-.extra-card .orbit.two{inset:10px}
-.extra-card .orbit.three{inset:20px}
-.extra-card .orbit:before{width:7px;height:7px}
-.reveal-story{display:none;margin-top:16px;padding:18px;border-radius:17px;border:1px solid #65f7ff88;background:linear-gradient(140deg,#0d2730,#130d19);animation:pageIn .5s}
-.reveal-story.open{display:block}
-.reveal-story h3{color:#65f7ff}
-.reveal-button{width:100%;padding:15px;border-radius:14px;border:1px solid #65f7ff;color:#d9fdff;background:linear-gradient(100deg,#0b4853,#17172c);font-weight:900;box-shadow:0 0 20px #65f7ff33}
+.balloon:before{
+ content:"";position:absolute;bottom:-9px;left:calc(50% - 7px);
+ border-left:7px solid transparent;border-right:7px solid transparent;
+ border-top:12px solid currentColor;
+ filter:brightness(.8);
+}
+.balloon:after{
+ content:"";position:absolute;top:100%;left:50%;height:50px;
+ border-left:1px solid #ffffff66;
+}
+.balloon:nth-child(1){left:9%;top:75px;background:radial-gradient(circle at 30% 25%,#ffb5d0,#ff174d 65%);animation-delay:0s}
+.balloon:nth-child(2){left:calc(50% - 52px);top:125px;background:radial-gradient(circle at 30% 25%,#a5fbff,#087b8a 65%);animation-delay:.7s}
+.balloon:nth-child(3){right:9%;top:75px;background:radial-gradient(circle at 30% 25%,#ffe3ad,#ff4c9a 65%);animation-delay:1.2s}
+.balloon:active{transform:scale(.9)}
+.balloon.popped{animation:balloonPop .35s forwards;pointer-events:none}
+@keyframes balloonFloat{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@keyframes balloonPop{0%{transform:scale(1);opacity:1}55%{transform:scale(1.35);opacity:.8}100%{transform:scale(0);opacity:0}}
+.balloon-message{
+ display:none;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+ width:calc(100% - 28px);padding:13px 12px;border-radius:15px;
+ border:1px solid #65f7ff88;background:#08151df2;color:#fff;
+ font-size:14px;font-weight:900;text-align:center;
+ box-shadow:0 0 22px #65f7ff22;animation:pageIn .3s;
+}
+.balloon-message.show{display:block}
+.balloon-reset{margin-top:10px}
 
-/* بطاقة هوية جابر */
-.identity-card{position:relative;overflow:visible;border:1px solid #65f7ff88;border-radius:22px;padding:20px 16px;margin-top:18px;background:linear-gradient(145deg,#101c29,#160b19 75%);box-shadow:0 0 30px #65f7ff18,0 0 25px #ff174d18}
-.identity-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#65f7ff08 6px 7px)}
-.identity-heading{color:#65f7ff;font-size:12px;font-weight:900;letter-spacing:2px;margin-bottom:15px}
-.identity-stamp{display:inline-block;padding:6px 12px;border:1px solid #65f7ff77;border-radius:20px;color:#65f7ff;font-size:10px;letter-spacing:1px;margin-top:8px}
-.identity-status{color:#65f7ff;font-size:13px;font-weight:900;margin:16px 0 8px}
-.identity-progress{height:5px;background:#253340;border-radius:20px;overflow:hidden;margin:10px auto 18px;max-width:400px}
-.identity-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#65f7ff,#ff9fbe);box-shadow:0 0 12px #65f7ff;transition:width .4s}
-.identity-line{display:none;margin:12px 0;padding:13px 15px;border:1px solid #65f7ff35;border-radius:12px;background:#050b12;color:#f5eaf2;line-height:2.1;overflow-wrap:anywhere;word-break:normal;text-align:right}
-.identity-line.show{display:block;animation:pageIn .4s}
-.identity-label{display:block;color:#65f7ff;font-weight:900;margin-bottom:5px}
-.identity-value{display:block;color:#fff;font-weight:800;font-size:15px;line-height:2}
-#idNickname .identity-value{color:#ffb5d0;text-shadow:0 0 12px #ff174d33}
-.identity-name-wrap{position:relative;min-height:55px;direction:rtl;text-align:right}
-.identity-name{direction:rtl;unicode-bidi:plaintext;color:#ff9fbe;font-size:clamp(24px,6vw,35px);font-weight:900;min-height:55px;line-height:1.8;text-shadow:0 0 15px #ff174d66;white-space:normal;overflow-wrap:normal}
-.identity-cursor{position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:28px;background:#65f7ff;animation:blink .65s infinite;box-shadow:0 0 10px #65f7ff}
-.identity-photo{display:none;opacity:0;transform:scale(.94);transition:opacity .8s,transform .8s}
-.identity-photo.show{display:block;opacity:1;transform:scale(1)}
-.identity-finish{display:none;color:#8cffb6;font-weight:900;margin-top:16px}
-.identity-finish.show{display:block;animation:pageIn .4s}
-#identityNextBtn{min-width:min(100%,300px)}
-.intro-reveal{display:none;margin-top:13px;padding:17px;border:1px solid #65f7ff77;border-radius:17px;background:linear-gradient(145deg,#0d2029,#140c18);animation:pageIn .45s}
-.intro-reveal.open{display:block}
-.intro-reveal p{margin:5px 0 12px}
-.intro-action{width:100%;text-align:right;border:1px solid #ff729d;border-radius:15px;padding:15px;background:linear-gradient(145deg,#251222,#100a15);color:#ffb4cd;font-weight:900;margin-top:12px}
-#introStep6{
- border-color:#65f7ff99;
- background:radial-gradient(circle at 50% 10%,#65f7ff18,transparent 45%),linear-gradient(145deg,#10202b,#1a0c1b);
- box-shadow:0 0 30px #65f7ff18,0 0 25px #ff174d15;
+/* ترحيب تفاعلي وواجهة القصة */
+.welcome-scene{
+ position:relative;overflow:hidden;border:1px solid #ff729d88;
+ border-radius:28px;padding:25px 17px;margin:20px 0;
+ background:
+ radial-gradient(circle at 50% 0%,#ff174d28,transparent 55%),
+ linear-gradient(145deg,#241020,#0b0911 75%);
+ box-shadow:0 15px 45px #0009,0 0 35px #ff174d18;
 }
-#introStep6 h3{color:#65f7ff}
-#introStep6 .extra-banner{border-color:#65f7ff88;background:linear-gradient(120deg,#65f7ff12,#ff4c9a12)}
-#introStep3 .extra-banner{border-color:#ff91bb;background:linear-gradient(120deg,#ff174d18,#241020)}
+.welcome-scene:before,.welcome-scene:after{
+ content:"✦";position:absolute;color:#ff9fbe;font-size:24px;
+ text-shadow:0 0 15px #ff174d;animation:twinkle 2s infinite alternate;
+}
+.welcome-scene:before{top:20px;right:20px}
+.welcome-scene:after{bottom:20px;left:20px;animation-delay:.8s}
+@keyframes twinkle{to{opacity:.25;transform:scale(.6) rotate(35deg)}}
+.welcome-title{font-size:clamp(34px,8vw,55px);font-weight:900;color:#ff9fbe;text-shadow:0 0 20px #ff174d88}
+.welcome-subtitle{color:#ffd5e2;font-size:14px}
+.story-hub{
+ display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;
+}
+.story-hub-card{
+ position:relative;overflow:hidden;width:100%;text-align:right;
+ padding:17px;border-radius:18px;border:1px solid #ff729d77;
+ background:linear-gradient(120deg,#291326,#100b15);
+ color:#fff;transition:.25s;
+}
+.story-hub-card:hover{transform:translateY(-3px);border-color:#65f7ff;box-shadow:0 0 20px #65f7ff22}
+.story-hub-card .hub-number{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ff174d22;color:#ffb5ce;margin-left:8px}
+.story-hub-card strong{color:#ffb5ce}
+.story-hub-card small{display:block;color:#bca9b9;margin-top:5px}
+.story-hub-card.done{border-color:#65f7ff;background:linear-gradient(120deg,#10232b,#130d19)}
+.story-hub-card.done strong{color:#65f7ff}
+.story-scene{
+ display:none;margin-top:16px;padding:20px;border:1px solid #65f7ff77;
+ border-radius:20px;background:radial-gradient(circle at 100% 0%,#65f7ff12,transparent 55%),linear-gradient(145deg,#0d2029,#160c18);
+ animation:pageIn .4s;
+}
+.story-scene.open{display:block}
+.story-scene .scene-label{font-size:11px;color:#65f7ff;font-weight:900;letter-spacing:1px}
+.story-scene h3{color:#ff9fbe}
+.story-scene p{line-height:2.1}
+.scene-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:15px}
 
 @media(max-width:540px){
  main{padding:15px 12px 45px}.panel{padding:17px}
@@ -241,6 +249,10 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  .warning-line{font-size:15px}
  .warning-small{font-size:10px}
  #gateNextBtn{min-height:58px;font-size:14px}
+ .balloon-zone{min-height:320px}
+ .balloon{width:86px;height:108px}
+ .balloon:nth-child(2){left:calc(50% - 43px)}
+ .balloon-message{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -250,7 +262,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <body>
 <div id="particles"></div>
-<div class="scanline"></div>
+<div class="scanline" id="scanline"></div>
 
 <!-- بوابة الدخول -->
 <div class="warning-screen" id="warningScreen">
@@ -259,28 +271,25 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <div class="warning-icon">⚠️</div>
    <div class="warning-title">تحذير أمني هام</div>
    <p class="warning-line">
-    أنت على وشك الدخول إلى موقع خاص 
-    <br>يرجى الانتباه بدقة قبل القبول والمتابعه 
+    أنت على وشك الدخول إلى موقع خاص
+    <br>يرجى الانتباه بدقة قبل القبول والمتابعه
    </p>
    <div class="terminal" style="text-align:right;margin:18px 0">
-
     <span class="cyan">&gt; بعض المحتويات تتطلب التحقق من الهوية.</span><br>
     <span class="ok">&gt; يرجى عدم تجاوز أي خطوة .</span><br>
-
    </div>
    <p class="warning-small">
-     الموقع خاص 
+     الموقع خاص
     وقد تظهر بعض المعلومات تدريجيًا بعد إتمام مراحل التحقق.
-    <br>تابع بحذر 
+    <br>تابع بحذر
    </p>
-   <button class="btn" id="gateNextBtn" type="button">قرأت التنبيه موافق    ←</button>
+   <button class="btn" id="gateNextBtn" type="button">قرأت التنبيه موافق ←</button>
   </div>
 
   <div class="gate-step" id="gatePermission">
    <div class="warning-icon">⛔</div>
-
    <p class="warning-small">موقع خاص ممنوع الدخول! والدخول يحتاج تصريحًا .</p>
-   <button class="btn" onclick="showSweetheartCheck()">اضغط هنا للمتابعه  </button>
+   <button class="btn" onclick="showSweetheartCheck()">اضغط هنا للمتابعه</button>
   </div>
 
   <div class="gate-step" id="gateIdentity">
@@ -296,15 +305,12 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <div class="intro-hack" id="introHack">
  <div>
-  <div class="hack-title">جاري التحقق  ...</div>
-
+  <div class="hack-title">جاري التحقق ...</div>
   <div class="terminal" id="introTerminal">
-
-
    <span class="ok">&gt; تم التعرف على حبيب حلومة...</span><br>
    <span class="warn">&gt; تم تحديد الهدف: قلب جابر ❤️</span>
   </div>
-  <p class="hack-sub">استعد يا مسعف بيبدأ الاكشن  !</p>
+  <p class="hack-sub">استعد يا مسعف بيبدأ الاكشن !</p>
  </div>
 </div>
 
@@ -317,9 +323,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   </p>
   <p class="small">تم الوصول الى معلوماتك ...</p>
   <p class="small">النظام ينتظر تدخلك لاستعادة المعلومات!</p>
-  <p class="small" style="color:#ff315e;font-weight:900">
-
-  </p>
   <button class="btn cyan" onclick="continueAfterWarning()">
    اضغط هنا لمحاوله استعادة معلومات جهازك بأمان ⚠️
   </button>
@@ -329,7 +332,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <div class="hack-screen" id="hackScreen">
  <div>
   <div class="hack-title">تم التهكير بنجاح!</div>
-  <p class="hack-sub">تم تهكير قلب جابر  بنجاح ❤️‍🔥</p>
+  <p class="hack-sub">تم تهكير قلب جابر بنجاح ❤️‍🔥</p>
   <div class="heart">🤍</div>
   <p>تم الاختراق وانهار نظام المكابرة عند جابر من تأثير حلومة 😂🤍</p>
   <p class="small">جاري فتح الهوية الرقمية لصاحب الحكاية للتحقق...</p>
@@ -348,7 +351,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   </div>
   <div class="center" style="padding:20px 0">
    <span class="eyebrow">ARCHIVE UNLOCKED • PRIVATE MEMORIES</span>
-   <h1 class="glow"> تفاصيل خاصه عن حلومة ومسعف قلبها</h1>
+   <h1 class="glow">تفاصيل خاصه عن حلومة ومسعف قلبها</h1>
    <p class="small">كل ذكرى لها سجلها الخاص.</p>
   </div>
 
@@ -359,7 +362,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <p>وهنا كانت حلومة إنسانة رائعة، مركّزة بحياتها، ما تعرف إنها رح تلاقي المافيا جابر ويبدأ الضياع الرسمي 🙃🫢</p>
    <div class="extra-banner">
     <h3>كانت حلومة عايشة حياتها بكل هدوء...</h3>
-    <p>  ولا على بالها إن لقاء في أجواء الإسعاف والطوارئ رح يفتح حب ومشاعر بينهم   !</p>
+    <p>ولا على بالها إن لقاء في أجواء الإسعاف والطوارئ رح يفتح حب ومشاعر بينهم!</p>
    </div>
    <div class="center">
     <div class="orbit-wrap">
@@ -401,7 +404,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
     <div class="reveal-story" id="outfitStory">
      <h3>اللبس المميز في يوم ميلاد حلومة 💗</h3>
      <p>هذا اللبس له حكاية خاصة؛ حلومة وجابر اختاروه سوا، واتفقوا على الستايل واللون اللي عجبهم الاثنين.</p>
-     <p>وبعدين  هذا القميص كوتـه حلومه بنفسها في بيت جابر قبل سفره 😂🫢</p>
+     <p>وبعدين هذا القميص كوتـه حلومه بنفسها في بيت جابر قبل سفره 😂🫢</p>
      <p>وبالأردن، في إربد، لبس جابر القميص اللي اختاروه سوا... وصارت هالتفصيلة ذكرى حلوة ومميزة من يوم ميلاد حلومة 🤍</p>
      <div class="center">
       <div class="heart">🤍</div>
@@ -415,8 +418,8 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <article class="extra-card">
    <div class="extra-kicker">UNEXPLAINED CONNECTION • PRIVATE QUESTION</div>
    <h2>ليش جابر بالذات؟ 🫢</h2>
-   <p>ليش من بين كل الناس جابر؟ ليش حلومة، اللي ما عمرها اهتمت بأحد بهالطريقة، هي اختارت  جابر من بين الكل ووصل لمكان مختلف بقلبها؟</p>
-   <p>وش اللي شافته فيه؟ وش اللي خلاه مختلف عن غيره بالنسبه لها؟ محد يعرف ليش اختارته الا حلومة  تعرف تشرح لك كل الأسباب ...</p>
+   <p>ليش من بين كل الناس جابر؟ ليش حلومة، اللي ما عمرها اهتمت بأحد بهالطريقة، هي اختارت جابر من بين الكل ووصل لمكان مختلف بقلبها؟</p>
+   <p>وش اللي شافته فيه؟ وش اللي خلاه مختلف عن غيره بالنسبه لها؟ محد يعرف ليش اختارته الا حلومة تعرف تشرح لك كل الأسباب ...</p>
    <div class="extra-banner">
     <h3>السجل يقول:</h3>
     <p>فيه سؤال ما له جواب جاهز؛ لأن السبب الحقيقي تعرفه حلومة بس، وهي وحدها تقدر تحكيه لك.</p>
@@ -444,16 +447,14 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <p>جابر أحيانًا يخبي مواقف بقلبه واشياء يعرفها، وبدل ما يصارح حلومة ويقول لها وش ، يخليها بقلبه ويسكت...</p>
    <div class="extra-banner">
     <h3>يا مسعف القلب، عندنا ملاحظة 😂</h3>
-    <p>حلومة مو قارئة أفكار! إذا في شيء ، صارحها بدل ما تخليها تحاول تفك شيفرة الصمت.</p>
-    <p>احكِ لحلومة كل اللي بخاطرك، لا تخبّي الزعل ولا تخلّيها تحتار . المصارحة بينكم مهمة، وخصص لها وقتًا واهتمامًا، حتى لو كان وقتًا بسيطًا كل يوم. حلومة تحتاج تحس إن لها مكانًا في يومك، مو إنها تنتظر وقت فراغك الحب والرجوله افعال وننتظر من جابر افعال كالعاده وخلق وقت لحبيبته لانه يصنف حاليا حبيب مهمل 🫢  🤍</p>
-    <p class="big">تنبيه للمسعف: المصارحة وتخصيص وقت لحبيبتك  مو اختيار شي ضروري! 😂</p>
+    <p>حلومة مو قارئة أفكار! إذا في شيء، صارحها بدل ما تخليها تحاول تفك شيفرة الصمت.</p>
+    <p>احكِ لحلومة كل اللي بخاطرك، لا تخبّي الزعل ولا تخلّيها تحتار . المصارحة بينكم مهمة، وخصص لها وقتًا واهتمامًا، حتى لو كان وقتًا بسيطًا كل يوم. حلومة تحتاج تحس إن لها مكانًا في يومك، مو إنها تنتظر وقت فراغك الحب والرجوله افعال وننتظر من جابر افعال كالعاده وخلق وقت لحبيبته لانه يصنف حاليا حبيب مهمل 🫢 🤍</p>
+    <p class="big">تنبيه للمسعف: المصارحة وتخصيص وقت لحبيبتك مو اختيار شي ضروري! 😂</p>
    </div>
    <div class="center">
     <span class="tag">جابر الغامض</span><span class="tag">قسم المكابرة</span><span class="tag">سجل يحتاج توضيح</span>
    </div>
   </article>
-
-
 
   <article class="extra-card safe">
    <div class="center">
@@ -475,7 +476,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 
 <main>
 <header class="topbar">
- <div class="brand">حلومه ومسعف قلبها جابر </div>
+ <div class="brand">حلومه ومسعف قلبها جابر</div>
  <div class="live"><i></i> سجل خاص قيد التشغيل</div>
 </header>
 <div class="progress"><span id="progress"></span></div>
@@ -486,14 +487,13 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
   <div class="orbit-center">🤍</div>
  </div>
- <h1>SAFE  PLACE  </h1>
- <p class="big"> Hloom 🤍 Jaber   </p>
+ <h1>SAFE PLACE</h1>
+ <p class="big">Hloom 🤍 Jaber</p>
  <div class="panel">
   <p class="big">ركز يا جابر ... 🫢</p>
-  <p>    فيه تفاصيل وذكريات ورسائل مخبّاة بانتظارك.</p>
+  <p>فيه تفاصيل وذكريات ورسائل مخبّاة بانتظارك.</p>
   <p>تم العثور على سجل معلومات مشفّر باسم:</p>
   <h2 class="glow">جابر حبيب حلومه</h2>
-
   <span class="tag">المسعف جابر</span><span class="tag">دلّوعة جابر</span><span class="tag">MY SAFE PLACE 🤍</span>
  </div>
  <button class="btn" onclick="go(2);effects()">ابدأ التحقق 🔓</button>
@@ -508,7 +508,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  </div>
  <div class="panel">
   <div class="heart">💗</div>
-  <p class="big">من هي دلوعة جابر </p>
+  <p class="big">من هي دلوعة جابر</p>
   <input class="input" id="answer" placeholder="اكتب الإجابة هنا">
   <button class="btn" onclick="firstVerify()">تحقق من الإجابة</button>
   <div class="result" id="firstMsg">بانتظار الإجابة...</div>
@@ -523,7 +523,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   &gt; تم رصد مسعف القلب...<br>
   &gt; مطلوب تأكيد اللقب السري.
  </div>
- <h1 class="glow">لحظة يا جابر وقف شوي  😏</h1>
+ <h1 class="glow">لحظة يا جابر وقف شوي 😏</h1>
  <p class="big">اكتب الاسم اللي تناديك فيه حلومتك دايمًا؟</p>
  <p class="small">التلميح: فكر شوي يا حبيبي 🫢🤍</p>
  <input class="input" id="nicknameAnswer" placeholder="اكتب لقبك عند حلومة">
@@ -535,7 +535,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
    <span class="cyan">&gt; اكتمل التحقق ...</span><br>
    <span class="warn">&gt; مطلوب اسم صاحب الحكاية.</span>
   </div>
-  <h2 class="glow"> ادخل اسم حبيب حلومة</h2>
+  <h2 class="glow">ادخل اسم حبيب حلومة</h2>
   <input class="input" id="jaberName" placeholder="اكتب اسم حبيب حلومة">
   <button class="btn" onclick="secondVerify()">تأكيد الهوية</button>
   <div class="result" id="secondMsg">ننتظر صاحب الحكاية...</div>
@@ -546,14 +546,12 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 <section class="page" id="p4">
  <h2 class="center glow">🪪 الهوية الرقمية لصاحب الحكاية</h2>
  <p class="center small">جاري فتح السجل الخاص... يرجى الانتظار حتى اكتمال التحقق.</p>
-
  <div class="panel center">
   <div class="identity-card" id="identityCard">
    <div class="identity-heading">JABER • PERSONAL IDENTITY</div>
    <div class="identity-stamp">السجل الشخصي • سري للغاية</div>
    <div class="identity-status" id="identityStatus">جاري التحقق من الهوية...</div>
    <div class="identity-progress"><span id="identityProgress"></span></div>
-
    <div class="identity-line show" id="idFullName">
     <div class="identity-label">الاسم الكامل</div>
     <div class="identity-name-wrap">
@@ -561,88 +559,140 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
      <span class="identity-cursor" id="identityCursor"></span>
     </div>
    </div>
-
    <div class="identity-photo" id="identityPhotoWrap">
     <img id="profilePhoto" class="profile-photo" alt="صورة جابر">
    </div>
-
    <div class="identity-line" id="idAge"><span class="identity-label">العمر:</span><span class="identity-value" id="ageValue"></span></div>
    <div class="identity-line" id="idBirth"><span class="identity-label">تاريخ الميلاد:</span><span class="identity-value" id="birthValue"></span></div>
    <div class="identity-line" id="idJob"><span class="identity-label">المهنة:</span><span class="identity-value" id="jobValue"></span></div>
    <div class="identity-line" id="idNickname"><span class="identity-label">بعض مميزات المسعف هذا:</span><span class="identity-value" id="nicknameValue"></span></div>
    <div class="identity-line" id="idZodiac"><span class="identity-label">البرج:</span><span class="identity-value" id="zodiacValue"></span></div>
    <div class="identity-line" id="idSpecial"><span class="identity-label">الحالة:</span><span class="identity-value" id="specialValue"></span></div>
-   <div class="identity-line" id="idSafePlace"><span class="identity-label">الاسم الخاص عند حلومة:</span><span class="identity-value"> SAFE PLACE 🤍</span></div>
+   <div class="identity-line" id="idSafePlace"><span class="identity-label">الاسم الخاص عند حلومة:</span><span class="identity-value">SAFE PLACE 🤍</span></div>
    <div class="identity-finish" id="identityFinish">✓ اكتمل التحقق من هوية صاحب الحكاية</div>
   </div>
-  <p class="small">تنبيه: العناد صفة مثبتة عند هذا المسعف  😂</p>
+  <p class="small">تنبيه: العناد صفة مثبتة عند هذا المسعف 😂</p>
  </div>
-
  <div class="center">
-  <button class="btn" id="identityNextBtn" onclick="go(5)" style="display:none">
-   تم التحقق من معلومات المسعف 🤍
-  </button>
+  <button class="btn" id="identityNextBtn" onclick="go(5)" style="display:none">تم التحقق من معلومات المسعف 🤍</button>
   <p class="small" id="identityWaitText">انتظر اكتمال التحقق من الهوية...</p>
  </div>
 </section>
 
-<!-- الشاشة الخامسة: الترحيب بجابر بعد الهوية -->
+<!-- الشاشة الخامسة: واجهة ترحيب تفاعلية -->
 <section class="page center" id="p5">
- <div class="heart">اهلا مسعف قلبي </div>
- <h1 class="glow">Special story</h1>
- <div class="panel">
-  <h2>لقاء ما كان ب الحسبان 🤍</h2>
-  <p class="big">قبل ما يظهر جابر في حياة حلومه الكتكوته...</p>
-  <p>أحلام بحياتها ما كانت تعطي أحد وجه، وكثير حاولوا يلفتوا انتباهها، لكنها ما كانت تفتح الباب لأي أحد .</p>
-  <p>كانت عايشة حياتها، وعندها عالمها الخاص، وما كانت تتخيل إن شخصًا ممكن يغيّر نظرتها   .</p>
+ <div class="welcome-scene">
+  <span class="eyebrow">WELCOME BACK • PRIVATE ACCESS</span>
+  <div class="heart">🤍</div>
+  <div class="welcome-title">أهلًا يا جابر</div>
+  <p class="welcome-subtitle">وصلت أخيرًا يا مسعف قلبي... عندك حكاية تنتظرك.</p>
+  <div class="orbit-wrap">
+   <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+   <div class="orbit-center">🚑</div>
+  </div>
+  <h1 class="glow">SPECIAL STORY</h1>
+  <p class="big">حكاية حلومة ومسعف قلبها</p>
+  <p>مو مجرد صفحات تقرأها... افتح كل محطة واكتشف اللي مخبّى فيها.</p>
+ </div>
 
-  <button class="intro-action" onclick="toggleIntro('introStep2')">طيب... وين كان جابر من كل هذا؟ اضغط واكتشف 🔐</button>
-  <div class="intro-reveal" id="introStep2">
-   <h3>جابر؟ كان مجرد شخص عادي جدا بالنسبه لحلومه! 🫢</h3>
-   <p>حتى جابر نفسه ما كان في بال أحلام إنها ممكن تصير حبيبته او ممكن تحبه لانه ابدا شخص مختلف عن الي ممكن تحبه، أو حتى تتكلم معه وتدخل معه في حكاية تخصهم.</p>
-   <p>ما كانت تتوقع إن المسعف اللي قابلته في ظروف عادية يصير له كل هالمكانه في قلبها.</p>
-   <button class="intro-action" onclick="toggleIntro('introStep3')">وليش جابر بالذات؟ اضغط هنا 💗</button>
+ <div class="panel">
+  <h2>🎈 ثلاث بالونات... وثلاث رسائل</h2>
+  <p class="small">يا جابر، لا تترك ولا بالون بدون ما تفقعه 😂</p>
+  <div class="balloon-zone" id="balloonZone">
+   <button class="balloon" type="button" aria-label="افقع البالون الأول" onclick="popBalloon(this,0)">🤍</button>
+   <button class="balloon" type="button" aria-label="افقع البالون الثاني" onclick="popBalloon(this,1)">💗</button>
+   <button class="balloon" type="button" aria-label="افقع البالون الثالث" onclick="popBalloon(this,2)">🤚</button>
+   <div class="balloon-message" id="balloonMessage"></div>
+  </div>
+  <button class="btn secondary balloon-reset" onclick="resetBalloons()">رجّع البالونات 🎈</button>
+ </div>
+
+ <div class="panel">
+  <span class="eyebrow">THE STORY EXPERIENCE</span>
+  <h2 class="center">اختار محطة من الحكاية</h2>
+  <div class="story-hub">
+   <button class="story-hub-card" onclick="showStoryScene(1)">
+    <span class="hub-number">01</span><strong>لقاء ما كان بالحسبان</strong>
+    <small>قبل ما يظهر جابر في حياة حلومة...</small>
+   </button>
+   <button class="story-hub-card" onclick="showStoryScene(2)">
+    <span class="hub-number">02</span><strong>جابر؟ شخص عادي!</strong>
+    <small>وين كان جابر من كل هذا؟</small>
+   </button>
+   <button class="story-hub-card" onclick="showStoryScene(3)">
+    <span class="hub-number">03</span><strong>ليش جابر بالذات؟</strong>
+    <small>السؤال اللي ما له جواب عادي.</small>
+   </button>
+   <button class="story-hub-card" onclick="showStoryScene(4)">
+    <span class="hub-number">04</span><strong>الثقة والأمان</strong>
+    <small>كيف صار له مكان مختلف بقلبها؟</small>
+   </button>
+   <button class="story-hub-card" onclick="showStoryScene(5)">
+    <span class="hub-number">05</span><strong>تأثير حلومة</strong>
+    <small>اعترافات المسعف اللي يكابر 😂</small>
+   </button>
+   <button class="story-hub-card" onclick="showStoryScene(6)">
+    <span class="hub-number">06</span><strong>MY SAFE PLACE</strong>
+    <small>الاسم اللي اختارته حلومة لجابر.</small>
+   </button>
   </div>
 
-  <div class="intro-reveal" id="introStep3">
+  <div class="story-scene" id="storyScene1">
+   <div class="scene-label">CHAPTER 01 • THE BEGINNING</div>
+   <h3>لقاء ما كان بالحسبان 🤍</h3>
+   <p>قبل ما يظهر جابر في حياة حلومه الكتكوته، أحلام بحياتها ما كانت تعطي أحد وجه، وكثير حاولوا يلفتوا انتباهها، لكنها ما كانت تفتح الباب لأي أحد.</p>
+   <p>كانت عايشة حياتها، وعندها عالمها الخاص، وما كانت تتخيل إن شخصًا ممكن يغيّر نظرتها.</p>
+   <div class="scene-nav"><button class="btn" onclick="showStoryScene(2)">اكتشف اللي بعده ←</button></div>
+  </div>
+
+  <div class="story-scene" id="storyScene2">
+   <div class="scene-label">CHAPTER 02 • THE UNEXPECTED PERSON</div>
+   <h3>جابر؟ كان مجرد شخص عادي جدًا بالنسبة لحلومة! 🫢</h3>
+   <p>حتى جابر نفسه ما كان في بال أحلام إنها ممكن تصير حبيبته أو ممكن تحبه؛ لأنه أبداً شخص مختلف عن اللي ممكن تحبه، أو حتى تتكلم معه وتدخل معه في حكاية تخصهم.</p>
+   <p>ما كانت تتوقع إن المسعف اللي قابلته في ظروف عادية يصير له كل هالمكانة في قلبها.</p>
+   <div class="scene-nav"><button class="btn" onclick="showStoryScene(3)">طيب ليش جابر؟ ←</button></div>
+  </div>
+
+  <div class="story-scene" id="storyScene3">
+   <div class="scene-label">CHAPTER 03 • WHY HIM?</div>
    <h3>ليش جابر بالذات؟ 🫢</h3>
-   <p>ليش جابر بالذات؟ ليش من بين كل الناس ما عمرها اهتمت بأحد، ليش جابر اختارته ؟</p>
-   <p>حلومة ما كانت من النوع اللي يفتح قلبه بسهولة او تحب، ولا كان أي شخص يقدر يلفت انتباهها أو يترك فيها اثر او اهتمام فيه.</p>
+   <p>ليش جابر بالذات؟ ليش من بين كل الناس ما عمرها اهتمت بأحد، ليش جابر اختارته؟</p>
+   <p>حلومة ما كانت من النوع اللي يفتح قلبه بسهولة أو تحب، ولا كان أي شخص يقدر يلفت انتباهها أو يترك فيها أثر أو اهتمام فيه.</p>
    <p>لكن جابر اختارته وصار له شعور ومكانة ما عرفت حلومة تشرحها بالكلام.</p>
    <div class="extra-banner">
     <h3>وهنا السؤال اللي يحتاج إجابة من حلومة نفسها...</h3>
-    <p>وش الشيء اللي شافته في جابر ابو البنات🫢؟ وش اللي خلاه مختلفًا وتدخله حياتها؟</p>
+    <p>وش الشيء اللي شافته في جابر أبو البنات 🫢؟ وش اللي خلاه مختلفًا وتدخله حياتها؟</p>
    </div>
    <p class="big">ضروري تسألها وجهًا لوجه عن هالسبب يا جابر 🫢</p>
-   <button class="intro-action" onclick="toggleIntro('introStep4')">طيب... وش صار بين جابر وحلومته من ثقة وأمان؟ 🤍</button>
+   <div class="scene-nav"><button class="btn" onclick="showStoryScene(4)">اكتشف الثقة والأمان ←</button></div>
   </div>
 
-  <div class="intro-reveal" id="introStep4">
+  <div class="story-scene" id="storyScene4">
+   <div class="scene-label">CHAPTER 04 • TRUST & SAFE PLACE</div>
    <h3>الثقة والأمان بين جابر وحلومته 🤍</h3>
    <p>جابر صار يحكي لحلومته عن أشياء كثيرة ويصارحها بتفاصيل من حياته وشخصيته.</p>
-   <p>وثق فيها لدرجة إنه شاركها أشياء ما كان يحكيها لأي أحد بسهولة وهي كمان وثقت فيه وفتحت قلبها له هو اخذها بيته لان بينهم ثقه كبيره .</p>
-   <p>حلومة تحب إنه يكون على طبيعته معها؛ يقدر يحكي من غير خوف من حكم أو سوء فهم. وهي تحب حنانه عليها وشخصياته كلها، بكل اختلافاتها وتفاصيلها    🤣.</p>
-   <p>حلومة لها مكانه خاصه بقلب جابر، وهي تحب تفاصيله الي ماينتبه لها ، حتى الأشياء اللي هو نفسه يستغرب إنها تحبها فيه 🤍</p>
+   <p>وثق فيها لدرجة إنه شاركها أشياء ما كان يحكيها لأي أحد بسهولة، وهي كمان وثقت فيه وفتحت قلبها له، هو أخذها بيته لأن بينهم ثقة كبيرة.</p>
+   <p>حلومة تحب إنه يكون على طبيعته معها؛ يقدر يحكي من غير خوف من حكم أو سوء فهم. وهي تحب حنانه عليها وشخصياته كلها، بكل اختلافاتها وتفاصيلها 🤣.</p>
+   <p>حلومة لها مكانة خاصة بقلب جابر، وهي تحب تفاصيله اللي ما ينتبه لها، حتى الأشياء اللي هو نفسه يستغرب إنها تحبها فيه 🤍</p>
    <p class="big">وجابر يدلع حلومة: قمري 🌙🤍</p>
-   <button class="intro-action" onclick="toggleIntro('introStep5')">آخر اعتراف في السجل... اضغط ❤️</button>
+   <div class="scene-nav"><button class="btn" onclick="showStoryScene(5)">آخر اعتراف ←</button></div>
   </div>
 
-  <div class="intro-reveal" id="introStep5">
-   <h3>تحديث النظام: تأثير حلومة على جابر تاثير قوي مهما انكر وبحميع جوانب الحياه تاثر وصارلها مكانه في قلبه  🤍</h3>
+  <div class="story-scene" id="storyScene5">
+   <div class="scene-label">CHAPTER 05 • SYSTEM UPDATE</div>
+   <h3>تحديث النظام: تأثير حلومة على جابر قوي 🤍</h3>
    <p>جابر بدأ يحب الأغاني العراقية بسبب حلومة، وصار يسمعها ويربطها فيها.</p>
    <p>والأخطر إنه صار يقول كلمات حلومة وتعابيرها وصار يستخدمها من كثر ما تعوّد يسمعها منها 😂</p>
    <p>جابر يعشق حلومة، بس عنيد ويكابر ويحاول ينكر اللي بقلبه.</p>
    <p class="big">والحقيقة؟ حلومة خلّته يعيش شعور الحب الحقيقي ❤️‍🔥</p>
-   <button class="intro-action" onclick="toggleIntro('introStep6')">فيه سر أخير في قلب حلومة... My Safe Place 🔐🤍</button>
+   <div class="scene-nav"><button class="btn" onclick="showStoryScene(6)">السر الأخير 🔐</button></div>
   </div>
 
-  <div class="intro-reveal" id="introStep6">
-   <div class="center">
-    <div class="extra-kicker">PERSONAL SECRET • HER SAFE PLACE</div>
-    <h1 style="color:#65f7ff;font-size:clamp(35px,9vw,57px)">MY SAFE PLACE</h1>
-    <div class="heart">🤍</div>
-    <h2>جابر</h2>
-   </div>
+  <div class="story-scene" id="storyScene6">
+   <div class="scene-label">CHAPTER 06 • HER SAFE PLACE</div>
+   <h1 style="color:#65f7ff;font-size:clamp(35px,9vw,57px)">MY SAFE PLACE</h1>
+   <div class="heart">🤍</div>
+   <h2>جابر</h2>
    <p>فيه اسم حلومة اختارته لجابر من بين كل الأسماء... <b>My Safe Place</b>.</p>
    <p>مو مجرد لقب حلو أو كلمة بالإنجليزي؛ هو وصف لشعور عميق ارتبط عندها بوجوده، وللمكانة اللي أخذها بقلبها.</p>
    <div class="extra-banner">
@@ -651,8 +701,10 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
     <p>بعض المشاعر أكبر من الكلام، وبعض الأشخاص يصير اسمهم عندنا معنى كامل ما نقدر نختصره بجملة.</p>
    </div>
    <p class="big center">يا جابر... هذا الاسم اختارته لك حلومة من قلبها 🤍</p>
+   <div class="scene-nav"><button class="btn secondary" onclick="showStoryScene(1)">أعد الحكاية من البداية ↻</button></div>
   </div>
  </div>
+
  <div class="terminal" id="successTerminal">
   <span class="ok">&gt; الهوية: مؤكدة</span><br>
   <span class="cyan">&gt; المسعف: جابر</span><br>
@@ -662,673 +714,626 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  </div>
  <button class="btn" onclick="go(6)">اكتشف عالم حلومة</button>
 </section>
+
 <section class="page" id="p6">
  <h2 class="center">🚑 من هنا بدأت الحكاية</h2>
  <p class="center">كل حكاية لها بداية... وبدايتكم ما كانت عادية.</p>
  <div class="storyline">
   <article><button class="story-toggle" onclick="toggleStory('story1')">🚑 أول الحكاية • اضغط واكتشف</button><div class="story-reveal" id="story1"><h3>أول لقاء</h3><p>كان اللقاء في أجواء الإسعاف والطوارئ... ومن هناك بدأت حكاية ما كانت بالحسبان.</p></div></article>
-  <article><button class="story-toggle" onclick="toggleStory('story2')">👋    ! حركه عفويه وش ممكن يصير؟  •    اكتشف اضغط هنا</button><div class="story-reveal" id="story2"><h3>باي حلومة 👋</h3><p>حلومة سوّت للمسعف باي بإيدها... والمسعف ضاعت علومه وداخ لما شاف الباي حق حلومة 😂</p></div></article>
+  <article><button class="story-toggle" onclick="toggleStory('story2')">👋 ! حركه عفويه وش ممكن يصير؟ • اكتشف اضغط هنا</button><div class="story-reveal" id="story2"><h3>باي حلومة 👋</h3><p>حلومة سوّت للمسعف باي بإيدها... والمسعف ضاعت علومه وداخ لما شاف الباي حق حلومة 😂</p></div></article>
   <article><button class="story-toggle" onclick="toggleStory('story3')">❤️ حكاية خاصة • اضغط واكتشف</button><div class="story-reveal" id="story3"><h3>حكاية خاصة ❤️</h3><p>بينهم لحظات مجنونة محد يعرفها ولا رح يحسها جابر مع أي بنت.</p></div></article>
   <article><button class="story-toggle" onclick="toggleStory('story4')">😏 الحقيقة الخطيرة • اضغط للمزيد</button><div class="story-reveal" id="story4"><h3>الحقيقة الخطيرة 😏</h3><p>جابر يعشق حلومة... بس مشكلته عنيد ويكابر.</p></div></article>
  </div>
  <div class="panel center"><p class="big">ولو يلف الكرة الأرضية كلها...</p><p>ما يلاقي بنت زي حلومته.</p></div>
  <div class="center"><button class="btn" onclick="go(7)">افتح أرشيف الذكريات</button></div>
 </section>
-
+<!-- الشاشة السابعة: أرشيف الصور -->
 <section class="page" id="p7">
- <h2 class="center">🌀 أرشيف حلومةوجابر 🤍</h2>
- <p class="center small">... اضغط على الصورة لفتح تفاصيل الذكرى.</p>
- <div class="carousel-shell">
-  <div class="carousel-stage" id="carouselStage"></div>
-  <div class="carousel-controls">
-   <button class="arrow" onclick="movePhoto(-1)" aria-label="الصورة السابقة">❯</button>
-   <span class="counter" id="photoCounter">1 / 11</span>
-   <button class="arrow" onclick="movePhoto(1)" aria-label="الصورة التالية">❮</button>
+ <h2 class="center glow">📸 أرشيف الذكريات</h2>
+ <p class="center">صور وتفاصيل صغيرة... لكنها تحمل حكايات كبيرة 🤍</p>
+ <div class="panel">
+  <div class="carousel-shell">
+   <div class="carousel-stage" id="carouselStage"></div>
+   <div class="carousel-controls">
+    <button class="arrow" onclick="movePhoto(-1)">❯</button>
+    <span class="counter" id="photoCounter">1 / 11</span>
+    <button class="arrow" onclick="movePhoto(1)">❮</button>
+   </div>
+   <p class="swipe-note">اضغط على الصورة لتكتشف تفاصيل الذكرى، أو اسحب للتنقل 🤍</p>
   </div>
-  <p class="swipe-note">اسحب الصور يمينًا ويسارًا أو استخدم الأسهم ✨</p>
  </div>
- <div class="panel center"><p class="big">كل صورة لها حكاية...</p><p>وكل حكاية لها مكان في أرشيف حلومة وجابر 🤍</p></div>
- <div class="center"><button class="btn" onclick="go(8)">التالي: لفات السيارة 🚘</button></div>
+ <div class="center">
+  <button class="btn" onclick="go(8)">التالي: جولات المسعف 🚗</button>
+ </div>
 </section>
 
+<!-- الشاشة الثامنة: ذكريات السيارة -->
 <section class="page center" id="p8">
- <h2>🚘 أرشيف لفات السيارة</h2>
- <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orbit-center">🚘</div></div>
- <div class="panel">
-  <h2 class="glow">لفات حلومة ومسعف قلبها</h2>
-  <p>فيه مشاوير تمر وتنتهي...</p><p>وفيه مشاوير تظل في الذاكرة، حتى لو كانت مجرد لفة بالسيارة.</p>
-  <p class="big">السيارة تعرف سوالف أكثر مننا وبرضو ذكريات الجبل السريه 😂</p>
+ <span class="eyebrow">PRIVATE MOMENTS • ON THE ROAD</span>
+ <h1 class="glow">🚘 لفّات المسعف</h1>
+ <div class="orbit-wrap">
+  <div class="orbit"></div><div class="orbit two"></div>
+  <div class="orbit three"></div>
+  <div class="orbit-center">🚗</div>
  </div>
  <div class="panel">
-  <h3>أرشيف الذكريات والفره بالسياره</h3>
-  <p>ضحك وسوالف ولفّات، وأوقات يصير فيها الطريق نفسه ذكرى.</p>
-  <p>وحلومة؟ تحب تتأمل جابر وتسرق النظرات له وهي معه ❤️</p>
+  <h2>مش كل المشاوير مجرد مشاوير...</h2>
+  <p>فيه مشاوير تصير ذكرى، وفيه تفاصيل صغيرة تظل عالقة بالبال حتى بعد ما ينتهي الطريق.</p>
+  <p>ضحكة، أغنية، سوالف، نظرة، ومواقف ما يعرف قيمتها إلا أصحابها.</p>
+  <div class="secret" id="carSecret">
+   <button class="story-toggle" onclick="toggleSecret('carSecret')">
+    🔐 افتح سجل المشاوير الخاص
+   </button>
+   <div class="secret-content">
+    <h3>سجل مشاوير حلومة وجابر 🤍</h3>
+    <p>بعض اللحظات ما تحتاج تخطيط كبير؛ يكفي إنها صارت مع شخص له مكانة مختلفة.</p>
+    <p>والأجمل إن الذكرى تظل حلوة لما يكون فيها اهتمام وراحة ووقت حقيقي لبعض.</p>
+   </div>
+  </div>
  </div>
- <button class="btn" onclick="go(9)">اكتشف شخصية جابر أبو عصير 🧃</button>
+ <button class="btn" onclick="go(9)">انتقل إلى ملف شخصية جابر</button>
 </section>
 
+<!-- الشاشة التاسعة: شخصية جابر -->
 <section class="page" id="p9">
- <h2 class="center">🧃 سجل جابر أبو عصير</h2>
- <div class="panel center">
-  <div class="heart">😂</div><h1 class="glow">جابر أبو عصير</h1>
-  <p class="big">الإنسان اللي ضحكه مع حلومة ما ينتهي!</p>
-  <p>جابر عنده مواهب غريبة، ومواقف تضحك، وشخصيات متعددة حسب المود.</p>
+ <div class="center">
+  <span class="eyebrow">PERSONALITY SCAN • JABER</span>
+  <h1 class="glow">تحليل شخصية المسعف 🧑🏻‍⚕️</h1>
+  <p>خلينا نشوف كم تعرف حلومة عن مسعفها 😂</p>
  </div>
+
  <div class="panel">
-  <h3>الشخصيات المرصودة داخل النظام حالياً:</h3>
-  <p>🧃 جابر أبو عصير: صاحب القرارات المجنونه والمنعشة.</p>
-  <p>😎 جابر الصاحي: النسخة الرسمية.</p>
-  <p>😏 جابر العنيد: يكابر حتى لو الدليل قدامه.</p>
-  <p>🕵️ جابر الغامض: سجل يحتاج تحقيق.</p>
-  <p>❤️ مسعف قلب حلومة: الوظيفة الأهم.</p>
+  <h2>اختبار المسعف الأول 🫢</h2>
+  <p class="big">وش أكثر صفة واضحة في جابر؟</p>
+  <button class="game-option" onclick="quizAnswer(this,false,'جرب مرة ثانية يا مسعف 😂')">هادئ وما يحب يعاند أبدًا</button>
+  <button class="game-option" onclick="quizAnswer(this,true,'إجابة صحيحة! العناد والمكابرة من العلامات المسجلة 😂')">عنيد ويكابر أحيانًا 😏</button>
+  <button class="game-option" onclick="quizAnswer(this,false,'لا تستعجل بالإجابة، فكر شوي 🫢')">ما يحب المفاجآت</button>
+  <div class="result" id="quizResult1">بانتظار إجابتك...</div>
  </div>
+
  <div class="panel">
-  <h3>اختبار جابر السريع 😂</h3><p>وش أكثر شيء يميز جابر؟</p>
-  <button class="game-option" onclick="quizAnswer(0)">أ) هدوءه واتزانه طول الوقت</button>
-  <button class="game-option" onclick="quizAnswer(1)">ب) أبو عصير ومواهبه العجيبة</button>
-  <button class="game-option" onclick="quizAnswer(2)">ج) عناده ومكابرته</button>
-  <div class="result" id="quizResult">اختار يا جابر... نشوف إذا تعرف نفسك 😂</div>
+  <h2>اختبار المسعف الثاني 🎵</h2>
+  <p class="big">وش نوع الأغاني اللي صار جابر يسمعها بسبب حلومة؟</p>
+  <button class="game-option" onclick="quizAnswer(this,false,'مو هذي الإجابة يا جابر 😂')">أغاني أجنبية فقط</button>
+  <button class="game-option" onclick="quizAnswer(this,true,'صح! الأغاني العراقية صارت جزءًا من الحكاية 🤍')">الأغاني العراقية 🇮🇶</button>
+  <button class="game-option" onclick="quizAnswer(this,false,'حاول مرة ثانية 😌')">أغاني بدون كلمات</button>
+  <div class="result" id="quizResult2">بانتظار الإجابة...</div>
  </div>
+
  <div class="panel">
-  <h3>اختبار الذاكرة الثاني 🫢</h3><p class="big">وين أول مكان حضنت حلومة فيه؟</p>
-  <button class="game-option" onclick="hugQuiz(0)">جنب الإسعاف</button>
-  <button class="game-option" onclick="hugQuiz(1)">عند المسجد</button>
-  <button class="game-option" onclick="hugQuiz(2)">بالسيارة</button>
-  <div class="result" id="hugQuizResult">نشوف ذاكرتك يا جابر... لا تخيّب ظن حلومة 😂</div>
+  <h2>اختبار المسعف الثالث 🤍</h2>
+  <p class="big">وش الاسم الخاص اللي اختارته حلومة لجابر؟</p>
+  <button class="game-option" onclick="quizAnswer(this,false,'فكر بالاسم اللي يحمل معنى كبير عند حلومة.')">شريك المغامرات</button>
+  <button class="game-option" onclick="quizAnswer(this,true,'بالضبط! MY SAFE PLACE 🤍')">MY SAFE PLACE</button>
+  <button class="game-option" onclick="quizAnswer(this,false,'مو هذا الاسم السري 😂')">المسعف الغامض</button>
+  <div class="result" id="quizResult3">بانتظار الإجابة...</div>
  </div>
- <div class="center"><button class="btn" onclick="go(10)">افتح رسالة حلومة 🤍</button></div>
+
+ <div class="center">
+  <button class="btn" onclick="go(10)">افتح رسالة حلومة 💌</button>
+ </div>
 </section>
 
+<!-- الشاشة العاشرة: رسالة حلومة -->
 <section class="page" id="p10">
- <h2 class="center">💌 رسالة من حلومتك الحلوا</h2>
- <div class="panel center">
-  <div class="heart">🤍</div><h2 class="glow">إلى مسعف قلب حلومة</h2>
-  <p class="big">يا جابر...</p>
-  <p>حلومة تعشق جابر، وتحب الوقت معه، وتحب تسمع صوته، وتتأمله، وتعيش معه تفاصيل اللحظات الحلوة.</p>
-  <p>تحب لم يغني لها، وتحب لما يشاركها أغنية، وتحس إن بعض الأغاني صارت مرتبطة بذكرياتهم.</p>
-  <p>تحب لفاتهم بالسيارة وجنونهم وجابر يعشق حلومته والوقت معها ، وسوالفهم، والضحك اللي ما ينتهي بينهم    😂</p>
-  <p>وفيه شيء بينهم  حتى لو ما عرفوا يشرحونه: قلوبهم وعقولهم تفهم بعض، وبينهم انسجام يخلي كل واحد يعرف الثاني من نبرة صوته وكلامه وتفاصيله.</p>
-
-
-  <p class="big">أنت مسعف قلبها والامان حقها... وهي دلّوعة جابر وحبيبته.</p>
-
+ <div class="center">
+  <span class="eyebrow">A PRIVATE LETTER • FROM HLOOM</span>
+  <h1 class="glow">رسالة من حلومة 💌</h1>
+  <div class="heart">🤍</div>
  </div>
 
- <div class="secret" id="secret1">
-  <div class="center"><h3>🔐 الرسالة السرية الأولى لجابر</h3><button class="btn" onclick="openSecret('secret1')">افتح الرسالة السرية الأولى</button></div>
-  <div class="secret-content center">
-   <p class="big">يا جابر يا حبيب حلومة...</p>
-   <p>فيه حب بقلب حلومة إلك أكبر بكثير من قدرتها على التعبير عنه. مرات تحاول تشرح لك شعورها، وتدور على كلام يوصل لك اللي بداخلها، لكنها تحس إن كل الكلام يظل أصغر من الحقيقة.</p>
-   <p>مو لأنها ما تعرف تحكي، لكن لأن اللي تحسه تجاهك عميق ومتداخل، وفيه تفاصيل ومشاعر واشتياق وحنان ما تعرف تجمعها كلها بجملة واحدة.</p>
-   <p>يمكن تشوف منها دلع ومزح وضحك، ويمكن مرات تحاول توصل لك حبها بكلمة أو رسالة أو حركة صغيرة... لكن وراء كل هذا قلب يحبك بطريقة صعب عليها حتى تشرحها لنفسها.</p>
-   <p class="big">حلومة تحبك حبًا أكبر من الكلام يا جابر،  🤍</p>
+ <div class="panel">
+  <h2>إلى مسعف قلبي جابر...</h2>
+  <p>يمكن ما تعرف قد إيش بعض التفاصيل الصغيرة تفرق، وقد إيش الاهتمام البسيط ممكن يصنع فرقًا كبيرًا في يوم الإنسان.</p>
+  <p>حلومة تحب الضحك والسوالف والدلع، وتحب تحس إن الشخص اللي له مكانة بقلبها يخصص لها وقتًا ويسأل عنها ويشاركها يومه.</p>
+  <p>مو كل شيء يحتاج هدايا أو كلام كبير؛ أحيانًا رسالة بسيطة، سؤال صادق، ومكالمة قصيرة تكون كافية حتى تحس إن لها مكانًا في يومك.</p>
+  <p>والأهم إن الكلام الحلو يكون معه فعل واهتمام واستمرار.</p>
+  <p class="big center">يا جابر... لا تخلّي حلومتك تحتار بمكانتها عندك 🤍</p>
+  <div class="center">
+   <span class="tag">اهتمام</span>
+   <span class="tag">مصارحة</span>
+   <span class="tag">وقت</span>
+   <span class="tag">أفعال</span>
   </div>
  </div>
 
- <div class="secret" id="secret2">
-  <div class="center"><h3>🔐 الرسالة السرية الثانية • عن حكايتكم</h3><button class="btn" onclick="openSecret('secret2')">افتح الرسالة الثانية 🤍</button></div>
-  <div class="secret-content center">
-   <p class="big">يا جابر... حاول تستوعب حجم حبي لك 🫢🤍</p>
-   <p>حلومة لما تحكي عنكم، فهي تحكي عن علاقة لها مكان خاص بقلبها؛ عن شخص صار جزءًا من تفاصيل يومها، وعن لحظات وسوالف وضحكات وذكريات ما تشبه أي شيء ثاني.</p>
-   <p>هي تحب تعبّر لك عن اللي بينكم، وتحب تذكّرك بالتفاصيل اللي تعني لها، مو لأنها تبي تكرر الكلام، لكن لأنها تتمنى إنك تشوف العلاقة بعيونها وتحس بعمق المكانة اللي لك عندها.</p>
-   <p>تحب قربك واهتمامك ومشاركتك، وتحب يكون بينكم كلام صريح ووقت حقيقي وتواصل يخلي كل واحد يحس بمكانته عند الثاني.</p>
-
-
+ <div class="secret" id="secretLetter">
+  <button class="story-toggle" onclick="toggleSecret('secretLetter')">
+   🔐 فيه رسالة إضافية مخبّأة... اضغط لفتحها
+  </button>
+  <div class="secret-content">
+   <h3>كلمة أخيرة للمسعف 🫢</h3>
+   <p>ترى حلومة تنتبه للتفاصيل أكثر مما تتخيل، وتفرح بالمبادرة والاهتمام اللي يجي من القلب من غير ما تطلبه.</p>
+   <p>خلّ الأفعال تتكلم عنك يا جابر، وخلي وجودك في حياتها مصدر راحة وطمأنينة 🤍</p>
   </div>
  </div>
 
- <div class="center"><button class="btn" onclick="go(11)">اسمع الأغنية اللي لها ذكريات 🎵</button></div>
+ <div class="center">
+  <button class="btn" onclick="go(11)">انتقل إلى الذكرى الموسيقية 🎵</button>
+ </div>
 </section>
 
+<!-- الشاشة الحادية عشرة: الأغنية -->
 <section class="page center" id="p11">
- <h2>🎵 أغنية لها ذكريات بين حلومة وجابر</h2>
+ <span class="eyebrow">A SONG • A MEMORY</span>
+ <h1 class="glow">الأغاني العراقية 🎶</h1>
  <div class="song-disc"></div>
  <div class="panel">
-  <p class="big">أعوف الدنيا</p><h2>محمد السالم</h2>
-  <p>بعض الأغاني ما تكون مجرد أغنية...</p><p>تصير مرتبطة بذكرى، وصوت، وشخص، ولحظة ما تنسى.</p>
-  <p class="small">اضغط للاستماع عبر يوتيوب.</p>
-  <button class="btn" onclick="playSong()">افتح الأغنية 🎵</button>
+  <h2>صار للأغاني حكاية ثانية...</h2>
+  <p>من التفاصيل اللي صارت مرتبطة بحكايتكم إن الأغاني العراقية أخذت مكانًا خاصًا، وصار بعضها يذكّر حلومة بجابر وجابر بحلومة.</p>
+  <p>وأحيانًا أغنية واحدة تختصر إحساسًا أو موقفًا أو ذكرى كاملة.</p>
+  <div class="terminal">
+   <span class="cyan">&gt; MEMORY DETECTED</span><br>
+   <span class="ok">&gt; Iraqi songs: ACTIVATED</span><br>
+   <span class="warn">&gt; Hloom effect: CONFIRMED 🤍</span>
+  </div>
  </div>
+
  <div class="panel">
-  <h3>والآن سؤال أخير يا جابر 😈</h3><p>مين دلّوعة قلبك؟</p>
-  <input class="input" id="lastAnswer" placeholder="اكتب اسمها هنا">
-  <button class="btn" onclick="lastQuestion()">إرسال الإجابة</button>
-  <div class="result" id="lastResult">بانتظار اعتراف المسعف 😂</div>
+  <h2>سؤال للمسعف 🎤</h2>
+  <p class="big">إذا سمعت أغنية عراقية تذكّرك بحلومة... وش تسوي؟</p>
+  <button class="game-option" onclick="showToast('هذا المطلوب يا جابر، لا تنسى تشاركها الأغنية 😂🤍')">أرسلها لحلومتي وأقول لها تذكرتك 🤍</button>
+  <button class="game-option" onclick="showToast('حتى لو ما قلت لها، الأغنية بتفضحك يا مسعف 😂')">أسمعها وأسكت وأكابر 😏</button>
+  <button class="game-option" onclick="showToast('الأحلى تسمعها معها وتعيشون الذكرى سوا 🎶')">أشغلها ونسمعها سوا 🎶</button>
  </div>
- <button class="btn secondary" onclick="go(12)">شوف الخاتمة 🤍</button>
+ <button class="btn" onclick="go(12)">وصلنا للنهاية 🤍</button>
 </section>
 
+<!-- الشاشة الثانية عشرة: الختام -->
 <section class="page center" id="p12">
- <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div><div class="orbit-center">❤️</div></div>
- <h1 class="glow">تم اعتماد جابر رسميًا</h1>
- <div class="panel">
-  <p class="big">مسعف قلب حلومة 🚑</p><p>ودلّوعة جابر هي حلومة.</p>
-  <p>والوقت الي يخرجنا من العالم مع جابر أبو عصير مستمر...</p><p>والذكريات لها أرشيف ما يخلص.</p>
-  <h1>حلومه حبيبة قلب جابر 🤍</h1>
+ <div class="welcome-scene">
+  <span class="eyebrow">END OF THIS VISIT • NOT THE END</span>
+  <div class="heart">🤍</div>
+  <h1 class="glow">SAFE PLACE</h1>
+  <h2>جابر وحلومة</h2>
+  <p class="big">بعض الحكايات تستحق أن تُحفظ تفاصيلها.</p>
+  <p>وصلت لنهاية الجولة يا مسعف قلبي...</p>
+  <p>لكن الأرشيف مو مقفل، والذكريات ممكن تزيد، والتفاصيل الحلوة لها مكانها هنا دائمًا.</p>
+  <div class="orbit-wrap">
+   <div class="orbit"></div>
+   <div class="orbit two"></div>
+   <div class="orbit three"></div>
+   <div class="orbit-center">🔐</div>
+  </div>
+  <h2 class="glow">MY SAFE PLACE 🤍</h2>
+  <p class="small">مساحة خاصة لحلومة وجابر</p>
  </div>
- <button class="btn" onclick="go(7)">ارجع للأرشيف الكيوت 📸</button>
- <button class="btn secondary" onclick="go(1)">ارجع لبوابة الدخول 🔐</button>
+
+ <div class="panel">
+  <h2>انتهت الجولة... لكن الأرشيف مفتوح</h2>
+  <p>تقدر ترجع لأي محطة، أو تفتح الأرشيف الخاص وتشوف التفاصيل والذكريات الإضافية.</p>
+  <button class="btn" onclick="go(1)">العودة للبداية ↻</button>
+  <button class="btn secondary" onclick="openExtraFiles()">افتح الأرشيف الخاص 🔐</button>
+ </div>
 </section>
 
-<footer>   مسعف قلبي 🤍حلومه</footer>
+<footer>
+ SAFE PLACE 🤍 HLOOM & JABER
+ <br>مساحة خاصة • ذكريات وتفاصيل لا تشبه غيرها
+</footer>
 </main>
+
+<style>
+/* تنسيقات البوابات والنوافذ */
+.warning-screen{
+ position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+ padding:20px;background:#07030af5;
+}
+.warning-box{
+ width:min(100%,520px);padding:25px 22px;border:1px solid #ff4770;
+ border-radius:24px;background:linear-gradient(145deg,#241020,#09060e);
+ box-shadow:0 0 40px #ff174d44;text-align:center;
+}
+.warning-icon{font-size:58px;filter:drop-shadow(0 0 12px #ff174d)}
+.warning-title{font-size:26px;color:#ff91b8;font-weight:900}
+.warning-line{font-size:17px;font-weight:800}
+.warning-small{font-size:12px;color:#c5b2c1;line-height:1.9}
+.gate-step{display:none}
+.gate-step.active{display:block;animation:pageIn .4s}
+.gate-input{
+ width:100%;padding:14px;border-radius:12px;border:1px solid #ff4770;
+ background:#08060b;color:white;text-align:center;margin:10px 0;
+ font:inherit;outline:none;
+}
+.gate-error{color:#ff8b9f;font-size:12px;min-height:22px}
+.intro-hack{
+ position:fixed;inset:0;z-index:210;display:none;place-items:center;
+ padding:20px;background:#050308;text-align:center;
+}
+.intro-hack.show{display:grid;animation:flash .4s}
+.hack-sub{color:#ffb2cb;font-size:16px;font-weight:900}
+.identity-card{
+ max-width:600px;margin:auto;padding:20px;border:1px solid #ff729d;
+ border-radius:20px;background:linear-gradient(145deg,#190f1b,#08070d);
+ box-shadow:0 0 25px #ff174d22;text-align:right;
+}
+.identity-heading{text-align:center;color:#ff91b8;font-weight:900;letter-spacing:2px}
+.identity-stamp{text-align:center;color:#bca9b9;font-size:11px;margin:10px}
+.identity-status{text-align:center;color:#65f7ff;font-size:13px;margin:15px}
+.identity-progress{height:5px;background:#33202e;border-radius:20px;overflow:hidden}
+.identity-progress span{display:block;width:0;height:100%;background:#ff4770;transition:width .3s}
+.identity-line{
+ display:none;padding:12px 8px;border-bottom:1px solid #ff477033;
+ animation:pageIn .4s;
+}
+.identity-line.show{display:block}
+.identity-label{color:#ff91b8;font-size:12px;font-weight:900}
+.identity-value{color:#fff;margin-right:8px;font-weight:800}
+.identity-name{font-size:22px;color:#fff;font-weight:900;display:inline}
+.identity-cursor{display:inline-block;width:2px;height:22px;background:#ff4770;animation:blink .7s infinite}
+.identity-photo{display:none}
+.identity-photo.show{display:block}
+.identity-finish{display:none;text-align:center;color:#8cffb6;font-weight:900;padding:15px}
+.identity-finish.show{display:block}
+.extra-launcher{
+ position:fixed;z-index:80;bottom:15px;right:12px;
+ border:1px solid #ff729d;border-radius:30px;padding:10px 14px;
+ color:#fff;background:#1b0c1b;box-shadow:0 0 20px #ff174d44;
+ font-size:11px;font-weight:900;
+}
+.extra-overlay{
+ position:fixed;inset:0;z-index:100;display:none;overflow-y:auto;
+ background:#08040bf7;padding:15px;
+}
+.extra-overlay.show{display:block;animation:pageIn .35s}
+.extra-inner{max-width:850px;margin:auto;padding-bottom:50px}
+.extra-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.extra-close,.reveal-button{
+ border:1px solid #ff729d;border-radius:12px;padding:9px 14px;
+ background:#211020;color:white;font:inherit;font-size:12px;
+}
+.extra-card{
+ margin:20px 0;padding:23px;border:1px solid #ff477066;
+ border-radius:22px;background:linear-gradient(145deg,#211321,#0d0911);
+ box-shadow:0 10px 30px #0007;
+}
+.extra-card.safe{border-color:#65f7ff66}
+.extra-date{color:#65f7ff;font-size:13px;font-weight:900}
+.extra-kicker{color:#ff91b8;font-size:10px;letter-spacing:1px}
+.extra-banner{
+ padding:15px;margin:14px 0;border:1px solid #ff477055;
+ border-radius:15px;background:#ff174d0b;
+}
+.extra-banner h3{margin-top:0}
+.extra-footer{text-align:center;color:#a68a9c;font-size:11px;padding:20px}
+.birthday-art{font-size:70px;text-align:center;filter:drop-shadow(0 0 15px #ff174d)}
+.reveal-story{display:none;margin-top:15px;padding:15px;border:1px solid #65f7ff66;border-radius:14px;background:#0c1720}
+.reveal-story.open{display:block;animation:pageIn .4s}
+</style>
+
 <script>
-/* النجوم المتحركة */
-const particleRoot=document.getElementById('particles');
-for(let i=0;i<42;i++){
- const s=document.createElement('i');
- s.className='spark';
- s.style.left=Math.random()*100+'%';
- s.style.animationDelay=(Math.random()*9)+'s';
- s.style.animationDuration=(5+Math.random()*8)+'s';
- s.style.opacity=Math.random();
- particleRoot.appendChild(s);
+/* إنشاء الجسيمات */
+(function createParticles(){
+ const area=document.getElementById('particles');
+ if(!area)return;
+ for(let i=0;i<32;i++){
+  const s=document.createElement('span');
+  s.className='spark';
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDuration=(8+Math.random()*13)+'s';
+  s.style.animationDelay=(-Math.random()*15)+'s';
+  s.style.opacity=Math.random();
+  area.appendChild(s);
+ }
+})();
+
+/* التنقل بين الصفحات */
+let currentPage=1;
+function go(n){
+ const target=document.getElementById('p'+n);
+ if(!target)return;
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ target.classList.add('active');
+ currentPage=n;
+ const progress=document.getElementById('progress');
+ if(progress)progress.style.width=(n/12*100)+'%';
+ const scan=document.getElementById('scanline');
+ if(scan){
+  scan.classList.remove('active');
+  void scan.offsetWidth;
+  scan.classList.add('active');
+  setTimeout(()=>scan.classList.remove('active'),1200);
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(n===7)renderCarousel();
+ if(n===4)startIdentity();
 }
 
-/* الرسائل والتنبيهات */
+/* رسائل مؤقتة */
 let toastTimer;
-function toast(message){
- const el=document.getElementById('toast');
- el.textContent=message;
- el.classList.add('show');
+function showToast(message){
+ const toast=document.getElementById('toast');
+ if(!toast)return;
+ toast.textContent=message;
+ toast.classList.add('show');
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
-}
-
-/* مؤثرات الصوت */
-let audioContext=null;
-function getAudioContext(){
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return null;
-  if(!audioContext)audioContext=new AC();
-  if(audioContext.state==='suspended')audioContext.resume();
-  return audioContext;
- }catch(e){return null}
-}
-function beepSequence(notes=[660,880,990]){
- const ctx=getAudioContext();
- if(!ctx)return;
- notes.forEach((hz,i)=>{
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  const start=ctx.currentTime+i*.13;
-  osc.type='sine';osc.frequency.value=hz;
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(.10,start+.025);
-  gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.start(start);osc.stop(start+.2);
- });
-}
-
-/* نقرات لوحة المفاتيح */
-function keyboardClick(){
- const ctx=getAudioContext();
- if(!ctx)return;
- const osc=ctx.createOscillator();
- const gain=ctx.createGain();
- const now=ctx.currentTime;
- osc.type='square';
- osc.frequency.setValueAtTime(850+Math.random()*250,now);
- gain.gain.setValueAtTime(.0001,now);
- gain.gain.exponentialRampToValueAtTime(.035,now+.004);
- gain.gain.exponentialRampToValueAtTime(.0001,now+.035);
- osc.connect(gain);gain.connect(ctx.destination);
- osc.start(now);osc.stop(now+.04);
+ toastTimer=setTimeout(()=>toast.classList.remove('show'),2800);
 }
 function effects(){
- beepSequence();
- try{if(navigator.vibrate)navigator.vibrate([120,60,180,60,240])}catch(e){}
+ document.body.animate(
+  [{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],
+  {duration:500}
+ );
 }
 
 /* بوابة الدخول */
-function showJaberGate(){
- const welcome=document.getElementById('gateWelcome');
- const permission=document.getElementById('gatePermission');
- if(!welcome||!permission)return;
- welcome.classList.remove('active');
- permission.classList.add('active');
- effects();
-}
-
-/* ربط مباشر لزر أول شاشة */
-const firstGateButton=document.getElementById('gateNextBtn');
-if(firstGateButton){
- firstGateButton.addEventListener('click',function(){
-  const welcome=document.getElementById('gateWelcome');
-  const permission=document.getElementById('gatePermission');
-
-  if(!welcome||!permission)return;
-
-  welcome.classList.remove('active');
-  permission.classList.add('active');
-
-  document.getElementById('warningScreen').scrollTop=0;
-  document.querySelector('.warning-box').scrollTop=0;
-
-  effects();
- });
-}
-
+document.getElementById('gateNextBtn').addEventListener('click',()=>{
+ document.getElementById('gateWelcome').classList.remove('active');
+ document.getElementById('gatePermission').classList.add('active');
+});
 function showSweetheartCheck(){
  document.getElementById('gatePermission').classList.remove('active');
  document.getElementById('gateIdentity').classList.add('active');
- document.getElementById('warningScreen').scrollTop=0;
- document.querySelector('.warning-box').scrollTop=0;
- effects();
- setTimeout(()=>document.getElementById('sweetheartName').focus(),250);
-}
-function normalize(s){
- return s.trim().replace(/\s+/g,' ').toLowerCase();
 }
 function verifySweetheart(){
- const field=document.getElementById('sweetheartName');
- const value=normalize(field.value);
- const error=document.getElementById('sweetheartError');
- const accepted=[
-  'حلومه','حلومة','حلومه قمر جابر','حلومة قمر جابر',
-  'حبيبة جابر','حبيبه جابر','حلومه حبيبة جابر','حلومة حبيبة جابر'
- ];
- if(!value){
-  error.textContent='يا جابر! اكتب اسم حبيبتك أول 😂';field.focus();effects();return;
+ const value=document.getElementById('sweetheartName').value.trim().toLowerCase();
+ const accepted=['حلومه','حلومة','حلومه الحلوه','حلومة الحلوة','hloom','hloomah'];
+ if(accepted.includes(value)){
+  document.getElementById('warningScreen').style.display='none';
+  const hack=document.getElementById('introHack');
+  hack.classList.add('show');
+  setTimeout(()=>{
+   hack.classList.remove('show');
+   hack.style.display='none';
+   go(1);
+   showToast('تم السماح بالدخول... أهلًا يا جابر 🤍');
+  },2200);
+ }else{
+  document.getElementById('sweetheartError').textContent='الإجابة غير صحيحة... فكر باسم دلّوعة جابر 😏';
  }
- if(!accepted.includes(value)){
-  error.textContent='هممم... الإجابة مو صحيحة! فكّر زين يا مسعف 😏';field.focus();effects();return;
- }
- error.textContent='تم التعرف على حبيبة جابر بنجاح 🤍';
- effects();
- setTimeout(startIntroHack,700);
-}
-function startIntroHack(){
- document.getElementById('warningScreen').classList.add('hide');
- const intro=document.getElementById('introHack');
- intro.classList.add('show');
- effects();beepSequence([300,500,800,1000,700,1200]);
- setTimeout(()=>{
-  intro.classList.remove('show');
-  go(1);toast('تم فتح مساحة حلومة وجابر 🤍');
- },4300);
-}
-
-/* التحقق من لقب جابر */
-function nicknameVerify(){
- const field=document.getElementById('nicknameAnswer');
- const val=normalize(field.value);
- const msg=document.getElementById('nicknameMsg');
- const accepted=['مسعف قلبي','حبيبي الحلو'];
- if(!val){msg.textContent='اكتب اللقب يا جابر 😂';field.focus();effects();return}
- if(!accepted.includes(val)){msg.textContent='فشلت، غلط فكر كمان ';field.focus();effects();return}
- msg.textContent='تم قبول اللقب السري 🤍';
- effects();showNicknameWarning();
-}
-
-/* شاشة التحذير: تبقى مفتوحة حتى الضغط على زر الاستعادة */
-function showNicknameWarning(){
- const warning=document.getElementById('nicknameWarning');
- warning.classList.add('show');
- effects();
- beepSequence([300,500,900,1200,600,1000]);
- try{if(navigator.vibrate)navigator.vibrate([250,80,250,80,450])}catch(e){}
-}
-function continueAfterWarning(){
- const warning=document.getElementById('nicknameWarning');
- warning.classList.remove('show');
- effects();
- beepSequence([600,850,1100]);
- document.getElementById('jaberNameStep').style.display='block';
- setTimeout(()=>{
-  document.getElementById('jaberName').focus();
-  document.getElementById('jaberNameStep').scrollIntoView({behavior:'smooth',block:'center'});
- },350);
- toast('بدأت محاولة استعادة المعلومات 🔐');
-}
-
-/* المساحات الإضافية */
-function openExtraFiles(){
- const overlay=document.getElementById('extraOverlay');
- overlay.classList.add('show');
- overlay.scrollTop=0;
- effects();
-}
-function closeExtraFiles(){
- document.getElementById('extraOverlay').classList.remove('show');
- effects();
-}
-document.addEventListener('keydown',event=>{
- if(event.key==='Escape'&&document.getElementById('extraOverlay').classList.contains('show'))closeExtraFiles();
-});
-function toggleOutfitStory(){
- const story=document.getElementById('outfitStory');
- story.classList.toggle('open');effects();
- if(story.classList.contains('open'))toast('انفتح سرّ اللبس اللي اختارته حلومة لجابر 🤍');
-}
-function toggleStory(id){
- document.getElementById(id).classList.toggle('open');effects();
-}
-
-/* التفاعلات المتدرجة في بداية الحكاية */
-function toggleIntro(id){
- const el=document.getElementById(id);
- el.classList.toggle('open');
- effects();
- if(el.classList.contains('open')){
-  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
- }
-}
-
-/* بطاقة هوية جابر: كتابة الاسم العربي */
-let identityStarted=false;
-let identityCompleted=false;
-let identityTimers=[];
-
-function clearIdentityTimers(){
- identityTimers.forEach(timer=>{
-  clearTimeout(timer);
-  clearInterval(timer);
- });
- identityTimers=[];
-}
-function later(fn,delay){
- const timer=setTimeout(fn,delay);
- identityTimers.push(timer);
- return timer;
-}
-function typeText(target,text,speed=115,done){
- target.textContent='';
- const letters=Array.from(text);
- let index=0;
- const timer=setInterval(()=>{
-  if(index<letters.length){
-   target.textContent+=letters[index];
-   keyboardClick();
-   index++;
-  }else{
-   clearInterval(timer);
-   if(done)done();
-  }
- },speed);
- identityTimers.push(timer);
-}
-function setIdentityProgress(percent){
- document.getElementById('identityProgress').style.width=percent+'%';
-}
-
-/* تحريك بطاقة الهوية تلقائيًا مع ظهور كل معلومة */
-function scrollIdentityTo(element){
- if(!element)return;
- setTimeout(()=>{
-  element.scrollIntoView({
-   behavior:'smooth',
-   block:'center'
-  });
- },120);
-}
-
-function typeIdentityName(){
- const name='جابر يحيى جابر البارقي';
- const output=document.getElementById('typedJaberName');
- const cursor=document.getElementById('identityCursor');
- output.textContent='';
- cursor.style.display='block';
- document.getElementById('identityStatus').textContent='جاري التحقق من الاسم الكامل...';
- scrollIdentityTo(document.getElementById('identityCard'));
-
- typeText(output,name,155,()=>{
-  cursor.style.display='none';
-  setIdentityProgress(25);
-  document.getElementById('identityStatus').textContent='تمت مطابقة الاسم... جاري تحميل الصورة';
-
-  later(()=>{
-   const photoWrap=document.getElementById('identityPhotoWrap');
-   photoWrap.classList.add('show');
-   loadPhoto(document.getElementById('profilePhoto'),'صوره جاب.jpeg');
-   beepSequence([600,850,1100]);
-   setIdentityProgress(42);
-   document.getElementById('identityStatus').textContent='تم التعرف على صاحب الصورة... جاري طباعة البيانات';
-   scrollIdentityTo(photoWrap);
-   typeIdentityFields();
-  },1000);
- });
-}
-
-function typeIdentityFields(){
- const fields=[
-  {line:'idAge',value:'ageValue',text:'38 سنة'},
-  {line:'idBirth',value:'birthValue',text:'11 / 4 / 1988'},
-  {line:'idJob',value:'jobValue',text:'مسعف قلب حلومة 🚑🤍'},
-  {line:'idNickname',value:'nicknameValue',text:'مسعف قلب حلومة حبيبي الحلو ، مهارات سرية صعب الإفصاح عنها تعرفها حلومة بس'},
-  {line:'idZodiac',value:'zodiacValue',text:'الحمل ♈'},
-  {line:'idSpecial',value:'specialValue',text:'صاحب حكاية حلومة ومسعف قلبها ❤️'}
- ];
-
- // عرض كل معلومة بالتتابع حتى لا تتداخل الكتابة أو تتزاحم بطاقة الهوية.
- let index=0;
- function showNextIdentityField(){
-  if(index>=fields.length){
-   const safeLine=document.getElementById('idSafePlace');
-   safeLine.classList.add('show');
-   scrollIdentityTo(safeLine);
-   later(()=>finishIdentity(),900);
-   return;
-  }
-  const item=fields[index];
-  const line=document.getElementById(item.line);
-  const value=document.getElementById(item.value);
-  line.classList.add('show');
-  value.textContent='';
-  scrollIdentityTo(line);
-  typeText(value,item.text,85,()=>{
-   setIdentityProgress(42+((index+1)/(fields.length+1))*58);
-   index++;
-   later(showNextIdentityField,650);
-  });
- }
- function finishIdentity(){
-  setIdentityProgress(100);
-  document.getElementById('identityStatus').textContent='تم التحقق من الهوية بنجاح';
-  document.getElementById('identityFinish').classList.add('show');
-  identityCompleted=true;
-  const nextBtn=document.getElementById('identityNextBtn');
-  const waitText=document.getElementById('identityWaitText');
-  if(nextBtn){
-   nextBtn.style.display='inline-block';
-   nextBtn.classList.add('show');
-   scrollIdentityTo(nextBtn);
-  }
-  if(waitText)waitText.style.display='none';
-  beepSequence([660,880,990,1200]);
-  toast('اكتملت هوية صاحب الحكاية 🤍');
- }
- showNextIdentityField();
-}
-function startJaberIdentity(){
- if(identityStarted)return;
- identityStarted=true;
- later(typeIdentityName,700);
-}
-
-/* التنقل بين الشاشات */
-function go(n){
-
- /* منع الوصول إلى شاشة الترحيب قبل اكتمال بطاقة الهوية */
- if(n===5 && !identityCompleted){
-  toast('لحظة يا جابر... خلّ الهوية تكتمل أولًا 🪪');
-  effects();
-  return;
- }
-
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-
- const target=document.getElementById('p'+n);
- if(target)target.classList.add('active');
-
- document.getElementById('progress').style.width=(n/12*100)+'%';
-
- window.scrollTo({top:0,behavior:'smooth'});
-
- /* بدء طباعة الهوية عند فتح الشاشة الرابعة */
- if(n===4)startJaberIdentity();
-
- if(n===7)renderCarousel();
-
- effects();
 }
 
 /* التحقق الأول */
 function firstVerify(){
- const val=normalize(document.getElementById('answer').value);
- const msg=document.getElementById('firstMsg');
- const accepted=[
-  'حلومه حبيبة جابر','حلومة حبيبة جابر',
-  'حلومه حبيبه جابر','حلومة حبيبه جابر',
-  'حلومه حقت جابر','حلومة حقت جابر'
- ];
- if(!val){msg.textContent='يا جابر ركّز 😂 فكر كويس   !';effects();return}
- if(!accepted.includes(val)){msg.textContent='خطأ يا أبو عصير 🧃 واضح إنك محتاج عصير قبل تجاوب، بغششك لاني شوي احبك🫢 اكتب حلومه حبيبة جابر !';effects();return}
- msg.textContent='تم قبول الإجابة الأولى 🤍';
- effects();setTimeout(()=>go(3),650);
+ const value=document.getElementById('answer').value.trim().toLowerCase();
+ const accepted=['حلومه','حلومة','حلومه الحلوه','حلومة الحلوة','hloom','hloomah'];
+ const result=document.getElementById('firstMsg');
+ if(accepted.includes(value)){
+  result.innerHTML='<span style="color:#8cffb6">✓ إجابة صحيحة! تم قبول دلّوعة جابر 🤍</span>';
+  setTimeout(()=>go(3),900);
+ }else{
+  result.textContent='مو هي الإجابة المطلوبة... فكر باسم حلومة 🫢';
+ }
 }
 
-/* التحقق من اسم جابر */
-function secondVerify(){
- const field=document.getElementById('jaberName');
- const val=normalize(field.value);
- const msg=document.getElementById('secondMsg');
- const accepted=[
-  'جابر','جابر يحيى جابر البارقي','جابر يحي جابر البارقي',
-  'جابر البارقي','جابر يحيى'
- ];
- if(!val){msg.textContent='واضح كلامي! اكتب اسمك يا جابر 😂';field.focus();effects();return}
- if(!accepted.includes(val)){msg.textContent='الاسم غير مطابق يا صاحب الحكاية... حاول مرة ثانية 😏';field.focus();effects();return}
- msg.textContent='جاري مطابقة هوية صاحب الحكاية...';
- effects();
+/* التحقق الثاني واللقب */
+function nicknameVerify(){
+ const value=document.getElementById('nicknameAnswer').value.trim().toLowerCase();
+ const accepted=['مسعف قلبي','مسعف قلبي حلومه','مسعف قلبي حلومة','حبيبي الحلو','حبيبي الحلوو'];
+ const result=document.getElementById('nicknameMsg');
+ if(accepted.includes(value)){
+  result.innerHTML='<span style="color:#8cffb6">✓ تم قبول اللقب السري بنجاح 🤍</span>';
+  document.getElementById('nicknameWarning').classList.add('show');
+ }else{
+  result.textContent='اللقب مو مضبوط... تذكر كيف تناديك حلومة 😏';
+ }
+}
+function continueAfterWarning(){
+ document.getElementById('nicknameWarning').classList.remove('show');
+ document.getElementById('hackScreen').classList.add('show');
  setTimeout(()=>{
-  const screen=document.getElementById('hackScreen');
-  screen.classList.add('show');
-  beepSequence([300,700,1000,500,1200]);
-  try{if(navigator.vibrate)navigator.vibrate([200,80,200,80,400])}catch(e){}
-  setTimeout(()=>{
-   screen.classList.remove('show');
-
-   /* بعد التهكير تفتح بطاقة الهوية أولًا */
-   go(4);
-
-   toast('تم التحقق من صاحب الحكاية... جاري فتح هويته 🪪');
-  },7500);
- },650);
+  document.getElementById('hackScreen').classList.remove('show');
+  document.getElementById('jaberNameStep').style.display='block';
+  document.getElementById('jaberNameStep').scrollIntoView({behavior:'smooth',block:'center'});
+ },1800);
+}
+function secondVerify(){
+ const value=document.getElementById('jaberName').value.trim().toLowerCase();
+ const accepted=['جابر','جابر يحيى جابر البارقي','جابر البارقي'];
+ const result=document.getElementById('secondMsg');
+ if(accepted.includes(value)){
+  result.innerHTML='<span style="color:#8cffb6">✓ أهلًا بصاحب الحكاية... تم تأكيد الهوية.</span>';
+  setTimeout(()=>go(4),1000);
+ }else{
+  result.textContent='اكتب اسم صاحب الحكاية بشكل صحيح يا جابر.';
+ }
 }
 
-/* أسماء الصور وترتيبها */
-const photoData=[
- {file:'العلاج.jpeg',title:'المسعف في مهمة إنقاذ حلومة 🚑',detail:'صورة أثناء العلاج... حتى في الذكريات، المسعف له بصمته.'},
- {file:'ايام الشباب.jpeg',title:'جابر قبل ما تهكره حلومة 😂',detail:'كان يحسب نفسه صعب الاختراق... شوفوا كيف كانت الأمور قبل ظهور حلومة.'},
- {file:'صورتنا اردن.jpeg',title:'ذكريات الأردن 🇯🇴',detail:'مكان وذكرى لها حكاية خاصة.'},
- {file:'IMG_4051.png',title:'إربد... ذكرى تجمعنا 🤍',detail:'إربد صارت أحلى بصورة جمعت حلومة وجابر... ذكرى صغيرة بمكان له حكاية كبيرة.'},
- {file:'صورتنا بنفس اللبس.jpeg',title:'نفس الستايل ❤️',detail:'حتى الستايل جمعنا .'},
- {file:'صورتنا حضن.jpeg',title:'ذكرى حضن حنون ❤️',detail:'من الذكريات اللي ما تنسى.'},
- {file:'صوره جاب.jpeg',title:'المسعف صاحب الحكاية',detail:'مسعف قلب حلومة... والسجل يتكلم عنه.'},
- {file:'صوره جابب.jpeg',title:'جابر قبل وبعد التهكير 😈',detail:'تم رصد المسعف في الأرشيف.'},
- {file:'صوره ظهرنا حضن.jpeg',title:'مغامرات حلومة ومسعف قلبها',detail:'أرشيف حلومة وجابر الخاص... ممنوع العبث 😂'},
- {file:'صوره يدنا.jpeg',title:'يدين حلومة وجابر بالعيد',detail:'لقطة صغيرة وذكرى كبيرة.'},
- {file:'طرف صورتنا.jpeg',title:'طرف من حكايتنا ❤️',detail:'تفاصيل صغيرة... بس معناها كبير.'}
-];
-function photoURL(filename){return encodeURI(filename)}
-function loadPhoto(img,filename){
- img.src=photoURL(filename);
- img.onerror=()=>{
-  img.onerror=null;img.alt='الصورة غير موجودة: '+filename;img.style.display='none';
-  const note=document.createElement('div');
-  note.className='small';note.textContent='تعذر تحميل الصورة: '+filename;
-  img.parentElement.appendChild(note);
- };
+/* بطاقة الهوية */
+let identityStarted=false;
+function startIdentity(){
+ if(identityStarted)return;
+ identityStarted=true;
+ const fullName='جابر يحيى جابر البارقي';
+ const fields=[
+  ['idAge','ageValue','38 سنة'],
+  ['idBirth','birthValue','11 / 04 / 1988'],
+  ['idJob','jobValue','مسعف • الطوارئ والإسعاف'],
+  ['idNickname','nicknameValue','حنون، عنيد، ويحب المكابرة 😂'],
+  ['idZodiac','zodiacValue','الحمل ♈'],
+  ['idSpecial','specialValue','صاحب حكاية حلومة 🤍'],
+  ['idSafePlace',null,null]
+ ];
+ const typed=document.getElementById('typedJaberName');
+ const bar=document.getElementById('identityProgress');
+ const status=document.getElementById('identityStatus');
+ let i=0;
+ function typeNext(){
+  if(i<fullName.length){
+   typed.textContent+=fullName[i++];
+   bar.style.width=(i/fullName.length*35)+'%';
+   setTimeout(typeNext,95);
+  }else{
+   document.getElementById('identityCursor').style.display='none';
+   document.getElementById('profilePhoto').src='صوره جاب.jpeg';
+   document.getElementById('identityPhotoWrap').classList.add('show');
+   status.textContent='تم التعرف على صاحب الهوية';
+   let index=0;
+   function revealNext(){
+    if(index<fields.length){
+     const [id,valueId,value]=fields[index++];
+     document.getElementById(id).classList.add('show');
+     if(valueId)document.getElementById(valueId).textContent=value;
+     bar.style.width=(35+index/fields.length*65)+'%';
+     setTimeout(revealNext,450);
+    }else{
+     document.getElementById('identityFinish').classList.add('show');
+     status.textContent='اكتمل التحقق بنجاح ✓';
+     document.getElementById('identityNextBtn').style.display='inline-block';
+     document.getElementById('identityWaitText').style.display='none';
+    }
+   }
+   revealNext();
+  }
+ }
+ typeNext();
 }
 
-/* معرض الصور */
-let photoIndex=0,carouselBuilt=false,startTouchX=null;
-function renderCarousel(){
- if(carouselBuilt)return;
- const stage=document.getElementById('carouselStage');
- photoData.forEach((item,i)=>{
-  const card=document.createElement('article');
-  card.className='carousel-card';card.dataset.index=i;
-  const img=document.createElement('img');img.alt=item.title;loadPhoto(img,item.file);
-  const cap=document.createElement('div');cap.className='photo-caption';
-  const title=document.createElement('strong');title.textContent=item.title;
-  const hint=document.createElement('p');hint.textContent='اضغط هنا لعرض الذكرى';
-  const detail=document.createElement('div');detail.className='photo-detail';detail.textContent=item.detail;
-  cap.append(title,hint);card.append(img,cap,detail);stage.appendChild(card);
-  card.addEventListener('click',()=>{
-   if(card.classList.contains('current')){card.classList.toggle('expanded');effects()}
-   else{photoIndex=i;updateCarousel()}
-  });
+/* فتح وإغلاق القصص والأسرار */
+function toggleStory(id){
+ const element=document.getElementById(id);
+ if(element)element.classList.toggle('open');
+}
+function toggleSecret(id){
+ const element=document.getElementById(id);
+ if(element)element.classList.toggle('open');
+}
+function toggleOutfitStory(){
+ document.getElementById('outfitStory').classList.toggle('open');
+}
+function showStoryScene(n){
+ document.querySelectorAll('.story-scene').forEach(scene=>scene.classList.remove('open'));
+ const scene=document.getElementById('storyScene'+n);
+ if(scene){
+  scene.classList.add('open');
+  scene.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ document.querySelectorAll('.story-hub-card').forEach((card,index)=>{
+  card.classList.toggle('done',index+1===n);
  });
- carouselBuilt=true;updateCarousel();
+}
+
+/* البالونات */
+const balloonMessages=[
+ 'يا جابر... فيه قلب يحب وجودك ويتمنى منك اهتمامًا يطمنه 🤍',
+ 'مسعف قلبي... لا تنسى إن التفاصيل الصغيرة تصنع فرقًا كبيرًا 💗',
+ 'حلومه تقول لك: الكلام الحلو أحلى لما نشوفه أفعالًا 😌🤍'
+];
+let poppedBalloons=[];
+function popBalloon(button,index){
+ if(poppedBalloons.includes(index))return;
+ poppedBalloons.push(index);
+ button.classList.add('popped');
+ const message=document.getElementById('balloonMessage');
+ message.textContent=balloonMessages[index];
+ message.classList.add('show');
+ if(poppedBalloons.length===3){
+  setTimeout(()=>showToast('خلصت كل البالونات يا جابر 🎈🤍'),400);
+ }
+}
+function resetBalloons(){
+ poppedBalloons=[];
+ document.querySelectorAll('.balloon').forEach(balloon=>balloon.classList.remove('popped'));
+ const message=document.getElementById('balloonMessage');
+ message.classList.remove('show');
+ message.textContent='';
+}
+
+/* أرشيف الصور */
+const photoData=[
+ {src:'العلاج.jpeg',title:'ذكرى العلاج',caption:'تفصيلة من الذكريات الخاصة 🤍',detail:'بعض الصور تحفظ لحظات ما تنعاد.'},
+ {src:'ايام الشباب.jpeg',title:'أيام الشباب',caption:'ضحكات وذكريات',detail:'لحظات خفيفة تبقى حلوة مهما مر الوقت.'},
+ {src:'صورتنا اردن.jpeg',title:'ذكريات الأردن',caption:'من الأيام اللي لها مكانها',detail:'ذكرى من رحلة وأيام ما تنسى.'},
+ {src:'IMG_4051.png',title:'تفصيلة من الحكاية',caption:'صورة من الأرشيف الخاص',detail:'كل صورة لها حكاية مختلفة.'},
+ {src:'صورتنا بنفس اللبس.jpeg',title:'نفس الستايل',caption:'تفصيلة اختاروها سوا',detail:'اختيار اللبس واللون صار ذكرى مميزة.'},
+ {src:'صورتنا حضن.jpeg',title:'لحظة قريبة',caption:'ذكرى محفوظة بالقلب',detail:'بعض اللحظات معناها أكبر من الصورة.'},
+ {src:'صوره جاب.jpeg',title:'المسعف جابر',caption:'صاحب الحكاية 🚑',detail:'بطاقة خاصة بصاحب الحكاية.'},
+ {src:'صوره جابب.jpeg',title:'جابر',caption:'من أرشيف الذكريات',detail:'صورة ثانية للمسعف صاحب الحكاية.'},
+ {src:'صوره ظهرنا حضن.jpeg',title:'ذكرى خاصة',caption:'تفاصيل لا تتكرر',detail:'فيه ذكريات يكفي إنها محفوظة.'},
+ {src:'صوره يدنا.jpeg',title:'تفصيلة صغيرة',caption:'لكن معناها كبير 🤍',detail:'أحيانًا أبسط التفاصيل تكون أقربها للقلب.'},
+ {src:'طرف صورتنا.jpeg',title:'طرف الصورة',caption:'جزء من حكاية',detail:'وكل حكاية فيها تفاصيل ما يعرفها إلا أصحابها.'}
+];
+let photoIndex=0;
+let carouselBuilt=false;
+function renderCarousel(){
+ const stage=document.getElementById('carouselStage');
+ if(!stage)return;
+ if(!carouselBuilt){
+  stage.innerHTML='';
+  photoData.forEach((photo,index)=>{
+   const card=document.createElement('article');
+   card.className='carousel-card';
+   card.innerHTML=`
+    <img src="${photo.src}" alt="${photo.title}" loading="lazy">
+    <div class="photo-caption">
+     <strong>${photo.title}</strong>
+     <p>${photo.caption}</p>
+    </div>
+    <div class="photo-detail">${photo.detail}</div>
+   `;
+   card.addEventListener('click',()=>card.classList.toggle('expanded'));
+   stage.appendChild(card);
+  });
+  carouselBuilt=true;
+ }
+ updateCarousel();
 }
 function updateCarousel(){
- const cards=[...document.querySelectorAll('.carousel-card')];
- cards.forEach((card,i)=>{
-  card.classList.remove('prev','next','current','hidden','expanded');
-  if(i===photoIndex)card.classList.add('current');
-  else if(i===(photoIndex-1+cards.length)%cards.length)card.classList.add('prev');
-  else if(i===(photoIndex+1)%cards.length)card.classList.add('next');
+ const cards=document.querySelectorAll('.carousel-card');
+ cards.forEach((card,index)=>{
+  card.className='carousel-card';
+  const difference=(index-photoIndex+cards.length)%cards.length;
+  if(difference===0)card.classList.add('current');
+  else if(difference===1)card.classList.add('next');
+  else if(difference===cards.length-1)card.classList.add('prev');
   else card.classList.add('hidden');
  });
- document.getElementById('photoCounter').textContent=(photoIndex+1)+' / '+photoData.length;
+ const counter=document.getElementById('photoCounter');
+ if(counter)counter.textContent=(photoIndex+1)+' / '+photoData.length;
 }
 function movePhoto(direction){
  photoIndex=(photoIndex+direction+photoData.length)%photoData.length;
- updateCarousel();effects();
+ updateCarousel();
 }
-const stage=document.getElementById('carouselStage');
-stage.addEventListener('touchstart',e=>{startTouchX=e.changedTouches[0].screenX},{passive:true});
-stage.addEventListener('touchend',e=>{
- if(startTouchX===null)return;
- const dx=e.changedTouches[0].screenX-startTouchX;
- if(Math.abs(dx)>45)movePhoto(dx>0?-1:1);
- startTouchX=null;
+let touchStartX=0;
+document.addEventListener('touchstart',event=>{
+ if(currentPage!==7)return;
+ touchStartX=event.changedTouches[0].screenX;
+},{passive:true});
+document.addEventListener('touchend',event=>{
+ if(currentPage!==7)return;
+ const difference=event.changedTouches[0].screenX-touchStartX;
+ if(Math.abs(difference)>45)movePhoto(difference>0?1:-1);
 },{passive:true});
 
 /* الاختبارات */
-function quizAnswer(choice){
- const result=document.getElementById('quizResult');
- if(choice===1)result.textContent='تم تأكيد الهوية 😂 جابر أبو عصير !';
- else if(choice===2)result.textContent='إجابة صحيحة جزئيًا... العناد عنده نظام تشغيل مستقل 😂';
- else result.textContent='هههههه يا جابر لا تكذب على النظام، عندنا أرشيف كامل لك!';
- effects();
-}
-function hugQuiz(choice){
- const result=document.getElementById('hugQuizResult');
- if(choice===1)result.textContent='صح يا جابر! 👏🤍 الذاكرة شغّالة، أول حضن كان عند المسجد كل ذكرياتك انت وحلومه مجنونه .';
- else result.textContent='كل ذكرياتك أنت وحلومة مجنونة، والمشكلة إنك وعدتها بأشياء كثير... إن شاء الله تنفذ وعودك بس 😉🚑';
- effects();
-}
-function openSecret(id){document.getElementById(id).classList.toggle('open');effects()}
-function playSong(){
- effects();
- const url='https://www.youtube.com/results?search_query='+encodeURIComponent('محمد السالم اعوف الدنيا');
- window.open(url,'_blank','noopener');
- toast('فتحنا لك البحث عن الأغنية 🎵');
-}
-function lastQuestion(){
- const val=normalize(document.getElementById('lastAnswer').value);
- const result=document.getElementById('lastResult');
- if(!val){result.textContent='واضح كلامي يا جابر! اكتب اسمها 😂';effects();return}
- if(val.includes('حلوم')){result.textContent='إجابة صحيحة يا مسعف! دلّوعة جابر هي حلومة 🤍🤍';effects();return}
- result.textContent='يا جابر لا تحاول تغيّر السجل 😂 جرّب مرة ثانية!';
- effects();
+function quizAnswer(button,correct,message){
+ const panel=button.closest('.panel');
+ if(!panel)return;
+ const result=panel.querySelector('.result');
+ if(result)result.textContent=message;
+ panel.querySelectorAll('.game-option').forEach(option=>{
+  option.style.borderColor='#ff477066';
+  option.style.background='#1a101c';
+ });
+ button.style.borderColor=correct?'#65f7ff':'#ff4770';
+ button.style.background=correct?'#10303a':'#391020';
 }
 
-/* دعم زر Enter */
-document.getElementById('sweetheartName').addEventListener('keydown',e=>{if(e.key==='Enter')verifySweetheart()});
-document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')firstVerify()});
-document.getElementById('nicknameAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')nicknameVerify()});
-document.getElementById('jaberName').addEventListener('keydown',e=>{if(e.key==='Enter')secondVerify()});
-document.getElementById('lastAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')lastQuestion()});
+/* الأرشيف الخاص */
+function openExtraFiles(){
+ const overlay=document.getElementById('extraOverlay');
+ if(overlay){
+  overlay.classList.add('show');
+  document.body.style.overflow='hidden';
+ }
+}
+function closeExtraFiles(){
+ const overlay=document.getElementById('extraOverlay');
+ if(overlay){
+  overlay.classList.remove('show');
+  document.body.style.overflow='';
+ }
+}
 
-/* تجهيز معرض الصور */
-renderCarousel();
+/* إغلاق الأرشيف بزر Escape */
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape')closeExtraFiles();
+});
 
+/* بدء الموقع */
+document.getElementById('progress').style.width='8.33%';
 </script>
+
 </body>
 </html>
