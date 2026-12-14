@@ -134,16 +134,25 @@ p{line-height:2;color:#eee}
  background:linear-gradient(145deg,#19122f,#0b0917);
  box-shadow:0 0 35px #8b5cf644,inset 0 0 25px #a855f711;
 }
+
+/* إطار الفيديو: مستطيل عمودي مناسب لتصوير السناب */
 .video-circle{
- width:min(72vw,300px);aspect-ratio:1;border-radius:50%;
- overflow:hidden;margin:0 auto 20px;
+ width:min(78vw,300px);
+ aspect-ratio:9 / 16;
+ border-radius:20px;
+ overflow:hidden;
+ margin:0 auto 20px;
  border:3px solid #b98aff;
  box-shadow:0 0 20px #a855f7,0 0 45px #713cff77;
  background:#05030c;
 }
 .video-circle video{
- width:100%;height:100%;display:block;
- object-fit:cover;border-radius:50%;
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:contain;
+ border-radius:16px;
+ background:#05030c;
 }
 .video-welcome-text{
  color:#e4d5ff;font-size:clamp(16px,4vw,20px);
@@ -203,7 +212,6 @@ body.transitioning .scanline{
 .song-disc{width:190px;aspect-ratio:1;border-radius:50%;margin:20px auto;background:radial-gradient(circle at center,#0b0710 0 13%,#ff91bb 14% 15%,#170b17 16% 20%,transparent 21%),repeating-radial-gradient(circle,#30202f 0 3px,#0c080f 4px 7px);border:5px solid #ff4770;box-shadow:0 0 25px #ff174d66;animation:spin 7s linear infinite}
 footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
 .toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #ff729d;border-radius:13px;background:#1a0b19;color:#ffd8e5;box-shadow:0 0 25px #ff174d44;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
-.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* البالونات الثلاثة */
 .balloon-area{
@@ -441,7 +449,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="video-circle">
    <video
     id="welcomeVideo"
-    src="5E6015DF-E2E0-49A3-B6C2-9A254BD297A1.mov"
+    src="0405DA58-5206-4295-AC27-3F406816B57D.mov"
     playsinline
     controls
     preload="metadata">
@@ -668,6 +676,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="result" id="secondMsg">ننتظر صاحب الحكاية...</div>
  </div>
 </section>
+
 <!-- الشاشة الرابعة: بطاقة هوية جابر قبل الترحيب -->
 <section class="page" id="p4">
  <h2 class="center glow">🪪 الهوية الرقمية لصاحب الحكاية</h2>
@@ -814,7 +823,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  <div class="panel center"><p class="big">ولو يلف الكرة الأرضية كلها...</p><p>ما يلاقي بنت زي حلومته.</p></div>
  <div class="center"><button class="btn" onclick="go(7)">افتح أرشيف الذكريات</button></div>
 </section>
-
 <section class="page" id="p7">
  <h2 class="center">🌀 أرشيف حلومةوجابر 🤍</h2>
  <p class="center small">... اضغط على الصورة لفتح تفاصيل الذكرى.</p>
