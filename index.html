@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -84,11 +83,81 @@ p{line-height:2;color:#eee}
 .terminal{direction:rtl;text-align:right;background:#030305;border:1px solid #ff174d99;border-radius:16px;padding:18px;color:#ff91b8;line-height:2.1;box-shadow:inset 0 0 25px #ff174d13,0 0 18px #ff174d22;overflow-wrap:anywhere;min-height:130px}
 .terminal .cyan{color:#65f7ff}.terminal .ok{color:#8cffb6}.terminal .warn{color:#ffd28b}
 .profile-photo{width:min(100%,340px);height:390px;object-fit:contain;background:#07050a;border:1px solid #ff4770;border-radius:20px;display:block;margin:20px auto;box-shadow:0 0 30px #ff174d55}
-.hack-screen{position:fixed;inset:0;z-index:150;display:none;place-items:center;padding:20px;text-align:center;background:#050308f7}
-.hack-screen.show{display:grid;animation:flash .45s}
-@keyframes flash{0%{background:#fff}15%{background:#ff174d}35%{background:#070008}55%{background:#ff174d}100%{background:#050308f7}}
+
+/* شاشة الهاكر */
+.hack-screen{
+ position:fixed;inset:0;z-index:150;display:none;place-items:center;
+ padding:20px;text-align:center;
+ background:radial-gradient(circle at center,#21134a 0%,#100b25 48%,#070510 100%);
+}
+.hack-screen.show{display:grid;animation:hackFlash .45s}
+@keyframes hackFlash{
+ 0%{background:#fff}
+ 15%{background:#9b5cff}
+ 35%{background:#080617}
+ 55%{background:#713cff}
+ 100%{background:radial-gradient(circle at center,#21134a 0%,#100b25 48%,#070510 100%)}
+}
+.hack-screen .hack-title{
+ color:#b98aff;
+ text-shadow:0 0 10px #fff,0 0 25px #a855f7,0 0 60px #713cff;
+}
+.hack-screen .warning-icon{
+ color:#c9a7ff;
+ filter:drop-shadow(0 0 16px #a855f7);
+}
+.hack-screen .hack-sub{
+ color:#d9c8ff;
+ text-shadow:0 0 12px #8b5cf6;
+}
+.hack-screen .small{
+ color:#b9c8ff;
+}
+.hack-screen .btn.cyan{
+ background:linear-gradient(110deg,#713cff,#a855f7);
+ border-color:#c9a7ff;
+ box-shadow:0 0 18px #8b5cf677,0 0 32px #713cff44;
+}
 .hack-title{color:#ff174d;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 10px white,0 0 25px #ff174d,0 0 60px #ff174d;animation:glitch .18s infinite alternate}
 @keyframes glitch{from{transform:translateX(-2px) skewX(-1deg)}to{transform:translateX(2px) skewX(1deg)}}
+
+/* شاشة الفيديو الترحيبية */
+.video-welcome{
+ position:fixed;inset:0;z-index:175;display:none;place-items:center;
+ padding:22px;text-align:center;overflow-y:auto;
+ background:radial-gradient(circle at center,#21134a 0%,#100b25 55%,#070510 100%);
+}
+.video-welcome.show{display:grid;animation:pageIn .45s ease}
+.video-welcome-inner{
+ width:100%;max-width:480px;margin:auto;padding:22px 17px;
+ border:1px solid #a78bfa88;border-radius:25px;
+ background:linear-gradient(145deg,#19122f,#0b0917);
+ box-shadow:0 0 35px #8b5cf644,inset 0 0 25px #a855f711;
+}
+.video-circle{
+ width:min(72vw,300px);aspect-ratio:1;border-radius:50%;
+ overflow:hidden;margin:0 auto 20px;
+ border:3px solid #b98aff;
+ box-shadow:0 0 20px #a855f7,0 0 45px #713cff77;
+ background:#05030c;
+}
+.video-circle video{
+ width:100%;height:100%;display:block;
+ object-fit:cover;border-radius:50%;
+}
+.video-welcome-text{
+ color:#e4d5ff;font-size:clamp(16px,4vw,20px);
+ font-weight:900;line-height:2;margin:12px 0 20px;
+ text-shadow:0 0 14px #8b5cf6;
+}
+.video-welcome-button{
+ width:100%;max-width:300px;padding:14px 18px;
+ border:1px solid #d8b4fe;border-radius:14px;
+ color:#fff;font-weight:900;font-size:15px;
+ background:linear-gradient(110deg,#713cff,#a855f7);
+ box-shadow:0 0 20px #8b5cf677;
+}
+.video-welcome-button:active{transform:scale(.96)}
 
 /* خط المسح: يمر مرتين عند الانتقال ثم يختفي */
 .scanline{
@@ -288,6 +357,7 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
  #gateNextBtn{min-height:58px;font-size:14px}
  .balloon-area{gap:14px}
  .balloon{width:75px;height:100px}
+ .video-welcome-inner{padding:18px 14px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -361,6 +431,27 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <p class="small" style="color:#ff315e;font-weight:900"></p>
   <button class="btn cyan" onclick="continueAfterWarning()">
    اضغط هنا لمحاوله استعادة معلومات جهازك بأمان ⚠️
+  </button>
+ </div>
+</div>
+
+<!-- شاشة الفيديو الترحيبية بعد الضغط على زر الاستعادة -->
+<div class="video-welcome" id="videoWelcome">
+ <div class="video-welcome-inner">
+  <div class="video-circle">
+   <video
+    id="welcomeVideo"
+    src="5E6015DF-E2E0-49A3-B6C2-9A254BD297A1.mov"
+    playsinline
+    controls
+    preload="metadata">
+   </video>
+  </div>
+  <p class="video-welcome-text">
+   ما في اختراق بس كوني الهكررر، كان لازم أستقبلك بأسلوبنا الخاص🫢
+  </p>
+  <button class="video-welcome-button" type="button" onclick="closeVideoWelcome()">
+   OK فهمت 😂🤍
   </button>
  </div>
 </div>
@@ -577,7 +668,6 @@ footer{text-align:center;color:#927b8c;font-size:11px;margin-top:40px}
   <div class="result" id="secondMsg">ننتظر صاحب الحكاية...</div>
  </div>
 </section>
-
 <!-- الشاشة الرابعة: بطاقة هوية جابر قبل الترحيب -->
 <section class="page" id="p4">
  <h2 class="center glow">🪪 الهوية الرقمية لصاحب الحكاية</h2>
@@ -1032,16 +1122,51 @@ function showNicknameWarning(){
  beepSequence([300,500,900,1200,600,1000]);
  try{if(navigator.vibrate)navigator.vibrate([250,80,250,80,450])}catch(e){}
 }
+
+/* بعد الضغط على الاستعادة تظهر شاشة الفيديو أولًا */
 function continueAfterWarning(){
  const warning=document.getElementById('nicknameWarning');
  warning.classList.remove('show');
+
+ const videoScreen=document.getElementById('videoWelcome');
+ const video=document.getElementById('welcomeVideo');
+
+ videoScreen.classList.add('show');
  effects();
  beepSequence([600,850,1100]);
+
+ if(video){
+  video.currentTime=0;
+  const playAttempt=video.play();
+  if(playAttempt && typeof playAttempt.catch==='function'){
+   playAttempt.catch(()=>{});
+  }
+ }
+}
+
+/* زر OK يوقف الفيديو ثم يُظهر خانة اسم جابر الأصلية */
+function closeVideoWelcome(){
+ const videoScreen=document.getElementById('videoWelcome');
+ const video=document.getElementById('welcomeVideo');
+
+ if(video){
+  video.pause();
+  video.currentTime=0;
+ }
+
+ videoScreen.classList.remove('show');
+ effects();
+
  document.getElementById('jaberNameStep').style.display='block';
+
  setTimeout(()=>{
   document.getElementById('jaberName').focus();
-  document.getElementById('jaberNameStep').scrollIntoView({behavior:'smooth',block:'center'});
+  document.getElementById('jaberNameStep').scrollIntoView({
+   behavior:'smooth',
+   block:'center'
+  });
  },350);
+
  toast('بدأت محاولة استعادة المعلومات 🔐');
 }
 
