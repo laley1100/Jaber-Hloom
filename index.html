@@ -44,10 +44,11 @@ main{position:relative;z-index:1;max-width:950px;margin:auto;padding:18px 15px 6
 .brand{color:#c9a7ff;font-weight:900;font-size:14px;text-shadow:0 0 7px #8b5cf6}
 .live{border:1px solid #a78bfa77;color:#d9c8ff;background:#8b5cf613;border-radius:30px;padding:6px 11px;font-size:10px;white-space:nowrap}
 .live i{display:inline-block;width:7px;height:7px;background:#a855f7;border-radius:50%;box-shadow:0 0 7px #a855f7;margin-left:5px;animation:blink 1s infinite}
-.archive-live{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.archive-live span{font-size:10px;font-weight:900;letter-spacing:.7px}
-.archive-live small{font-size:9px;color:#bffaff;margin-right:5px;font-weight:800}
-.archive-live:active{transform:scale(.96)}
+.hot-archive{position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid #65f7ff99;border-radius:9px;padding:8px 12px;background:linear-gradient(120deg,#07151b,#102a32);color:#d9fdff;font-size:10px;font-weight:900;letter-spacing:1.3px;white-space:nowrap;box-shadow:0 0 12px #65f7ff25,inset 0 0 10px #65f7ff0d;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);cursor:pointer;animation:hotArchivePulse 2.8s infinite}
+.hot-archive span{color:#ff416c;text-shadow:0 0 8px #ff416c;font-size:13px}
+.hot-archive small{display:block;font-family:Cairo,sans-serif;font-size:9px;letter-spacing:0;color:#bffaff;margin-right:2px;font-weight:800}
+.hot-archive:active{transform:scale(.96)}
+@keyframes hotArchivePulse{0%,100%{box-shadow:0 0 8px #65f7ff22}50%{box-shadow:0 0 16px #65f7ff55,0 0 22px #ff416c18}}
 @keyframes blink{50%{opacity:.25}}
 .progress{height:4px;background:#2b2040;border-radius:20px;overflow:hidden;margin-bottom:25px}
 .progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,#713cff,#b98aff,#65f7ff);box-shadow:0 0 8px #8b5cf6;transition:width .5s}
@@ -92,21 +93,21 @@ p{line-height:2;color:#eee}
 .hack-screen{
  position:fixed;inset:0;z-index:150;display:none;place-items:center;
  padding:20px;text-align:center;
- background:radial-gradient(circle at center,#21134a 0%,#100b25 48%,#070510 100%);
+ background:radial-gradient(circle at center,#3b0712 0%,#17060b 48%,#050306 100%);
 }
 .hack-screen.show{display:grid;animation:hackFlash .45s}
 @keyframes hackFlash{
  0%{background:#fff}
- 15%{background:#9b5cff}
- 35%{background:#080617}
- 55%{background:#713cff}
- 100%{background:radial-gradient(circle at center,#21134a 0%,#100b25 48%,#070510 100%)}
+ 15%{background:#ff315e}
+ 35%{background:#080307}
+ 55%{background:#8f102c}
+ 100%{background:radial-gradient(circle at center,#3b0712 0%,#17060b 48%,#050306 100%)}
 }
-.hack-screen .hack-title{color:#b98aff;text-shadow:0 0 5px #a855f7,0 0 12px #713cff}
-.hack-screen .warning-icon{color:#c9a7ff;filter:drop-shadow(0 0 8px #a855f7)}
-.hack-screen .hack-sub{color:#d9c8ff;text-shadow:0 0 5px #8b5cf6}
-.hack-screen .small{color:#b9c8ff}
-.hack-screen .btn.cyan{background:linear-gradient(110deg,#713cff,#a855f7);border-color:#c9a7ff;box-shadow:0 0 12px #8b5cf655}
+.hack-screen .hack-title{color:#ff416c;text-shadow:0 0 5px #ff1744,0 0 14px #a00028}
+.hack-screen .warning-icon{color:#ff416c;filter:drop-shadow(0 0 8px #ff1744)}
+.hack-screen .hack-sub{color:#ffd6df;text-shadow:0 0 5px #ff1744}
+.hack-screen .small{color:#ffb8c8}
+.hack-screen .btn.cyan{background:linear-gradient(110deg,#9b1232,#4d0718);border-color:#ff416c;box-shadow:0 0 12px #ff174455}
 .hack-title{color:#b98aff;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 5px #8b5cf6,0 0 14px #713cff;animation:glitch .18s infinite alternate}
 @keyframes glitch{from{transform:translateX(-2px) skewX(-1deg)}to{transform:translateX(2px) skewX(1deg)}}
 
@@ -124,7 +125,7 @@ p{line-height:2;color:#eee}
  box-shadow:0 0 22px #8b5cf622,inset 0 0 18px #a855f70b;
 }
 
-/* إطار الفيديو الملكي: تاج وزخارف خارجية دون تغطية الصورة */
+/* إطار فيديو هكر مبتكر: أصغر، بزوايا HUD، ومن دون تغطية الوجه أو السماعات */
 .video-circle{
  position:relative;
  width:min(76vw,286px);
@@ -282,7 +283,9 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 .intro-hack.show{display:grid}
 .intro-hack .terminal{max-width:570px;margin:20px auto}
 .intro-hack .hack-title{font-size:clamp(32px,9vw,58px)}
-.extra-launcher{position:fixed;z-index:30;left:12px;bottom:14px;border:1px solid #65f7ff;border-radius:30px;padding:11px 16px;background:linear-gradient(110deg,#07151b,#102a32);color:#d9fdff;font-weight:900;font-size:12px;box-shadow:0 0 12px #65f7ff44;cursor:pointer;animation:archivePulse 2.8s infinite;touch-action:manipulation}
+.archive-entry-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:9px;margin:30px auto 24px;padding:18px 10px 8px;border-top:1px solid #65f7ff30;position:relative;clear:both}
+.extra-launcher{position:relative;z-index:2;left:auto;bottom:auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #65f7ff;border-radius:30px;padding:12px 22px;background:linear-gradient(110deg,#07151b,#102a32);color:#d9fdff;font-weight:900;font-size:13px;box-shadow:0 0 12px #65f7ff44;cursor:pointer;animation:archivePulse 2.8s infinite;touch-action:manipulation}
+.archive-entry-wrap .small{margin:0;font-size:11px;color:#b9adcc;text-align:center}
 @keyframes archivePulse{0%,100%{box-shadow:0 0 10px #65f7ff33}50%{box-shadow:0 0 18px #65f7ff77}}
 .extra-overlay{display:none;position:fixed;inset:0;z-index:100;background:#050308f5;overflow-y:auto;padding:22px 13px 40px}
 .extra-overlay.show{display:block;animation:pageIn .35s}
@@ -360,8 +363,8 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  #gateNextBtn{min-height:58px;font-size:14px}
  .balloon-area{gap:14px}
  .balloon{width:75px;height:100px}
- .video-welcome-inner{padding:18px 14px}
- .video-circle{width:min(76vw,286px);height:min(51dvh,420px)}
+ .video-welcome-inner{padding:15px 12px}
+ .video-circle{width:min(76vw,286px);height:min(51dvh,420px);max-height:calc(100dvh - 210px);aspect-ratio:9 / 16;margin:27px auto 14px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -392,7 +395,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
     وقد تظهر بعض المعلومات تدريجيًا بعد إتمام مراحل التحقق.
     <br>تابع بحذر 
    </p>
-   <button class="btn" id="gateNextBtn" type="button" onclick="showJaberGate()">قرأت التنبيه موافق    ←</button>
+   <button class="btn" id="gateNextBtn" type="button">قرأت التنبيه موافق    ←</button>
   </div>
 
   <div class="gate-step" id="gatePermission">
@@ -425,13 +428,13 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 
 <div class="hack-screen" id="nicknameWarning">
  <div>
-  <div class="hack-title">تم اختراق جهازك!</div>
+  <div class="hack-title">SECURITY BREACH</div>
   <div class="warning-icon">⚠️</div>
   <p class="hack-sub" style="font-weight:900;line-height:2">
-   تحذير! تم تهكير جوالك والوصول لبياناتك بنجاح
+   تنبيه أمني: تم رصد دخول غير مصرح به إلى النظام
   </p>
-  <p class="small">تم الوصول الى معلوماتك ...</p>
-  <p class="small">النظام ينتظر تدخلك لاستعادة المعلومات!</p>
+  <p class="small">تم تفعيل بروتوكول الاستجابة الأمنية</p>
+  <p class="small">النظام بانتظار تأكيدك لمتابعة الاستعادة الآمنة</p>
   <p class="small" style="color:#ff315e;font-weight:900"></p>
   <button class="btn cyan" onclick="continueAfterWarning()">
    اضغط هنا لمحاوله استعادة معلومات جهازك بأمان ⚠️
@@ -472,7 +475,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 </div>
 
 <div class="toast" id="toast"></div>
-<button class="extra-launcher" onclick="openExtraFiles()" aria-label="فتح الأرشيف والمساحات الخاصة">🔐 افتح الأرشيف الخاص ✦</button>
+
 
 <!-- اسرار اضافيه خاصه -->
 <div class="extra-overlay" id="extraOverlay">
@@ -609,7 +612,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 <main>
 <header class="topbar">
  <div class="brand">حلومه ومسعف قلبها جابر </div>
- <button class="live archive-live" type="button" onclick="openExtraFiles()" aria-label="HOT ARCHIVE اضغط هنا لفتح الأرشيف"><i></i><span>HOT ARCHIVE</span><small>اضغط هنا</small></button>
+ <button class="hot-archive" type="button" onclick="openExtraFiles()" aria-label="اضغط هنا لفتح الأرشيف الخاص HOT ARCHIVE">🔥 HOT ARCHIVE <span>✦</span><small>اضغط هنا</small></button>
 </header>
 <div class="progress"><span id="progress"></span></div>
 
@@ -707,7 +710,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  </div>
  <div class="center">
   <button class="btn" id="identityNextBtn" onclick="go(5)" style="display:none">
-   تم التحقق من معلومات المسعف 🤍
+   اضغط هنا للمتابعة بعد التحقق 🤍
   </button>
   <p class="small" id="identityWaitText">انتظر اكتمال التحقق من الهوية...</p>
  </div>
@@ -806,6 +809,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   <span class="cyan">&gt; مستوى التأثر بحلومة: مرتفع جدًا</span>
  </div>
  <button class="btn" onclick="go(6)">اكتشف عالم حلومة</button>
+
 </section>
 
 <section class="page" id="p6">
@@ -967,6 +971,8 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  </div>
  <button class="btn" onclick="go(7)">ارجع للأرشيف الكيوت 📸</button>
  <button class="btn secondary" onclick="go(1)">ارجع لبوابة الدخول 🔐</button>
+
+
 </section>
 
 <footer>   مسعف قلبي 🤍حلومه</footer>
@@ -1060,76 +1066,159 @@ document.addEventListener('click',event=>{
  buttonClickSound();
 },true);
 
-/* إنذار إلكتروني للتهكير مع اهتزاز متزامن *//* إنذار تهكير إلكتروني مستقبلي */
+/* إنذار طوارئ بنمط EAS: نغمتان متزامنتان 853Hz و960Hz */
 let hackAlarmTimer = null;
 let hackVibrationTimer = null;
 let hackAlarmActive = false;
 
-function playHackAlarmPulse(){
- const ctx = getAudioContext();
- if(!ctx) return;
-
- const now = ctx.currentTime;
-
- /* نغمات رقمية متدرجة */
- const notes = [
-  {f:660, t:0,    d:.12},
-  {f:880, t:.16,  d:.12},
-  {f:1175,t:.32,  d:.16},
-  {f:880, t:.58,  d:.12},
-  {f:1320,t:.74,  d:.20}
- ];
-
- notes.forEach(note=>{
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const filter = ctx.createBiquadFilter();
-
-  const start = now + note.t;
-  const end = start + note.d;
-
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(note.f,start);
-  osc.frequency.exponentialRampToValueAtTime(
-   note.f * 1.04,
-   end
-  );
-
-  filter.type = 'lowpass';
-  filter.frequency.value = 2200;
-
+/* صوت تنبيه النظام عند بدء الفحص: نقرات رادار قصيرة ومتدرجة */
+function playSystemBootSound(){
+ const ctx=getAudioContext();
+ if(!ctx)return;
+ const now=ctx.currentTime;
+ const pattern=[520,740,980,1240];
+ pattern.forEach((hz,index)=>{
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  const start=now+index*.16;
+  osc.type='sine';
+  osc.frequency.setValueAtTime(hz,start);
+  osc.frequency.exponentialRampToValueAtTime(hz*1.08,start+.07);
   gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(.065,start+.025);
-  gain.gain.setValueAtTime(.045,end-.035);
-  gain.gain.exponentialRampToValueAtTime(.0001,end);
+  gain.gain.exponentialRampToValueAtTime(.045,start+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.12);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(start);osc.stop(start+.13);
+ });
+}
 
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
+/* صوت اختراق رقمي: نبضات بيانات مع هبوط ترددي */
+function playBreachSequence(){
+ const ctx=getAudioContext();
+ if(!ctx)return;
+ const now=ctx.currentTime;
+ [0,.19,.38,.57].forEach((offset,index)=>{
+  const osc=ctx.createOscillator();
+  const filter=ctx.createBiquadFilter();
+  const gain=ctx.createGain();
+  const start=now+offset;
+  osc.type='sawtooth';
+  osc.frequency.setValueAtTime(690-index*85,start);
+  osc.frequency.exponentialRampToValueAtTime(155,start+.17);
+  filter.type='lowpass';
+  filter.frequency.setValueAtTime(1900,start);
+  filter.frequency.exponentialRampToValueAtTime(420,start+.17);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.052,start+.014);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
+  osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+  osc.start(start);osc.stop(start+.2);
+ });
+ // A short modem-like descending carrier after the data bursts.
+ const carrier=ctx.createOscillator();
+ const carrierGain=ctx.createGain();
+ const carrierFilter=ctx.createBiquadFilter();
+ const carrierStart=now+.86;
+ carrier.type='triangle';
+ carrier.frequency.setValueAtTime(1180,carrierStart);
+ carrier.frequency.exponentialRampToValueAtTime(260,carrierStart+.72);
+ carrierFilter.type='bandpass';carrierFilter.frequency.value=900;carrierFilter.Q.value=1.4;
+ carrierGain.gain.setValueAtTime(.0001,carrierStart);
+ carrierGain.gain.linearRampToValueAtTime(.035,carrierStart+.08);
+ carrierGain.gain.exponentialRampToValueAtTime(.0001,carrierStart+.78);
+ carrier.connect(carrierFilter);carrierFilter.connect(carrierGain);carrierGain.connect(ctx.destination);
+ carrier.start(carrierStart);carrier.stop(carrierStart+.8);
+}
 
-  osc.start(start);
-  osc.stop(end+.02);
+/* إنذار EAS ثنائي النغمة لمرحلة التحذير فقط */
+function playHackAlarmPulse(){
+ const ctx=getAudioContext();
+ if(!ctx)return;
+ const now=ctx.currentTime;
+ const duration=1.65;
+ [853,960].forEach((frequency,index)=>{
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(frequency,now);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.setValueAtTime(.0001,now+.035);
+  gain.gain.linearRampToValueAtTime(index===0?.082:.076,now+.09);
+  gain.gain.setValueAtTime(index===0?.082:.076,now+duration-.1);
+  gain.gain.linearRampToValueAtTime(.0001,now+duration);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(now);osc.stop(now+duration+.02);
+ });
+}
+
+/* إشعار الاستعادة: ثلاث نغمات نظيفة وصاعدة، مختلف عن الإنذارات */
+function playRecoveryNotification(){
+ const ctx=getAudioContext();
+ if(!ctx)return;
+ const now=ctx.currentTime;
+ [784,1046,1318].forEach((hz,index)=>{
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  const start=now+index*.13;
+  osc.type='sine';
+  osc.frequency.setValueAtTime(hz,start);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.052,start+.015);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.23);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(start);osc.stop(start+.24);
  });
 }
 
 function startHackAlarm(){
  stopHackAlarm();
- hackAlarmActive = true;
-
+ hackAlarmActive=true;
  playHackAlarmPulse();
-
- hackAlarmTimer = setInterval(()=>{
-  if(hackAlarmActive) playHackAlarmPulse();
- },1500);
-
+ hackAlarmTimer=setInterval(()=>{
+  if(hackAlarmActive)playHackAlarmPulse();
+ },2250);
  try{
   if(navigator.vibrate){
-   navigator.vibrate([100,90,100,250]);
-   hackVibrationTimer = setInterval(()=>{
-    if(hackAlarmActive){
-     navigator.vibrate([100,90,100,250]);
-    }
-   },1800);
+   navigator.vibrate([650,220,650,420]);
+   hackVibrationTimer=setInterval(()=>{
+    if(hackAlarmActive)navigator.vibrate([650,220,650,420]);
+   },2250);
+  }
+ }catch(e){}
+}
+
+/* إنذار اختراق منفصل: صفارة متصاعدة/هابطة بدل تكرار نغمة EAS */
+function startBreachAlarm(){
+ stopHackAlarm();
+ hackAlarmActive=true;
+ const playBreachSiren=()=>{
+  const ctx=getAudioContext();
+  if(!ctx)return;
+  const now=ctx.currentTime;
+  [0,.48].forEach((offset,index)=>{
+   const osc=ctx.createOscillator();
+   const filter=ctx.createBiquadFilter();
+   const gain=ctx.createGain();
+   const start=now+offset;
+   osc.type='sawtooth';
+   osc.frequency.setValueAtTime(index===0?430:610,start);
+   osc.frequency.linearRampToValueAtTime(index===0?890:1040,start+.24);
+   osc.frequency.linearRampToValueAtTime(index===0?390:520,start+.55);
+   filter.type='lowpass';filter.frequency.value=1450;
+   gain.gain.setValueAtTime(.0001,start);
+   gain.gain.linearRampToValueAtTime(.038,start+.035);
+   gain.gain.setValueAtTime(.038,start+.48);
+   gain.gain.linearRampToValueAtTime(.0001,start+.62);
+   osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+   osc.start(start);osc.stop(start+.64);
+  });
+ };
+ playBreachSiren();
+ hackAlarmTimer=setInterval(()=>{if(hackAlarmActive)playBreachSiren()},1750);
+ try{
+  if(navigator.vibrate){
+   navigator.vibrate([180,90,420,90,180]);
+   hackVibrationTimer=setInterval(()=>{if(hackAlarmActive)navigator.vibrate([180,90,420,90,180])},1750);
   }
  }catch(e){}
 }
@@ -1152,77 +1241,6 @@ function stopHackAlarm(){
  }catch(e){}
 }
 
-
-/* أصوات مراحل منفصلة: تشغيل النظام، نقل البيانات، إنذار الاختراق، وإشعار الاستعادة.
-   هذه مؤثرات مولّدة داخل المتصفح وليست تسجيلات MP3 خارجية. */
-function playSystemBootSound(){
- const ctx=getAudioContext();if(!ctx)return;
- const now=ctx.currentTime;
- [520,740,980,1240].forEach((hz,index)=>{
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  const start=now+index*.16;
-  osc.type='sine';osc.frequency.setValueAtTime(hz,start);
-  osc.frequency.exponentialRampToValueAtTime(hz*1.08,start+.07);
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(.045,start+.012);
-  gain.gain.exponentialRampToValueAtTime(.0001,start+.12);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.13);
- });
-}
-function playBreachSequence(){
- const ctx=getAudioContext();if(!ctx)return;
- const now=ctx.currentTime;
- [0,.19,.38,.57].forEach((offset,index)=>{
-  const osc=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
-  const start=now+offset;
-  osc.type='sawtooth';osc.frequency.setValueAtTime(690-index*85,start);
-  osc.frequency.exponentialRampToValueAtTime(155,start+.17);
-  filter.type='lowpass';filter.frequency.setValueAtTime(1900,start);
-  filter.frequency.exponentialRampToValueAtTime(420,start+.17);
-  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.052,start+.014);
-  gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
-  osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.2);
- });
- const carrier=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
- const start=now+.86;carrier.type='triangle';carrier.frequency.setValueAtTime(1180,start);
- carrier.frequency.exponentialRampToValueAtTime(260,start+.72);
- filter.type='bandpass';filter.frequency.value=900;filter.Q.value=1.4;
- gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(.035,start+.08);
- gain.gain.exponentialRampToValueAtTime(.0001,start+.78);
- carrier.connect(filter);filter.connect(gain);gain.connect(ctx.destination);carrier.start(start);carrier.stop(start+.8);
-}
-function playRecoveryNotification(){
- const ctx=getAudioContext();if(!ctx)return;
- const now=ctx.currentTime;
- [784,1046,1318].forEach((hz,index)=>{
-  const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+index*.13;
-  osc.type='sine';osc.frequency.setValueAtTime(hz,start);
-  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.052,start+.015);
-  gain.gain.exponentialRampToValueAtTime(.0001,start+.23);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.24);
- });
-}
-function startBreachAlarm(){
- stopHackAlarm();hackAlarmActive=true;
- const siren=()=>{
-  const ctx=getAudioContext();if(!ctx)return;
-  const now=ctx.currentTime;
-  [0,.48].forEach((offset,index)=>{
-   const osc=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
-   const start=now+offset;
-   osc.type='sawtooth';osc.frequency.setValueAtTime(index===0?430:610,start);
-   osc.frequency.linearRampToValueAtTime(index===0?890:1040,start+.24);
-   osc.frequency.linearRampToValueAtTime(index===0?390:520,start+.55);
-   filter.type='lowpass';filter.frequency.value=1450;
-   gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(.038,start+.035);
-   gain.gain.setValueAtTime(.038,start+.48);gain.gain.linearRampToValueAtTime(.0001,start+.62);
-   osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.64);
-  });
- };
- siren();hackAlarmTimer=setInterval(()=>{if(hackAlarmActive)siren()},1750);
- try{if(navigator.vibrate){navigator.vibrate([180,90,420,90,180]);hackVibrationTimer=setInterval(()=>{if(hackAlarmActive)navigator.vibrate([180,90,420,90,180])},1750)}}catch(e){}
-}
-
 /* نقرات لوحة المفاتيح */
 function keyboardClick(){
  const ctx=getAudioContext();
@@ -1231,12 +1249,12 @@ function keyboardClick(){
  const gain=ctx.createGain();
  const now=ctx.currentTime;
  osc.type='square';
- osc.frequency.setValueAtTime(850+Math.random()*250,now);
+ osc.frequency.setValueAtTime(1050+Math.random()*420,now);
  gain.gain.setValueAtTime(.0001,now);
- gain.gain.exponentialRampToValueAtTime(.035,now+.004);
- gain.gain.exponentialRampToValueAtTime(.0001,now+.035);
+ gain.gain.exponentialRampToValueAtTime(.022,now+.003);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+.026);
  osc.connect(gain);gain.connect(ctx.destination);
- osc.start(now);osc.stop(now+.04);
+ osc.start(now);osc.stop(now+.03);
 }
 function effects(){
  beepSequence();
@@ -1250,14 +1268,23 @@ function showJaberGate(){
  if(!welcome||!permission)return;
  welcome.classList.remove('active');
  permission.classList.add('active');
- const screen=document.getElementById('warningScreen');
- const box=document.querySelector('.warning-box');
- if(screen)screen.scrollTop=0;
- if(box)box.scrollTop=0;
- try{effects()}catch(e){}
+ effects();
 }
 
-/* زر أول شاشة: تشغيل مباشر من الزر لتفادي تعطل ربط الأحداث */
+/* ربط مباشر لزر أول شاشة */
+const firstGateButton=document.getElementById('gateNextBtn');
+if(firstGateButton){
+ firstGateButton.addEventListener('click',function(){
+  const welcome=document.getElementById('gateWelcome');
+  const permission=document.getElementById('gatePermission');
+  if(!welcome||!permission)return;
+  welcome.classList.remove('active');
+  permission.classList.add('active');
+  document.getElementById('warningScreen').scrollTop=0;
+  document.querySelector('.warning-box').scrollTop=0;
+  effects();
+ });
+}
 
 function showSweetheartCheck(){
  document.getElementById('gatePermission').classList.remove('active');
@@ -1306,7 +1333,7 @@ function nicknameVerify(){
  const msg=document.getElementById('nicknameMsg');
  const accepted=['يا مسعف قلبي','حبيبي الحلو'];
  if(!val){msg.textContent='اكتب اللقب يا جابر 😂';field.focus();effects();return}
- if(!accepted.includes(val)){msg.textContent='غلط يا بيبي نو فكر شويا اممم ياترا اي جابر انتا الصاحي او ابو عصير بغششك شوي كالعاده اممم اكتب يا مسعف قلبي او حبيبي الحلو كذا حلوه تدلعك🫢';field.focus();effects();return}
+ if(!accepted.includes(val)){msg.textContent='غلط يا بيبي نو فكر شويا اممم ياترا اي جابر انتا الصاحي او ابو عصير بغششك شوي كالعاده اممم اكتب يا مسعف قلبي او حبيبي الحلو كذا حلومه تدلعك🫢';field.focus();effects();return}
  msg.textContent='تم قبول اللقب السري 🤍';
  effects();showNicknameWarning();
 }
@@ -1430,7 +1457,17 @@ function closeVideoWelcome(){
 
 /* المساحات الإضافية */
 function openExtraFiles(){
+ const identityPage=document.getElementById('p4');
+ const welcomePage=document.getElementById('p5');
+ if(!identityCompleted || !welcomePage || !welcomePage.classList.contains('active')){
+  toast('الأرشيف الخاص ينتظرك بعد اكتمال هوية جابر وظهور التفاصيل 🤍');
+  return;
+ }
  const overlay=document.getElementById('extraOverlay');
+ if(!overlay){
+  toast('الأرشيف غير جاهز، حدّث الصفحة وحاول مرة ثانية 🤍');
+  return;
+ }
  overlay.classList.add('show');
  overlay.scrollTop=0;
  effects();
@@ -1456,6 +1493,8 @@ function toggleIntro(id){
  const el=document.getElementById(id);
  el.classList.toggle('open');
  effects();
+ if(id==='introStep6' && el.classList.contains('open')){
+ }
  if(el.classList.contains('open')){
   setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
  }
@@ -1620,6 +1659,10 @@ function go(n){
 
  if(n===4)startJaberIdentity();
  if(n===7)renderCarousel();
+ if(n===12){
+  const archiveEntry=document.getElementById('archiveEntry');
+  if(archiveEntry)archiveEntry.style.display='flex';
+ }
 
  effects();
 }
