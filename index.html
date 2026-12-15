@@ -1146,21 +1146,6 @@ function stopHackAlarm(){
  try{
   if(navigator.vibrate) navigator.vibrate(0);
  }catch(e){}
-};
-
- if(hackAlarmTimer){
-  clearInterval(hackAlarmTimer);
-  hackAlarmTimer=null;
- }
-
- if(hackVibrationTimer){
-  clearInterval(hackVibrationTimer);
-  hackVibrationTimer=null;
- }
-
- try{
-  if(navigator.vibrate)navigator.vibrate(0);
- }catch(e){}
 }
 
 /* نقرات لوحة المفاتيح */
