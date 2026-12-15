@@ -153,24 +153,26 @@ p{line-height:2;color:#eee}
  box-shadow:0 0 22px #37bfff22,inset 0 0 18px #37bfff0b;
 }
 
-/* إطار الحماية الملكي — الاختيار رقم 4 (التاج أسفل اليسار من لوحة الاختيارات) */
+/* إطار الحماية الملكي — عمودي ليناسب فيديو الجوال، مع طبقات HUD هكر متحركة */
 .video-circle{
  position:relative;
- width:min(94vw,440px);
- aspect-ratio:1.58 / 1;
+ width:min(78vw,330px,calc(58dvh * 9 / 16));
+ aspect-ratio:9 / 16;
  height:auto;
- min-height:245px;
+ min-height:0;
  margin:20px auto 18px;
  padding:0;
  overflow:visible;
  isolation:isolate;
  border:2px solid transparent;
- border-radius:16px;
+ border-radius:22px;
  background:
   linear-gradient(#080510,#080510) padding-box,
-  linear-gradient(125deg,#ff4da6 0%,#ff8fc9 30%,#65f7ff 62%,#ff4da6 100%) border-box;
- box-shadow:0 0 13px #ff4da655,0 0 23px #ff8fc944,inset 0 0 20px #ff4da612;
+  linear-gradient(145deg,#ff4da6 0%,#ff8fc9 22%,#37bfff 52%,#65f7ff 72%,#ff4da6 100%) border-box;
+ box-shadow:0 0 13px #ff4da655,0 0 23px #37bfff44,0 0 38px #ff8fc922,inset 0 0 20px #37bfff12;
+ animation:royalFramePulse 3.8s ease-in-out infinite;
 }
+@keyframes royalFramePulse{0%,100%{box-shadow:0 0 13px #ff4da655,0 0 23px #37bfff33,inset 0 0 20px #37bfff12}50%{box-shadow:0 0 18px #ff4da688,0 0 34px #37bfff77,inset 0 0 26px #37bfff20}}
 .video-circle:before{
  content:"♛";
  position:absolute;
@@ -197,9 +199,9 @@ p{line-height:2;color:#eee}
 .video-circle video{
  position:absolute;
  z-index:1;
- inset:7% 7% 7% 7%;
- width:86%;
- height:86%;
+ inset:4% 4% 4% 4%;
+ width:92%;
+ height:92%;
  display:block;
  object-fit:contain;
  border:1px solid #ff8fc955;
@@ -239,6 +241,20 @@ p{line-height:2;color:#eee}
  background:#ff8fc9;filter:drop-shadow(0 0 5px #ff4da6);
  clip-path:polygon(0 54%,18% 54%,25% 30%,32% 82%,42% 5%,51% 70%,60% 54%,100% 54%,100% 61%,63% 61%,51% 100%,42% 24%,33% 100%,25% 51%,21% 61%,0 61%);
 }
+/* زوايا تقنية، مسح ضوئي وخطوط بيانات حول الفيديو */
+.video-circle .video-hud{background:repeating-linear-gradient(0deg,transparent 0 7px,#37bfff0a 8px 9px)}
+.video-circle .video-hud:after{animation:videoPulse 1.8s steps(2,end) infinite}
+.video-circle:after{border-style:dashed;animation:videoBorderSpin 18s linear infinite}
+.video-circle:before{z-index:8;left:-17px;top:-28px;filter:drop-shadow(0 0 8px #ff4da6)}
+.video-circle:before{content:"♛"}
+.video-circle .video-hud:before{top:0;bottom:0;left:5%;right:auto;width:2px;height:auto;background:linear-gradient(180deg,transparent,#37bfff,#ff8fc9,transparent);animation:videoScanVertical 3.6s linear infinite}
+.video-circle .safe-place-label{z-index:9;bottom:5%;left:6%;padding:4px 7px;border:1px solid #ff8fc966;border-radius:6px;background:#080510bb}
+.video-circle .video-lock{z-index:9;right:5%;top:4%;padding:3px 7px;border:1px solid #37bfff88;border-radius:6px;background:#06111dcc;color:#75dcff;font-size:10px;font-family:monospace;letter-spacing:1px}
+.video-circle .video-lock:before{content:"LIVE • SECURE"}
+.video-circle .video-lock:after{content:""}
+@keyframes videoPulse{50%{opacity:.35}}
+@keyframes videoBorderSpin{to{filter:hue-rotate(360deg)}}
+@keyframes videoScanVertical{0%{transform:translateY(-110%);opacity:0}15%,85%{opacity:.9}100%{transform:translateY(110%);opacity:0}}
 @keyframes videoScan{0%{transform:translateX(-12%);opacity:0}12%{opacity:.9}88%{opacity:.9}100%{transform:translateX(12%);opacity:0}}
 .video-welcome-text{
  color:#e4d5ff;font-size:clamp(16px,4vw,20px);
@@ -434,7 +450,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  .balloon-area{gap:14px}
  .balloon{width:75px;height:100px}
  .video-welcome-inner{padding:15px 12px}
- .video-circle{width:min(94vw,440px);height:auto;min-height:220px;max-height:none;aspect-ratio:1.58 / 1;margin:18px auto 14px}
+ .video-circle{width:min(82vw,320px,calc(55dvh * 9 / 16));height:auto;min-height:0;max-height:none;aspect-ratio:9 / 16;margin:18px auto 14px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -1275,56 +1291,48 @@ function startBreachAlarm(){
   const ctx=getAudioContext();
   if(!ctx)return;
   const now=ctx.currentTime;
-  // Two alternating alarm sweeps with a gritty filtered noise burst underneath.
-  [0,.72].forEach((offset,index)=>{
-   const osc=ctx.createOscillator();
-   const sub=ctx.createOscillator();
-   const filter=ctx.createBiquadFilter();
-   const gain=ctx.createGain();
-   const subGain=ctx.createGain();
-   const start=now+offset;
-   osc.type='sawtooth';
-   osc.frequency.setValueAtTime(index===0?520:690,start);
-   osc.frequency.exponentialRampToValueAtTime(index===0?1180:980,start+.28);
-   osc.frequency.exponentialRampToValueAtTime(index===0?470:560,start+.68);
-   sub.type='square';
-   sub.frequency.setValueAtTime(index===0?260:345,start);
-   sub.frequency.exponentialRampToValueAtTime(index===0?590:490,start+.28);
-   sub.frequency.exponentialRampToValueAtTime(index===0?235:280,start+.68);
-   filter.type='bandpass';filter.frequency.value=1250;filter.Q.value=.8;
-   gain.gain.setValueAtTime(.0001,start);
-   gain.gain.linearRampToValueAtTime(.052,start+.035);
-   gain.gain.setValueAtTime(.052,start+.48);
-   gain.gain.exponentialRampToValueAtTime(.0001,start+.76);
-   subGain.gain.setValueAtTime(.0001,start);
-   subGain.gain.linearRampToValueAtTime(.018,start+.05);
-   subGain.gain.exponentialRampToValueAtTime(.0001,start+.7);
-   osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
-   sub.connect(subGain);subGain.connect(ctx.destination);
-   osc.start(start);osc.stop(start+.78);
-   sub.start(start);sub.stop(start+.72);
+  // إنذار اختراق سينمائي: نبضة باس، صفارة حادة متقطعة، وومضات تشويش رقمية.
+  const master=ctx.createGain();
+  const compressor=ctx.createDynamicsCompressor();
+  master.gain.setValueAtTime(.72,now);
+  compressor.threshold.setValueAtTime(-22,now);
+  compressor.knee.setValueAtTime(18,now);
+  compressor.ratio.setValueAtTime(5,now);
+  master.connect(compressor);compressor.connect(ctx.destination);
+  // ضربة منخفضة قصيرة تعطي إحساس تشغيل نظام أمني ثقيل.
+  const bass=ctx.createOscillator(), bassGain=ctx.createGain();
+  bass.type='sine';bass.frequency.setValueAtTime(118,now);
+  bass.frequency.exponentialRampToValueAtTime(42,now+.42);
+  bassGain.gain.setValueAtTime(.0001,now);
+  bassGain.gain.linearRampToValueAtTime(.24,now+.018);
+  bassGain.gain.exponentialRampToValueAtTime(.0001,now+.48);
+  bass.connect(bassGain);bassGain.connect(master);bass.start(now);bass.stop(now+.5);
+  // صفارتان قصيرتان بترددين متناوبين، وليستا نغمة موسيقية.
+  [0,.34,.86].forEach((offset,i)=>{
+   const t=now+offset, osc=ctx.createOscillator(), gain=ctx.createGain(), filter=ctx.createBiquadFilter();
+   osc.type=i===1?'square':'sawtooth';
+   osc.frequency.setValueAtTime(i===1?980:680,t);
+   osc.frequency.exponentialRampToValueAtTime(i===1?430:1420,t+.19);
+   filter.type='lowpass';filter.frequency.setValueAtTime(2600,t);filter.frequency.exponentialRampToValueAtTime(1250,t+.24);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(i===1?.055:.075,t+.018);
+   gain.gain.setValueAtTime(i===1?.055:.075,t+.13);gain.gain.exponentialRampToValueAtTime(.0001,t+.27);
+   osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+.29);
   });
-  // Short static-like burst adds a radio/security-console texture.
-  const length=Math.floor(ctx.sampleRate*.16);
-  const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
-  const data=buffer.getChannelData(0);
-  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
-  const noise=ctx.createBufferSource();
-  const noiseFilter=ctx.createBiquadFilter();
-  const noiseGain=ctx.createGain();
-  noise.buffer=buffer;noiseFilter.type='bandpass';noiseFilter.frequency.value=1850;noiseFilter.Q.value=.7;
-  noiseGain.gain.setValueAtTime(.0001,now+.12);
-  noiseGain.gain.linearRampToValueAtTime(.022,now+.15);
-  noiseGain.gain.exponentialRampToValueAtTime(.0001,now+.31);
-  noise.connect(noiseFilter);noiseFilter.connect(noiseGain);noiseGain.connect(ctx.destination);
-  noise.start(now+.12);noise.stop(now+.32);
+  // تشويش رقمي سريع مع فلتر متحرك كأنه اتصال غرفة عمليات.
+  const length=Math.floor(ctx.sampleRate*.24), buffer=ctx.createBuffer(1,length,ctx.sampleRate), data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*i/length),1.7);
+  const noise=ctx.createBufferSource(), band=ctx.createBiquadFilter(), ng=ctx.createGain();
+  noise.buffer=buffer;band.type='bandpass';band.frequency.setValueAtTime(2100,now+.12);band.frequency.linearRampToValueAtTime(4200,now+.29);band.Q.value=1.4;
+  ng.gain.setValueAtTime(.0001,now+.12);ng.gain.linearRampToValueAtTime(.045,now+.15);ng.gain.exponentialRampToValueAtTime(.0001,now+.39);
+  noise.connect(band);band.connect(ng);ng.connect(master);noise.start(now+.12);noise.stop(now+.4);
+  setTimeout(()=>{try{master.disconnect();compressor.disconnect()}catch(e){}},1200);
  };
  playBreachSiren();
- hackAlarmTimer=setInterval(()=>{if(hackAlarmActive)playBreachSiren()},1900);
+ hackAlarmTimer=setInterval(()=>{if(hackAlarmActive)playBreachSiren()},2100);
  try{
   if(navigator.vibrate){
-   navigator.vibrate([240,90,520,120,240]);
-   hackVibrationTimer=setInterval(()=>{if(hackAlarmActive)navigator.vibrate([240,90,520,120,240])},1900);
+   navigator.vibrate([180,70,360,90,180,180]);
+   hackVibrationTimer=setInterval(()=>{if(hackAlarmActive)navigator.vibrate([180,70,360,90,180,180])},2100);
   }
  }catch(e){}
 }
@@ -1563,12 +1571,7 @@ function closeVideoWelcome(){
 
 /* المساحات الإضافية */
 function openExtraFiles(){
- const identityPage=document.getElementById('p4');
- const welcomePage=document.getElementById('p5');
- if(!identityCompleted || !welcomePage || !welcomePage.classList.contains('active')){
-  toast('الأرشيف الخاص ينتظرك بعد اكتمال هوية جابر وظهور التفاصيل 🤍');
-  return;
- }
+ // الأرشيف متاح من زر HOT ARCHIVE في أي وقت ومن أي شاشة.
  const overlay=document.getElementById('extraOverlay');
  if(!overlay){
   toast('الأرشيف غير جاهز، حدّث الصفحة وحاول مرة ثانية 🤍');
