@@ -1031,7 +1031,7 @@ document.addEventListener('click',event=>{
  buttonClickSound();
 },true);
 
-/* إنذار تهكير إلكتروني مستقبلي */
+/* إنذار تهكير إلكتروني قوي بنغمة إنذار أمني */
 let hackAlarmTimer = null;
 let hackVibrationTimer = null;
 let hackAlarmActive = false;
@@ -1041,42 +1041,50 @@ function playHackAlarmPulse(){
  if(!ctx) return;
 
  const now = ctx.currentTime;
- const notes = [
-  {f:660, t:0,    d:.12},
-  {f:880, t:.16,  d:.12},
-  {f:1175,t:.32,  d:.16},
-  {f:880, t:.58,  d:.12},
-  {f:1320,t:.74,  d:.20}
- ];
+ const pulseCount = 6;
 
- notes.forEach(note=>{
+ /* صفارة أمنية إلكترونية ثنائية النغمة مع نبضات متقطعة */
+ for(let i=0;i<pulseCount;i++){
+  const start = now + i * .205;
+  const end = start + .145;
+  const high = i % 2 === 0 ? 1180 : 860;
+
   const osc = ctx.createOscillator();
+  const sub = ctx.createOscillator();
   const gain = ctx.createGain();
   const filter = ctx.createBiquadFilter();
-  const start = now + note.t;
-  const end = start + note.d;
 
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(note.f,start);
-  osc.frequency.exponentialRampToValueAtTime(note.f * 1.04,end);
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(high,start);
+  osc.frequency.exponentialRampToValueAtTime(high * 1.08,end);
+
+  sub.type = 'square';
+  sub.frequency.setValueAtTime(high / 2,start);
+
   filter.type = 'lowpass';
-  filter.frequency.value = 2200;
+  filter.frequency.setValueAtTime(2600,start);
+
   gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(.065,start+.025);
-  gain.gain.setValueAtTime(.045,end-.035);
+  gain.gain.exponentialRampToValueAtTime(.13,start + .012);
+  gain.gain.setValueAtTime(.105,end - .025);
   gain.gain.exponentialRampToValueAtTime(.0001,end);
 
   osc.connect(filter);
+  sub.connect(filter);
   filter.connect(gain);
   gain.connect(ctx.destination);
+
   osc.start(start);
-  osc.stop(end+.02);
- });
+  sub.start(start);
+  osc.stop(end + .015);
+  sub.stop(end + .015);
+ }
 }
 
 function startHackAlarm(){
  stopHackAlarm();
  hackAlarmActive = true;
+
  playHackAlarmPulse();
 
  hackAlarmTimer = setInterval(()=>{
@@ -1085,9 +1093,11 @@ function startHackAlarm(){
 
  try{
   if(navigator.vibrate){
-   navigator.vibrate([100,90,100,250]);
+   navigator.vibrate([180,70,180,70,320]);
    hackVibrationTimer = setInterval(()=>{
-    if(hackAlarmActive) navigator.vibrate([100,90,100,250]);
+    if(hackAlarmActive){
+     navigator.vibrate([180,70,180,70,320]);
+    }
    },1800);
   }
  }catch(e){}
@@ -1095,14 +1105,17 @@ function startHackAlarm(){
 
 function stopHackAlarm(){
  hackAlarmActive = false;
+
  if(hackAlarmTimer){
   clearInterval(hackAlarmTimer);
   hackAlarmTimer = null;
  }
+
  if(hackVibrationTimer){
   clearInterval(hackVibrationTimer);
   hackVibrationTimer = null;
  }
+
  try{
   if(navigator.vibrate) navigator.vibrate(0);
  }catch(e){}
