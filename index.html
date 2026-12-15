@@ -98,24 +98,11 @@ p{line-height:2;color:#eee}
  55%{background:#713cff}
  100%{background:radial-gradient(circle at center,#21134a 0%,#100b25 48%,#070510 100%)}
 }
-.hack-screen .hack-title{
- color:#b98aff;
- text-shadow:0 0 5px #a855f7,0 0 12px #713cff;
-}
-.hack-screen .warning-icon{
- color:#c9a7ff;
- filter:drop-shadow(0 0 8px #a855f7);
-}
-.hack-screen .hack-sub{
- color:#d9c8ff;
- text-shadow:0 0 5px #8b5cf6;
-}
+.hack-screen .hack-title{color:#b98aff;text-shadow:0 0 5px #a855f7,0 0 12px #713cff}
+.hack-screen .warning-icon{color:#c9a7ff;filter:drop-shadow(0 0 8px #a855f7)}
+.hack-screen .hack-sub{color:#d9c8ff;text-shadow:0 0 5px #8b5cf6}
 .hack-screen .small{color:#b9c8ff}
-.hack-screen .btn.cyan{
- background:linear-gradient(110deg,#713cff,#a855f7);
- border-color:#c9a7ff;
- box-shadow:0 0 12px #8b5cf655;
-}
+.hack-screen .btn.cyan{background:linear-gradient(110deg,#713cff,#a855f7);border-color:#c9a7ff;box-shadow:0 0 12px #8b5cf655}
 .hack-title{color:#b98aff;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 5px #8b5cf6,0 0 14px #713cff;animation:glitch .18s infinite alternate}
 @keyframes glitch{from{transform:translateX(-2px) skewX(-1deg)}to{transform:translateX(2px) skewX(1deg)}}
 
@@ -133,12 +120,12 @@ p{line-height:2;color:#eee}
  box-shadow:0 0 22px #8b5cf622,inset 0 0 18px #a855f70b;
 }
 
-/* إطار الفيديو: عرض عمودي متجاوب مع أبعاد الفيديو */
+/* إطار الفيديو: بيضاوي بحواف أنعم وارتفاع أقصر قليلًا */
 .video-circle{
  width:min(78vw,300px);
- height:min(62dvh,560px);
+ height:min(54dvh,470px);
  aspect-ratio:9 / 16;
- border-radius:20px;
+ border-radius:48% / 22%;
  overflow:hidden;
  margin:0 auto 20px;
  border:2px solid #b98aff;
@@ -150,7 +137,7 @@ p{line-height:2;color:#eee}
  height:100%;
  display:block;
  object-fit:contain;
- border-radius:16px;
+ border-radius:inherit;
  background:#05030c;
 }
 .video-welcome-text{
@@ -166,6 +153,10 @@ p{line-height:2;color:#eee}
  box-shadow:0 0 12px #8b5cf655;
 }
 .video-welcome-button:active{transform:scale(.96)}
+.video-welcome-button:disabled{
+ opacity:.45;filter:grayscale(.5);cursor:not-allowed;
+ box-shadow:none;transform:none;
+}
 
 /* خط المسح: يمر مرتين عند الانتقال ثم يختفي */
 .scanline{
@@ -208,7 +199,6 @@ body.transitioning .scanline{opacity:1;animation:scan 1.1s linear 2}
 .song-disc{width:190px;aspect-ratio:1;border-radius:50%;margin:20px auto;background:radial-gradient(circle at center,#0b0710 0 13%,#c9a7ff 14% 15%,#170b25 16% 20%,transparent 21%),repeating-radial-gradient(circle,#30203f 0 3px,#0c080f 4px 7px);border:5px solid #a78bfa;box-shadow:0 0 18px #8b5cf655;animation:spin 7s linear infinite}
 footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 .toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #b98aff;border-radius:13px;background:#1a1029;color:#eadfff;box-shadow:0 0 14px #8b5cf633;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
-.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* البالونات الثلاثة */
 .balloon-area{display:flex;justify-content:center;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:25px 5px 10px}
@@ -342,7 +332,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  .balloon-area{gap:14px}
  .balloon{width:75px;height:100px}
  .video-welcome-inner{padding:18px 14px}
- .video-circle{width:min(78vw,300px);height:min(60dvh,520px)}
+ .video-circle{width:min(78vw,300px);height:min(53dvh,450px)}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -435,9 +425,10 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   <p class="video-welcome-text">
    ما في اختراق بس كوني الهكررر، كان لازم أستقبلك بأسلوبنا الخاص🫢
   </p>
-  <button class="video-welcome-button" type="button" onclick="closeVideoWelcome()">
-اوك ياsafe place حققي
+  <button class="video-welcome-button" id="videoContinueButton" type="button" onclick="closeVideoWelcome()" disabled>
+اك ياحبيب حلومه الحلوه
   </button>
+  <p class="small" id="videoWatchMessage">شاهد الفيديو كاملًا حتى يتفعّل زر المتابعة 🤍</p>
  </div>
 </div>
 
@@ -951,6 +942,9 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 
 <footer>   مسعف قلبي 🤍حلومه</footer>
 </main>
+<style>
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
 
 <script>
 /* النجوم المتحركة */
@@ -1000,6 +994,119 @@ function beepSequence(notes=[660,880,990]){
   osc.connect(gain);gain.connect(ctx.destination);
   osc.start(start);osc.stop(start+.2);
  });
+}
+
+/* نغمة نقر مختلفة ولطيفة للأزرار */
+function buttonClickSound(){
+ const ctx=getAudioContext();
+ if(!ctx)return;
+
+ const now=ctx.currentTime;
+ const notes=[740,988];
+
+ notes.forEach((frequency,index)=>{
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  const start=now+index*.045;
+
+  osc.type='sine';
+  osc.frequency.setValueAtTime(frequency,start);
+  osc.frequency.exponentialRampToValueAtTime(frequency*1.12,start+.07);
+
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.045,start+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.13);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start+.14);
+ });
+}
+
+/* نغمة خاصة عند النقر على الأزرار */
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button||button.disabled)return;
+ buttonClickSound();
+},true);
+
+/* إنذار إلكتروني للتهكير مع اهتزاز متزامن */
+let hackAlarmTimer=null;
+let hackVibrationTimer=null;
+let hackAlarmActive=false;
+
+function playHackAlarmPulse(){
+ const ctx=getAudioContext();
+ if(!ctx)return;
+
+ const now=ctx.currentTime;
+ const frequencies=[920,420,1080,520];
+
+ frequencies.forEach((frequency,index)=>{
+  const start=now+index*.16;
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+
+  osc.type='sawtooth';
+  osc.frequency.setValueAtTime(frequency,start);
+  osc.frequency.exponentialRampToValueAtTime(
+   frequency*0.72,
+   start+.13
+  );
+
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.075,start+.018);
+  gain.gain.setValueAtTime(.055,start+.075);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.15);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(start);
+  osc.stop(start+.16);
+ });
+}
+
+function startHackAlarm(){
+ stopHackAlarm();
+ hackAlarmActive=true;
+
+ playHackAlarmPulse();
+
+ hackAlarmTimer=setInterval(()=>{
+  if(!hackAlarmActive)return;
+  playHackAlarmPulse();
+ },850);
+
+ try{
+  if(navigator.vibrate){
+   navigator.vibrate([220,100,220,100,400,150,220]);
+   hackVibrationTimer=setInterval(()=>{
+    if(hackAlarmActive){
+     navigator.vibrate([220,100,220,100,400,150,220]);
+    }
+   },1700);
+  }
+ }catch(e){}
+}
+
+function stopHackAlarm(){
+ hackAlarmActive=false;
+
+ if(hackAlarmTimer){
+  clearInterval(hackAlarmTimer);
+  hackAlarmTimer=null;
+ }
+
+ if(hackVibrationTimer){
+  clearInterval(hackVibrationTimer);
+  hackVibrationTimer=null;
+ }
+
+ try{
+  if(navigator.vibrate)navigator.vibrate(0);
+ }catch(e){}
 }
 
 /* نقرات لوحة المفاتيح */
@@ -1103,42 +1210,103 @@ function nicknameVerify(){
 function showNicknameWarning(){
  const warning=document.getElementById('nicknameWarning');
  warning.classList.add('show');
- effects();
- beepSequence([300,500,900,1200,600,1000]);
- try{if(navigator.vibrate)navigator.vibrate([250,80,250,80,450])}catch(e){}
+ startHackAlarm();
 }
 
 /* بعد الضغط على الاستعادة تظهر شاشة الفيديو أولًا */
 function continueAfterWarning(){
  const warning=document.getElementById('nicknameWarning');
  warning.classList.remove('show');
+ stopHackAlarm();
 
  const videoScreen=document.getElementById('videoWelcome');
  const video=document.getElementById('welcomeVideo');
+ const continueButton=document.getElementById('videoContinueButton');
+ const watchMessage=document.getElementById('videoWatchMessage');
 
  videoScreen.classList.add('show');
  effects();
  beepSequence([600,850,1100]);
 
- if(video){
-  video.currentTime=0;
-  const playAttempt=video.play();
-  if(playAttempt && typeof playAttempt.catch==='function'){
-   playAttempt.catch(()=>{});
-  }
- }
-}
-
-/* زر OK يوقف الفيديو ثم يُظهر خانة اسم جابر الأصلية */
-function closeVideoWelcome(){
- const videoScreen=document.getElementById('videoWelcome');
- const video=document.getElementById('welcomeVideo');
+ /* إعادة ضبط حالة المشاهدة والزر */
+ videoCompleted=false;
+ lastVideoTime=0;
+ continueButton.disabled=true;
+ watchMessage.textContent='شاهد الفيديو كاملًا حتى يتفعّل زر المتابعة 🤍';
 
  if(video){
   video.pause();
   video.currentTime=0;
+
+  const playAttempt=video.play();
+  if(playAttempt && typeof playAttempt.catch==='function'){
+   playAttempt.catch(()=>{
+    watchMessage.textContent='اضغط تشغيل الفيديو و شاهده كاملًا لتفعيل زر المتابعة 🤍';
+   });
+  }
+ }
+}
+
+/* التحقق من مشاهدة الفيديو كاملًا */
+let videoCompleted=false;
+let lastVideoTime=0;
+let videoSeekingBack=false;
+
+const welcomeVideo=document.getElementById('welcomeVideo');
+const videoContinueButton=document.getElementById('videoContinueButton');
+const videoWatchMessage=document.getElementById('videoWatchMessage');
+
+if(welcomeVideo){
+
+ welcomeVideo.addEventListener('play',()=>{
+  if(!videoCompleted){
+   videoWatchMessage.textContent='جاري مشاهدة الفيديو... 🤍';
+  }
+ });
+
+ /* منع التقديم إلى جزء لم تتم مشاهدته */
+ welcomeVideo.addEventListener('timeupdate',()=>{
+  if(!videoCompleted && !welcomeVideo.seeking){
+   lastVideoTime=Math.max(lastVideoTime,welcomeVideo.currentTime);
+  }
+ });
+
+ welcomeVideo.addEventListener('seeking',()=>{
+  if(videoSeekingBack||videoCompleted)return;
+
+  const attemptedTime=welcomeVideo.currentTime;
+
+  if(attemptedTime>lastVideoTime+1.5){
+   videoSeekingBack=true;
+   welcomeVideo.currentTime=lastVideoTime;
+   setTimeout(()=>{videoSeekingBack=false},100);
+   toast('لا يمكن تخطي الفيديو، شاهده كاملًا 🤍');
+  }
+ });
+
+ /* لا يتفعّل الزر إلا عند وصول الفيديو إلى نهايته */
+ welcomeVideo.addEventListener('ended',()=>{
+  videoCompleted=true;
+  videoContinueButton.disabled=false;
+  videoWatchMessage.textContent='اكتملت المشاهدة! تقدر تكمل الآن 🤍';
+  beepSequence([660,880,1100]);
+  try{
+   if(navigator.vibrate)navigator.vibrate([100,50,150]);
+  }catch(e){}
+ });
+}
+
+/* زر المتابعة لا يعمل قبل انتهاء الفيديو */
+function closeVideoWelcome(){
+ const videoScreen=document.getElementById('videoWelcome');
+ const video=document.getElementById('welcomeVideo');
+
+ if(!videoCompleted || !video || !video.ended){
+  toast('لازم تشاهد الفيديو كاملًا أول يا حبيب حلومة 🤍');
+  return;
  }
 
+ video.pause();
  videoScreen.classList.remove('show');
  effects();
 
@@ -1382,10 +1550,11 @@ function secondVerify(){
  setTimeout(()=>{
   const screen=document.getElementById('hackScreen');
   screen.classList.add('show');
-  beepSequence([300,700,1000,500,1200]);
-  try{if(navigator.vibrate)navigator.vibrate([200,80,200,80,400])}catch(e){}
+  startHackAlarm();
+
   setTimeout(()=>{
    screen.classList.remove('show');
+   stopHackAlarm();
    go(4);
    toast('تم التحقق من صاحب الحكاية... جاري فتح هويته 🪪');
   },7500);
