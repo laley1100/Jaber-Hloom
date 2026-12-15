@@ -175,7 +175,7 @@ p{line-height:2;color:#eee}
 }
 @keyframes royalFramePulse{0%,100%{box-shadow:0 0 13px #ff4da655,0 0 23px #37bfff33,inset 0 0 20px #37bfff12}50%{box-shadow:0 0 18px #ff4da688,0 0 34px #37bfff77,inset 0 0 26px #37bfff20}}
 .video-circle:before{
- content:"♛";
+ content:"";
  position:absolute;
  z-index:6;
  left:-12px;
@@ -246,18 +246,18 @@ p{line-height:2;color:#eee}
 .video-circle .video-hud{background:repeating-linear-gradient(0deg,transparent 0 7px,#37bfff0a 8px 9px)}
 .video-circle .video-hud:after{animation:videoPulse 1.8s steps(2,end) infinite}
 .video-circle:after{border-style:dashed;animation:videoBorderSpin 18s linear infinite}
-.video-circle:before{z-index:8;left:-17px;top:-28px;filter:drop-shadow(0 0 8px #ff4da6)}
-.video-circle:before{content:"♛"}
+.video-circle:before{z-index:8;left:-8px;top:-8px;filter:drop-shadow(0 0 8px #ff4da6)}
+.video-circle:before{width:38px;height:38px;border-top:2px solid #ff8fc9;border-left:2px solid #ff8fc9;border-radius:3px}
 .video-circle .video-hud:before{top:0;bottom:0;left:5%;right:auto;width:2px;height:auto;background:linear-gradient(180deg,transparent,#37bfff,#ff8fc9,transparent);animation:videoScanVertical 3.6s linear infinite}
-.video-circle .safe-place-label{z-index:9;bottom:5%;left:6%;padding:4px 7px;border:1px solid #ff8fc966;border-radius:6px;background:#080510bb}
-.video-circle .video-lock{z-index:9;right:5%;top:4%;padding:3px 7px;border:1px solid #37bfff88;border-radius:6px;background:#06111dcc;color:#75dcff;font-size:10px;font-family:monospace;letter-spacing:1px}
-.video-circle .video-lock:before{content:"LIVE • SECURE"}
+.video-circle .safe-place-label{display:none}
+.video-circle .video-lock{z-index:9;right:5%;top:4%;padding:3px 7px;border:1px solid #37bfff88;border-radius:6px;background:#06111dcc;color:#75dcff;font-size:9px;font-family:monospace;letter-spacing:1px}
+.video-circle .video-lock:before{content:"LIVE / SECURE"}
 .video-circle .video-lock:after{content:""}
 /* طبقات إطار HLOOMA: واجهة مطوّرة بأسلوب Cyberpunk / hacker girl */
 .video-circle{border-width:2px;outline:1px solid #ff8fc955;outline-offset:5px}
 .video-circle:after{inset:-11px;border:1px solid #37bfff88;border-radius:25px;box-shadow:0 0 14px #37bfff55, inset 0 0 12px #ff4da622}
 .video-circle .video-hud:after{
- left:7%;bottom:12%;width:86%;height:18px;
+ left:4%;right:4%;bottom:8%;width:92%;height:22px;
  clip-path:polygon(0 48%,8% 48%,10% 12%,12% 88%,14% 48%,24% 48%,27% 0,30% 100%,33% 48%,43% 48%,46% 20%,49% 78%,52% 48%,64% 48%,67% 5%,70% 95%,73% 48%,88% 48%,91% 25%,94% 72%,96% 48%,100% 48%,100% 62%,96% 62%,94% 88%,91% 42%,88% 62%,73% 62%,70% 100%,67% 18%,64% 62%,52% 62%,49% 92%,46% 34%,43% 62%,33% 62%,30% 100%,27% 18%,24% 62%,14% 62%,12% 100%,10% 30%,8% 62%,0 62%);
  animation:heartbeatTrace 2.4s ease-in-out infinite;
 }
@@ -267,12 +267,12 @@ p{line-height:2;color:#eee}
  text-shadow:0 0 7px #37bfff;background:#06111ddd;border:1px solid #37bfff77;
  box-shadow:0 0 10px #37bfff22;padding:5px 7px;border-radius:4px;
 }
-.video-circle .video-tech-top{top:4%;left:5%;text-align:left}
-.video-circle .video-tech-side{right:-22px;top:34%;writing-mode:vertical-rl;transform:rotate(180deg);color:#ffb6dc;border-color:#ff8fc977;text-shadow:0 0 7px #ff4da6}
-.video-circle .video-tech-bottom{left:5%;right:5%;bottom:2%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:7px;color:#ffc5e2;border-color:#ff8fc977}
+.video-circle .video-tech-top{top:4%;left:5%;text-align:left;letter-spacing:1.2px}
+.video-circle .video-tech-side{display:none!important}
+.video-circle .video-tech-bottom{left:5%;right:5%;bottom:1%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:7px;color:#ffc5e2;border-color:#ff8fc977}
 .video-circle .video-tech-bottom i{display:inline-block;width:36px;height:9px;border-top:2px solid #ff8fc9;border-bottom:1px solid #ff8fc966;clip-path:polygon(0 45%,20% 45%,28% 0,37% 100%,47% 30%,57% 70%,66% 45%,100% 45%,100% 65%,66% 65%,57% 90%,47% 50%,37% 100%,28% 20%,20% 65%,0 65%);background:#ff8fc9;filter:drop-shadow(0 0 4px #ff4da6)}
 @keyframes heartbeatTrace{0%,100%{opacity:.68;filter:drop-shadow(0 0 3px #ff4da6)}50%{opacity:1;filter:drop-shadow(0 0 9px #ff4da6)}}
-@media(max-width:380px){.video-circle .video-tech-side{right:-16px;font-size:7px}.video-circle .video-tech-top{font-size:7px}}
+@media(max-width:380px){.video-circle .video-tech-top{font-size:7px}.video-circle .video-tech-bottom{font-size:6px;letter-spacing:.5px}}
 @keyframes videoPulse{50%{opacity:.35}}
 @keyframes videoBorderSpin{to{filter:hue-rotate(360deg)}}
 @keyframes videoScanVertical{0%{transform:translateY(-110%);opacity:0}15%,85%{opacity:.9}100%{transform:translateY(110%);opacity:0}}
@@ -338,12 +338,28 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 .toast{position:fixed;z-index:190;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #75dcff;border-radius:13px;background:#1a1029;color:#eadfff;box-shadow:0 0 14px #1767b233;transition:.3s;width:max-content;max-width:90%;text-align:center;font-size:13px}
 
 /* البالونات الثلاثة */
-.balloon-area{display:flex;justify-content:center;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:25px 5px 10px}
-.balloon{position:relative;width:85px;height:110px;border:0;border-radius:50% 50% 46% 46%;color:white;font-size:22px;font-weight:900;box-shadow:inset -9px -8px 15px #0004,0 0 16px currentColor;animation:balloonFloat 2s ease-in-out infinite alternate}
-.balloon:after{content:"";position:absolute;bottom:-13px;left:50%;width:2px;height:30px;background:#ffffff77}
-.balloon.one{background:linear-gradient(140deg,#b7dfff,#1767b2);color:#75dcff}
-.balloon.two{background:linear-gradient(140deg,#65f7ff,#087b8a);color:#65f7ff;animation-delay:.4s}
-.balloon.three{background:linear-gradient(140deg,#ffd28b,#b87520);color:#ffd28b;animation-delay:.8s}
+/* شاشة اختراق جابر الثانية: واجهة طرفية برمجية صامتة */
+.hack-console{width:min(92vw,650px);margin:18px auto 0;padding:14px;border:1px solid #37bfff88;border-radius:12px;background:linear-gradient(145deg,#050d16f5,#07131cf5);box-shadow:0 0 24px #37bfff22,inset 0 0 24px #37bfff0b;text-align:left;direction:ltr;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden;}
+.hack-console-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid #37bfff44;color:#9cecff;letter-spacing:1px;font-weight:800}
+.hack-console-dots{display:flex;gap:5px}.hack-console-dots i{width:7px;height:7px;border-radius:50%;background:#37bfff;box-shadow:0 0 7px #37bfff}
+.hack-console-line{white-space:normal;overflow-wrap:anywhere;color:#8ee9ff;opacity:0;animation:consoleLineIn .35s forwards}
+.hack-console-line:nth-child(2){animation-delay:.2s}.hack-console-line:nth-child(3){animation-delay:.65s}.hack-console-line:nth-child(4){animation-delay:1.1s}.hack-console-line:nth-child(5){animation-delay:1.55s}.hack-console-line:nth-child(6){animation-delay:2s}.hack-console-line:nth-child(7){animation-delay:2.45s}
+.hack-console-line .ok{color:#72ffc4}.hack-console-line .pink{color:#ff8fc9}.hack-console-line .dim{color:#7895a7}
+.hack-progress{height:5px;margin-top:12px;background:#102735;border-radius:10px;overflow:hidden;border:1px solid #37bfff44}
+.hack-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#1767b2,#37bfff,#ff8fc9);box-shadow:0 0 10px #37bfff;animation:consoleProgress 6.4s ease-out forwards}
+.hack-console-foot{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#75dcff;font-size:9px;letter-spacing:.8px}
+@keyframes consoleLineIn{to{opacity:1;transform:translateX(0)}}
+@keyframes consoleProgress{to{width:100%}}
+@media(max-width:540px){.hack-console{width:94vw;padding:11px;font-size:9px}.hack-console-foot{font-size:8px}}
+@media(min-width:700px){.video-circle{width:min(42vw,350px,calc(62dvh * 9 / 16))}.video-welcome-inner{max-width:560px}}
+
+.balloon-area{display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,5vw,38px);flex-wrap:wrap;padding:28px 5px 18px;max-width:520px;margin:auto}
+.balloon{position:relative;width:88px;height:112px;border:1px solid #a8eaff88;border-radius:52% 48% 48% 48%;color:#e8fbff;font:800 13px/1 ui-monospace,Consolas,monospace;letter-spacing:1px;background:radial-gradient(ellipse at 32% 22%,#ffffffaa 0 3%,transparent 18%),linear-gradient(145deg,#37bfff 0%,#1767b2 46%,#071b2b 100%);box-shadow:inset -10px -12px 20px #0008,inset 5px 5px 14px #ffffff33,0 0 18px #37bfff66;animation:balloonFloat 2.8s ease-in-out infinite alternate;isolation:isolate}
+.balloon:before{content:"";position:absolute;left:18%;top:16%;width:25%;height:43%;border-radius:50%;background:linear-gradient(180deg,#ffffff66,transparent);filter:blur(2px);transform:rotate(25deg)}
+.balloon:after{content:"";position:absolute;bottom:-25px;left:50%;width:1px;height:28px;background:linear-gradient(#ff8fc9aa,transparent);box-shadow:0 0 5px #ff8fc9}
+.balloon.one{border-color:#ff8fc9aa;background:radial-gradient(ellipse at 32% 22%,#ffffffaa 0 3%,transparent 18%),linear-gradient(145deg,#ff8fc9 0%,#b52c78 48%,#210d22 100%);box-shadow:inset -10px -12px 20px #0008,inset 5px 5px 14px #ffffff33,0 0 18px #ff4da666}
+.balloon.two{animation-delay:.4s}
+.balloon.three{border-color:#ffd28baa;background:radial-gradient(ellipse at 32% 22%,#ffffffaa 0 3%,transparent 18%),linear-gradient(145deg,#ffd28b 0%,#a66b22 48%,#251709 100%);box-shadow:inset -10px -12px 20px #0008,inset 5px 5px 14px #ffffff33,0 0 18px #ffd28b66;animation-delay:.8s}
 .balloon.popped{animation:balloonPop .35s forwards;pointer-events:none}
 @keyframes balloonFloat{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-13px) rotate(4deg)}}
 @keyframes balloonPop{to{transform:scale(1.7);opacity:0;filter:blur(8px)}}
@@ -473,6 +489,8 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  .video-welcome-inner{padding:15px 12px}
  .video-circle{width:min(82vw,320px,calc(55dvh * 9 / 16));height:auto;min-height:0;max-height:none;aspect-ratio:9 / 16;margin:18px auto 14px}
 }
+@media(min-width:700px) and (max-width:1100px){main{max-width:900px;padding-left:22px;padding-right:22px}.video-welcome-inner{max-width:600px}.hack-console{max-width:680px}.panel{padding:22px}}
+@supports(padding:max(0px)){.video-welcome{padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
@@ -554,11 +572,9 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  <div class="video-welcome-inner">
   <div class="video-circle">
    <div class="video-hud" aria-hidden="true">
-    <span class="safe-place-label">HLOOMA <b>// ROOT ACCESS</b></span>
-    <span class="video-lock">SECURE LINK</span>
-    <span class="video-tech-top">SYS.ID // HL-01<br>ENCRYPTED CHANNEL</span>
-    <span class="video-tech-side">0x48&nbsp; 0x4C&nbsp; 0x4F&nbsp; 0x4F<br>TRACE: BLOCKED</span>
-    <span class="video-tech-bottom">HEARTBEAT MONITOR <i></i> SIGNAL: STABLE</span>
+    <span class="video-lock">LIVE / SECURE</span>
+    <span class="video-tech-top">CAM.FEED // 01<br>ENCRYPTED STREAM</span>
+    <span class="video-tech-bottom">PULSE SIGNAL <i></i> LINK: STABLE</span>
    </div>
    <video
     id="welcomeVideo"
@@ -579,12 +595,21 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 </div>
 
 <div class="hack-screen" id="hackScreen">
- <div>
-  <div class="hack-title">تم التهكير بنجاح!</div>
-  <p class="hack-sub">تم تهكير قلب جابر  بنجاح ❤️‍🔥</p>
-  <div class="hack-mark" aria-hidden="true">&lt;/&gt;</div>
-  <p>تم الاختراق وانهار نظام المكابرة عند جابر من تأثير حلومة 😂🤍</p>
-  <p class="small">جاري فتح الهوية الرقمية لصاحب الحكاية للتحقق...</p>
+ <div style="width:100%;max-width:720px;padding:12px 0">
+  <div class="hack-title">ACCESS GRANTED</div>
+  <p class="hack-sub">JABER // SECOND LAYER BYPASSED</p>
+  <div class="hack-console" aria-label="محاكاة شاشة برمجة واختراق">
+   <div class="hack-console-head"><span>SECURE SHELL / SESSION 02</span><span class="hack-console-dots"><i></i><i></i><i></i></span></div>
+   <div class="hack-console-line"><span class="dim">[00:01:04]</span> <span class="ok">$ initializing encrypted tunnel...</span></div>
+   <div class="hack-console-line"><span class="dim">[00:01:05]</span> scanning target <span class="pink">JABER_NODE_02</span> <span class="ok">[FOUND]</span></div>
+   <div class="hack-console-line"><span class="dim">[00:01:06]</span> decrypting memory sectors <span class="ok">[OK]</span></div>
+   <div class="hack-console-line"><span class="dim">[00:01:07]</span> bypassing firewall <span class="ok">[BYPASSED]</span></div>
+   <div class="hack-console-line"><span class="dim">[00:01:08]</span> syncing private archive <span class="pink">100%</span></div>
+   <div class="hack-console-line"><span class="dim">[00:01:09]</span> <span class="ok">identity verified // welcome, Jaber.</span></div>
+   <div class="hack-progress"><i></i></div>
+   <div class="hack-console-foot"><span>TRACE: MASKED</span><span>ENCRYPTION: ACTIVE</span><span>STATUS: COMPLETE</span></div>
+  </div>
+  <p class="small" style="margin-top:14px">جاري فتح الهوية الرقمية لصاحب الحكاية...</p>
  </div>
 </div>
 
@@ -910,9 +935,9 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   <h2>ثلاث بالونات... وثلاثة أسرار يا جابر</h2>
   <p>اضغط على كل بالون واكتشف وش مخبّى داخله 🤍</p>
   <div class="balloon-area">
-   <button class="balloon one" id="balloon0" onclick="popBalloon(0)" aria-label="فرقع البالون الأول">🤍</button>
-   <button class="balloon two" id="balloon1" onclick="popBalloon(1)" aria-label="فرقع البالون الثاني">😏</button>
-   <button class="balloon three" id="balloon2" onclick="popBalloon(2)" aria-label="فرقع البالون الثالث">😂</button>
+   <button class="balloon one" id="balloon0" onclick="popBalloon(0)" aria-label="افتح السر الأول">01</button>
+   <button class="balloon two" id="balloon1" onclick="popBalloon(1)" aria-label="افتح السر الثاني">02</button>
+   <button class="balloon three" id="balloon2" onclick="popBalloon(2)" aria-label="افتح السر الثالث">03</button>
   </div>
   <div class="balloon-count" id="balloonCount">فقعت 0 من 3 بالونات 🎈</div>
   <div class="balloon-message" id="balloonMessage">بانتظار أول فرقعة...</div>
@@ -1864,13 +1889,11 @@ function secondVerify(){
  setTimeout(()=>{
   const screen=document.getElementById('hackScreen');
   screen.classList.add('show');
-  playBreachSequence();
-  startBreachAlarm();
+  /* المرحلة الثانية صامتة: المؤثرات البرمجية المرئية فقط */
 
   setTimeout(()=>{
    screen.classList.remove('show');
    stopHackAlarm();
-   playRecoveryNotification();
    go(4);
    toast('تم التحقق من صاحب الحكاية... جاري فتح هويته 🪪');
   },7500);
@@ -1983,7 +2006,7 @@ function popBalloon(index){
  balloon.classList.add('popped');
 
  document.getElementById('balloonMessage').textContent=
-  balloonMessages[index]+' — '+balloonReplies[index];
+  balloonMessages[index]+'  '+balloonReplies[index];
 
  document.getElementById('balloonCount').textContent=
   'فقعت '+poppedBalloons.size+' من 3 بالونات 🎈';
