@@ -968,8 +968,8 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 
  <div class="archive-entry-wrap" id="archiveEntry">
   <div class="eyebrow">PRIVATE ACCESS • FINAL STAGE</div>
-  <button class="extra-launcher" onclick="openExtraFiles()" aria-label="فتح الأرشيف الخاص">🔐 افتح المساحة الخاصة</button>
-  <p class="small">وصلت لنهاية الحكاية... هنا تبدأ التفاصيل الخاصة 🤍</p>
+  <button class="extra-launcher" type="button" onclick="openExtraFiles()" aria-label="فتح الأرشيف الخاص">🔐 الأرشيف الخاص • افتح الذكريات</button>
+  <p class="small">هذا الأرشيف يفتح بعد الوصول إلى خاتمة الحكاية فقط 🤍</p>
  </div>
 </section>
 
@@ -1350,11 +1350,15 @@ function closeVideoWelcome(){
 /* المساحات الإضافية */
 function openExtraFiles(){
  const finalPage=document.getElementById('p12');
- if(!identityCompleted || !finalPage || !finalPage.classList.contains('active')){
+ if(!finalPage || !finalPage.classList.contains('active')){
   toast('كمّل تفاصيل الحكاية للنهاية أول يا مسعف قلبي 🤍');
   return;
  }
  const overlay=document.getElementById('extraOverlay');
+ if(!overlay){
+  toast('الأرشيف غير جاهز، حدّث الصفحة وحاول مرة ثانية 🤍');
+  return;
+ }
  overlay.classList.add('show');
  overlay.scrollTop=0;
  effects();
@@ -1548,6 +1552,10 @@ function go(n){
 
  if(n===4)startJaberIdentity();
  if(n===7)renderCarousel();
+ if(n===12){
+  const archiveEntry=document.getElementById('archiveEntry');
+  if(archiveEntry)archiveEntry.style.display='flex';
+ }
 
  effects();
 }
