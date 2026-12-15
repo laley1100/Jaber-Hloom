@@ -120,48 +120,49 @@ p{line-height:2;color:#eee}
  box-shadow:0 0 22px #8b5cf622,inset 0 0 18px #a855f70b;
 }
 
-/* إطار فيديو هكر مبتكر: أصغر، بزوايا HUD، ومن دون تغطية الوجه أو السماعات */
+/* إطار الفيديو الملكي: تاج وزخارف خارجية دون تغطية الصورة */
 .video-circle{
  position:relative;
- isolation:isolate;
- width:min(68vw,280px);
+ width:min(76vw,286px);
+ height:min(51dvh,420px);
  aspect-ratio:9 / 16;
- max-height:54dvh;
- overflow:hidden;
- margin:0 auto 22px;
- padding:8px;
- border:1px solid transparent;
- border-radius:19px;
- background:linear-gradient(#05030c,#05030c) padding-box,
-            linear-gradient(145deg,#65f7ff 0%,#8b5cf6 42%,#ff416c 72%,#65f7ff 100%) border-box;
- box-shadow:0 0 0 4px #65f7ff0d,0 10px 28px #000b,0 0 20px #65f7ff25;
+ border-radius:25px;
+ overflow:visible;
+ isolation:isolate;
+ margin:27px auto 20px;
+ border:2px solid #ffd28b;
+ box-shadow:0 0 10px #ffd28b88,0 0 22px #ff78bd44, inset 0 0 12px #ffd28b18;
+ background:#05030c;
 }
-.video-circle::before{
+.video-circle:before{
+ content:"♛";
+ position:absolute;
+ z-index:3;
+ top:-31px;
+ left:50%;
+ transform:translateX(-50%);
+ color:#ffd28b;
+ font-size:29px;
+ line-height:1;
+ text-shadow:0 0 6px #ffd28b,0 0 15px #ff78bd;
+ pointer-events:none;
+}
+.video-circle:after{
  content:"";
  position:absolute;
- inset:3px;
- z-index:3;
+ z-index:2;
+ inset:-7px;
+ border:1px solid #ff8fc9;
+ border-radius:31px;
+ box-shadow:0 0 9px #ff8fc977, inset 0 0 8px #ffd28b22;
  pointer-events:none;
- border-radius:14px;
- background:
-  linear-gradient(#65f7ff,#65f7ff) left top/23px 2px no-repeat,
-  linear-gradient(#65f7ff,#65f7ff) left top/2px 23px no-repeat,
-  linear-gradient(#8b5cf6,#8b5cf6) right top/23px 2px no-repeat,
-  linear-gradient(#8b5cf6,#8b5cf6) right top/2px 23px no-repeat,
-  linear-gradient(#ff416c,#ff416c) left bottom/23px 2px no-repeat,
-  linear-gradient(#ff416c,#ff416c) left bottom/2px 23px no-repeat,
-  linear-gradient(#65f7ff,#65f7ff) right bottom/23px 2px no-repeat,
-  linear-gradient(#65f7ff,#65f7ff) right bottom/2px 23px no-repeat;
- filter:drop-shadow(0 0 3px #65f7ff99);
 }
 .video-circle video{
- position:relative;
- z-index:1;
  width:100%;
  height:100%;
  display:block;
  object-fit:contain;
- border-radius:12px;
+ border-radius:22px;
  background:#05030c;
 }
 .video-welcome-text{
@@ -277,9 +278,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 .intro-hack.show{display:grid}
 .intro-hack .terminal{max-width:570px;margin:20px auto}
 .intro-hack .hack-title{font-size:clamp(32px,9vw,58px)}
-.archive-entry-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:9px;margin:30px auto 24px;padding:18px 10px 8px;border-top:1px solid #65f7ff30;position:relative;clear:both}
-.extra-launcher{position:relative;z-index:2;left:auto;bottom:auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #65f7ff;border-radius:30px;padding:12px 22px;background:linear-gradient(110deg,#07151b,#102a32);color:#d9fdff;font-weight:900;font-size:13px;box-shadow:0 0 12px #65f7ff44;cursor:pointer;animation:archivePulse 2.8s infinite;touch-action:manipulation}
-.archive-entry-wrap .small{margin:0;font-size:11px;color:#b9adcc;text-align:center}
+.extra-launcher{position:fixed;z-index:30;left:12px;bottom:14px;border:1px solid #65f7ff;border-radius:30px;padding:11px 16px;background:linear-gradient(110deg,#07151b,#102a32);color:#d9fdff;font-weight:900;font-size:12px;box-shadow:0 0 12px #65f7ff44;cursor:pointer;animation:archivePulse 2.8s infinite;touch-action:manipulation}
 @keyframes archivePulse{0%,100%{box-shadow:0 0 10px #65f7ff33}50%{box-shadow:0 0 18px #65f7ff77}}
 .extra-overlay{display:none;position:fixed;inset:0;z-index:100;background:#050308f5;overflow-y:auto;padding:22px 13px 40px}
 .extra-overlay.show{display:block;animation:pageIn .35s}
@@ -358,7 +357,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  .balloon-area{gap:14px}
  .balloon{width:75px;height:100px}
  .video-welcome-inner{padding:18px 14px}
- .video-circle{width:min(78vw,320px);max-height:58dvh;height:auto;aspect-ratio:9 / 16}
+ .video-circle{width:min(76vw,286px);height:min(51dvh,420px)}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -469,7 +468,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 </div>
 
 <div class="toast" id="toast"></div>
-
+<button class="extra-launcher" onclick="openExtraFiles()" aria-label="فتح الأرشيف والمساحات الخاصة">🔐 افتح الأرشيف الخاص ✦</button>
 
 <!-- اسرار اضافيه خاصه -->
 <div class="extra-overlay" id="extraOverlay">
@@ -803,7 +802,6 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   <span class="cyan">&gt; مستوى التأثر بحلومة: مرتفع جدًا</span>
  </div>
  <button class="btn" onclick="go(6)">اكتشف عالم حلومة</button>
-
 </section>
 
 <section class="page" id="p6">
@@ -965,12 +963,6 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  </div>
  <button class="btn" onclick="go(7)">ارجع للأرشيف الكيوت 📸</button>
  <button class="btn secondary" onclick="go(1)">ارجع لبوابة الدخول 🔐</button>
-
- <div class="archive-entry-wrap" id="archiveEntry">
-  <div class="eyebrow">PRIVATE ACCESS • FINAL STAGE</div>
-  <button class="extra-launcher" type="button" onclick="openExtraFiles()" aria-label="فتح الأرشيف الخاص">🔐 الأرشيف الخاص • افتح الذكريات</button>
-  <p class="small">هذا الأرشيف يفتح بعد الوصول إلى خاتمة الحكاية فقط 🤍</p>
- </div>
 </section>
 
 <footer>   مسعف قلبي 🤍حلومه</footer>
@@ -1064,7 +1056,7 @@ document.addEventListener('click',event=>{
  buttonClickSound();
 },true);
 
-/* إنذار طوارئ بنمط EAS: نغمتان متزامنتان 853Hz و960Hz */
+/* إنذار إلكتروني للتهكير مع اهتزاز متزامن *//* إنذار تهكير إلكتروني مستقبلي */
 let hackAlarmTimer = null;
 let hackVibrationTimer = null;
 let hackAlarmActive = false;
@@ -1074,24 +1066,45 @@ function playHackAlarmPulse(){
  if(!ctx) return;
 
  const now = ctx.currentTime;
- const duration = 1.85;
 
- [853,960].forEach((frequency,index)=>{
+ /* نغمات رقمية متدرجة */
+ const notes = [
+  {f:660, t:0,    d:.12},
+  {f:880, t:.16,  d:.12},
+  {f:1175,t:.32,  d:.16},
+  {f:880, t:.58,  d:.12},
+  {f:1320,t:.74,  d:.20}
+ ];
+
+ notes.forEach(note=>{
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+
+  const start = now + note.t;
+  const end = start + note.d;
 
   osc.type = 'sine';
-  osc.frequency.setValueAtTime(frequency,now);
+  osc.frequency.setValueAtTime(note.f,start);
+  osc.frequency.exponentialRampToValueAtTime(
+   note.f * 1.04,
+   end
+  );
 
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.linearRampToValueAtTime(index===0 ? 0.105 : 0.095,now+0.035);
-  gain.gain.setValueAtTime(index===0 ? 0.105 : 0.095,now+duration-0.08);
-  gain.gain.linearRampToValueAtTime(0.0001,now+duration);
+  filter.type = 'lowpass';
+  filter.frequency.value = 2200;
 
-  osc.connect(gain);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.065,start+.025);
+  gain.gain.setValueAtTime(.045,end-.035);
+  gain.gain.exponentialRampToValueAtTime(.0001,end);
+
+  osc.connect(filter);
+  filter.connect(gain);
   gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now+duration+0.03);
+
+  osc.start(start);
+  osc.stop(end+.02);
  });
 }
 
@@ -1103,14 +1116,16 @@ function startHackAlarm(){
 
  hackAlarmTimer = setInterval(()=>{
   if(hackAlarmActive) playHackAlarmPulse();
- },2350);
+ },1500);
 
  try{
   if(navigator.vibrate){
-   navigator.vibrate([700,180,700,350]);
+   navigator.vibrate([100,90,100,250]);
    hackVibrationTimer = setInterval(()=>{
-    if(hackAlarmActive) navigator.vibrate([700,180,700,350]);
-   },2350);
+    if(hackAlarmActive){
+     navigator.vibrate([100,90,100,250]);
+    }
+   },1800);
   }
  }catch(e){}
 }
@@ -1130,6 +1145,21 @@ function stopHackAlarm(){
 
  try{
   if(navigator.vibrate) navigator.vibrate(0);
+ }catch(e){}
+};
+
+ if(hackAlarmTimer){
+  clearInterval(hackAlarmTimer);
+  hackAlarmTimer=null;
+ }
+
+ if(hackVibrationTimer){
+  clearInterval(hackVibrationTimer);
+  hackVibrationTimer=null;
+ }
+
+ try{
+  if(navigator.vibrate)navigator.vibrate(0);
  }catch(e){}
 }
 
@@ -1349,16 +1379,7 @@ function closeVideoWelcome(){
 
 /* المساحات الإضافية */
 function openExtraFiles(){
- const finalPage=document.getElementById('p12');
- if(!finalPage || !finalPage.classList.contains('active')){
-  toast('كمّل تفاصيل الحكاية للنهاية أول يا مسعف قلبي 🤍');
-  return;
- }
  const overlay=document.getElementById('extraOverlay');
- if(!overlay){
-  toast('الأرشيف غير جاهز، حدّث الصفحة وحاول مرة ثانية 🤍');
-  return;
- }
  overlay.classList.add('show');
  overlay.scrollTop=0;
  effects();
@@ -1384,10 +1405,6 @@ function toggleIntro(id){
  const el=document.getElementById(id);
  el.classList.toggle('open');
  effects();
- if(id==='introStep6' && el.classList.contains('open')){
-  const archiveEntry=document.getElementById('archiveEntry');
-  if(archiveEntry) archiveEntry.style.display='flex';
- }
  if(el.classList.contains('open')){
   setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
  }
@@ -1552,10 +1569,6 @@ function go(n){
 
  if(n===4)startJaberIdentity();
  if(n===7)renderCarousel();
- if(n===12){
-  const archiveEntry=document.getElementById('archiveEntry');
-  if(archiveEntry)archiveEntry.style.display='flex';
- }
 
  effects();
 }
