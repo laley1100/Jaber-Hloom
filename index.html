@@ -494,6 +494,27 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* FRAME 04 — ROYAL PROTECTION: crown + pink hearts + hacker HUD */
+.video-circle{
+ border:2px solid #ff8fc9;
+ border-radius:20px;
+ background:linear-gradient(#050711,#050711) padding-box,linear-gradient(145deg,#ff4da6,#ffd28b 28%,#37bfff 68%,#ff4da6) border-box;
+ box-shadow:0 0 13px #ff4da677,0 0 27px #37bfff55,inset 0 0 18px #37bfff12;
+}
+.video-circle:before{content:"";left:-9px;top:-9px;width:25px;height:25px;border:0;border-radius:0;background:none;filter:none}
+.video-circle:after{inset:-8px;border:1px solid #ff8fc9;border-radius:24px;border-style:solid;box-shadow:0 0 12px #ff4da677,0 0 20px #37bfff33;animation:videoBorderSpin 18s linear infinite}
+.video-circle .video-hud{background:none}
+.video-circle .video-hud:before{display:none}
+.video-circle .video-hud:after{left:5%;right:auto;bottom:8%;width:27%;height:18px;background:#ff8fc9;filter:drop-shadow(0 0 6px #ff4da6);clip-path:polygon(0 48%,20% 48%,27% 10%,34% 90%,42% 48%,60% 48%,68% 0,76% 100%,83% 48%,100% 48%,100% 62%,83% 62%,76% 100%,68% 20%,60% 62%,42% 62%,34% 100%,27% 30%,20% 62%,0 62%)}
+.video-circle .royal-crown{position:absolute;z-index:12;left:-12px;top:-34px;color:#ffd28b;font:900 42px/1 Georgia,serif;text-shadow:0 0 5px #ffd28b,0 0 13px #ff4da6;transform:rotate(-12deg)}
+.video-circle .royal-hearts{position:absolute;z-index:12;right:-17px;top:9%;color:#ff8fc9;font:900 24px/1.25 Georgia,serif;text-shadow:0 0 7px #ff4da6,0 0 14px #ff8fc9;animation:royalHeartGlow 2s ease-in-out infinite}
+.video-circle .royal-ecg{position:absolute;z-index:12;left:5%;bottom:4%;color:#ff8fc9;font:900 34px/1 monospace;text-shadow:0 0 8px #ff4da6}
+.video-circle .video-tech-top{top:4%;left:5%;font-size:7px;color:#b9f5ff;border-color:#37bfff88}
+.video-circle .video-tech-bottom{bottom:1%;left:35%;right:5%;font-size:6px;color:#ffc5e2;border-color:#ff8fc977}
+.video-circle .video-lock,.video-circle .safe-place-label{display:none!important}
+@keyframes royalHeartGlow{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.08)}}
+@media(max-width:380px){.video-circle .royal-crown{font-size:36px;top:-29px}.video-circle .royal-hearts{right:-13px;font-size:20px}.video-circle .video-tech-bottom{font-size:5px}}
 </style>
 </head>
 
@@ -572,7 +593,9 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  <div class="video-welcome-inner">
   <div class="video-circle">
    <div class="video-hud" aria-hidden="true">
-    <span class="video-lock">LIVE / SECURE</span>
+    <span class="royal-crown">♛</span>
+    <span class="royal-hearts">♡<br>♡</span>
+    <span class="royal-ecg">⌁</span>
     <span class="video-tech-top">CAM.FEED // 01<br>ENCRYPTED STREAM</span>
     <span class="video-tech-bottom">PULSE SIGNAL <i></i> LINK: STABLE</span>
    </div>
@@ -2057,6 +2080,4 @@ document.getElementById('lastAnswer').addEventListener('keydown',e=>{if(e.key===
 
 /* تجهيز معرض الصور */
 renderCarousel();
-</script>
-</body>
-</html>
+</script
