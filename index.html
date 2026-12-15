@@ -44,6 +44,10 @@ main{position:relative;z-index:1;max-width:950px;margin:auto;padding:18px 15px 6
 .brand{color:#c9a7ff;font-weight:900;font-size:14px;text-shadow:0 0 7px #8b5cf6}
 .live{border:1px solid #a78bfa77;color:#d9c8ff;background:#8b5cf613;border-radius:30px;padding:6px 11px;font-size:10px;white-space:nowrap}
 .live i{display:inline-block;width:7px;height:7px;background:#a855f7;border-radius:50%;box-shadow:0 0 7px #a855f7;margin-left:5px;animation:blink 1s infinite}
+.archive-live{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.archive-live span{font-size:10px;font-weight:900;letter-spacing:.7px}
+.archive-live small{font-size:9px;color:#bffaff;margin-right:5px;font-weight:800}
+.archive-live:active{transform:scale(.96)}
 @keyframes blink{50%{opacity:.25}}
 .progress{height:4px;background:#2b2040;border-radius:20px;overflow:hidden;margin-bottom:25px}
 .progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,#713cff,#b98aff,#65f7ff);box-shadow:0 0 8px #8b5cf6;transition:width .5s}
@@ -388,7 +392,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
     وقد تظهر بعض المعلومات تدريجيًا بعد إتمام مراحل التحقق.
     <br>تابع بحذر 
    </p>
-   <button class="btn" id="gateNextBtn" type="button">قرأت التنبيه موافق    ←</button>
+   <button class="btn" id="gateNextBtn" type="button" onclick="showJaberGate()">قرأت التنبيه موافق    ←</button>
   </div>
 
   <div class="gate-step" id="gatePermission">
@@ -605,7 +609,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 <main>
 <header class="topbar">
  <div class="brand">حلومه ومسعف قلبها جابر </div>
- <div class="live"><i></i> سجل خاص قيد التشغيل</div>
+ <button class="live archive-live" type="button" onclick="openExtraFiles()" aria-label="HOT ARCHIVE اضغط هنا لفتح الأرشيف"><i></i><span>HOT ARCHIVE</span><small>اضغط هنا</small></button>
 </header>
 <div class="progress"><span id="progress"></span></div>
 
@@ -1148,6 +1152,77 @@ function stopHackAlarm(){
  }catch(e){}
 }
 
+
+/* أصوات مراحل منفصلة: تشغيل النظام، نقل البيانات، إنذار الاختراق، وإشعار الاستعادة.
+   هذه مؤثرات مولّدة داخل المتصفح وليست تسجيلات MP3 خارجية. */
+function playSystemBootSound(){
+ const ctx=getAudioContext();if(!ctx)return;
+ const now=ctx.currentTime;
+ [520,740,980,1240].forEach((hz,index)=>{
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  const start=now+index*.16;
+  osc.type='sine';osc.frequency.setValueAtTime(hz,start);
+  osc.frequency.exponentialRampToValueAtTime(hz*1.08,start+.07);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.045,start+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.12);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.13);
+ });
+}
+function playBreachSequence(){
+ const ctx=getAudioContext();if(!ctx)return;
+ const now=ctx.currentTime;
+ [0,.19,.38,.57].forEach((offset,index)=>{
+  const osc=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+  const start=now+offset;
+  osc.type='sawtooth';osc.frequency.setValueAtTime(690-index*85,start);
+  osc.frequency.exponentialRampToValueAtTime(155,start+.17);
+  filter.type='lowpass';filter.frequency.setValueAtTime(1900,start);
+  filter.frequency.exponentialRampToValueAtTime(420,start+.17);
+  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.052,start+.014);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
+  osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.2);
+ });
+ const carrier=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+ const start=now+.86;carrier.type='triangle';carrier.frequency.setValueAtTime(1180,start);
+ carrier.frequency.exponentialRampToValueAtTime(260,start+.72);
+ filter.type='bandpass';filter.frequency.value=900;filter.Q.value=1.4;
+ gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(.035,start+.08);
+ gain.gain.exponentialRampToValueAtTime(.0001,start+.78);
+ carrier.connect(filter);filter.connect(gain);gain.connect(ctx.destination);carrier.start(start);carrier.stop(start+.8);
+}
+function playRecoveryNotification(){
+ const ctx=getAudioContext();if(!ctx)return;
+ const now=ctx.currentTime;
+ [784,1046,1318].forEach((hz,index)=>{
+  const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+index*.13;
+  osc.type='sine';osc.frequency.setValueAtTime(hz,start);
+  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.052,start+.015);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.23);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.24);
+ });
+}
+function startBreachAlarm(){
+ stopHackAlarm();hackAlarmActive=true;
+ const siren=()=>{
+  const ctx=getAudioContext();if(!ctx)return;
+  const now=ctx.currentTime;
+  [0,.48].forEach((offset,index)=>{
+   const osc=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   const start=now+offset;
+   osc.type='sawtooth';osc.frequency.setValueAtTime(index===0?430:610,start);
+   osc.frequency.linearRampToValueAtTime(index===0?890:1040,start+.24);
+   osc.frequency.linearRampToValueAtTime(index===0?390:520,start+.55);
+   filter.type='lowpass';filter.frequency.value=1450;
+   gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(.038,start+.035);
+   gain.gain.setValueAtTime(.038,start+.48);gain.gain.linearRampToValueAtTime(.0001,start+.62);
+   osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.64);
+  });
+ };
+ siren();hackAlarmTimer=setInterval(()=>{if(hackAlarmActive)siren()},1750);
+ try{if(navigator.vibrate){navigator.vibrate([180,90,420,90,180]);hackVibrationTimer=setInterval(()=>{if(hackAlarmActive)navigator.vibrate([180,90,420,90,180])},1750)}}catch(e){}
+}
+
 /* نقرات لوحة المفاتيح */
 function keyboardClick(){
  const ctx=getAudioContext();
@@ -1175,23 +1250,14 @@ function showJaberGate(){
  if(!welcome||!permission)return;
  welcome.classList.remove('active');
  permission.classList.add('active');
- effects();
+ const screen=document.getElementById('warningScreen');
+ const box=document.querySelector('.warning-box');
+ if(screen)screen.scrollTop=0;
+ if(box)box.scrollTop=0;
+ try{effects()}catch(e){}
 }
 
-/* ربط مباشر لزر أول شاشة */
-const firstGateButton=document.getElementById('gateNextBtn');
-if(firstGateButton){
- firstGateButton.addEventListener('click',function(){
-  const welcome=document.getElementById('gateWelcome');
-  const permission=document.getElementById('gatePermission');
-  if(!welcome||!permission)return;
-  welcome.classList.remove('active');
-  permission.classList.add('active');
-  document.getElementById('warningScreen').scrollTop=0;
-  document.querySelector('.warning-box').scrollTop=0;
-  effects();
- });
-}
+/* زر أول شاشة: تشغيل مباشر من الزر لتفادي تعطل ربط الأحداث */
 
 function showSweetheartCheck(){
  document.getElementById('gatePermission').classList.remove('active');
@@ -1226,7 +1292,7 @@ function startIntroHack(){
  document.getElementById('warningScreen').classList.add('hide');
  const intro=document.getElementById('introHack');
  intro.classList.add('show');
- effects();beepSequence([300,500,800,1000,700,1200]);
+ playSystemBootSound();playBreachSequence();
  setTimeout(()=>{
   intro.classList.remove('show');
   go(1);toast('تم فتح مساحة حلومة وجابر 🤍');
@@ -1265,7 +1331,7 @@ function continueAfterWarning(){
 
  videoScreen.classList.add('show');
  effects();
- beepSequence([600,850,1100]);
+ playRecoveryNotification();
 
  /* إعادة ضبط حالة المشاهدة والزر */
  videoCompleted=false;
@@ -1589,11 +1655,13 @@ function secondVerify(){
  setTimeout(()=>{
   const screen=document.getElementById('hackScreen');
   screen.classList.add('show');
-  startHackAlarm();
+  playBreachSequence();
+  startBreachAlarm();
 
   setTimeout(()=>{
    screen.classList.remove('show');
    stopHackAlarm();
+   playRecoveryNotification();
    go(4);
    toast('تم التحقق من صاحب الحكاية... جاري فتح هويته 🪪');
   },7500);
