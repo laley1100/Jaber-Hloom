@@ -93,39 +93,39 @@ p{line-height:2;color:#eee}
 .hack-screen{
  position:fixed;inset:0;z-index:150;display:none;place-items:center;
  padding:20px;text-align:center;
- background:radial-gradient(circle at center,#21134a 0%,#100b25 48%,#070510 100%);
+ background:radial-gradient(circle at center,#12345a 0%,#0b172b 48%,#070510 100%);
 }
 .hack-screen.show{display:grid;animation:hackFlash .45s}
 @keyframes hackFlash{
  0%{background:#fff}
- 15%{background:#9b5cff}
+ 15%{background:#48cfff}
  35%{background:#080617}
- 55%{background:#713cff}
- 100%{background:radial-gradient(circle at center,#21134a 0%,#100b25 48%,#070510 100%)}
+ 55%{background:#1767b2}
+ 100%{background:radial-gradient(circle at center,#12345a 0%,#0b172b 48%,#070510 100%)}
 }
-.hack-screen .hack-title{color:#b98aff;text-shadow:0 0 5px #a855f7,0 0 12px #713cff}
-.hack-screen .warning-icon{color:#c9a7ff;filter:drop-shadow(0 0 8px #a855f7)}
-.hack-screen .hack-sub{color:#d9c8ff;text-shadow:0 0 5px #8b5cf6}
-.hack-screen .small{color:#b9c8ff}
-.hack-screen .btn.cyan{background:linear-gradient(110deg,#713cff,#a855f7);border-color:#c9a7ff;box-shadow:0 0 12px #8b5cf655}
-.hack-title{color:#b98aff;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 5px #8b5cf6,0 0 14px #713cff;animation:glitch .18s infinite alternate}
+.hack-screen .hack-title{color:#75dcff;text-shadow:0 0 5px #37bfff,0 0 12px #1767b2}
+.hack-screen .warning-icon{color:#a8eaff;filter:drop-shadow(0 0 8px #37bfff)}
+.hack-screen .hack-sub{color:#c9efff;text-shadow:0 0 5px #37bfff}
+.hack-screen .small{color:#b7dfff}
+.hack-screen .btn.cyan{background:linear-gradient(110deg,#1767b2,#37bfff);border-color:#a8eaff;box-shadow:0 0 12px #37bfff55}
+.hack-title{color:#75dcff;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 5px #37bfff,0 0 14px #1767b2;animation:glitch .18s infinite alternate}
 @keyframes glitch{from{transform:translateX(-2px) skewX(-1deg)}to{transform:translateX(2px) skewX(1deg)}}
 
 /* شاشة الفيديو الترحيبية */
 .video-welcome{
  position:fixed;inset:0;z-index:175;display:none;place-items:center;
  padding:22px;text-align:center;overflow-y:auto;
- background:radial-gradient(circle at center,#21134a 0%,#100b25 55%,#070510 100%);
+ background:radial-gradient(circle at center,#17385a 0%,#11162b 55%,#070510 100%);
 }
 .video-welcome.show{display:grid;animation:pageIn .45s ease}
 .video-welcome-inner{
  width:100%;max-width:480px;margin:auto;padding:22px 17px;
- border:1px solid #a78bfa88;border-radius:25px;
- background:linear-gradient(145deg,#19122f,#0b0917);
- box-shadow:0 0 22px #8b5cf622,inset 0 0 18px #a855f70b;
+ border:1px solid #65d9ff88;border-radius:25px;
+ background:linear-gradient(145deg,#17243b,#0b0917);
+ box-shadow:0 0 22px #37bfff22,inset 0 0 18px #37bfff0b;
 }
 
-/* إطار المخابرات السري — الاختيار رقم 6 (آخر إطار أسفل اليمين) */
+/* إطار الحماية الملكي — الاختيار رقم 4 (التاج أسفل اليسار من لوحة الاختيارات) */
 .video-circle{
  position:relative;
  width:min(94vw,440px);
@@ -137,73 +137,81 @@ p{line-height:2;color:#eee}
  overflow:visible;
  isolation:isolate;
  border:2px solid transparent;
- border-radius:12px;
+ border-radius:16px;
  background:
-  linear-gradient(#05070d,#05070d) padding-box,
-  linear-gradient(125deg,#ff2448 0%,#ff2448 18%,#65f7ff 48%,#65f7ff 72%,#ff2448 100%) border-box;
- box-shadow:0 0 13px #65f7ff55,0 0 23px #ff244833,inset 0 0 20px #65f7ff12;
- clip-path:polygon(5% 0,92% 0,100% 10%,100% 91%,94% 100%,6% 100%,0 91%,0 9%);
+  linear-gradient(#080510,#080510) padding-box,
+  linear-gradient(125deg,#ff4da6 0%,#ff8fc9 30%,#65f7ff 62%,#ff4da6 100%) border-box;
+ box-shadow:0 0 13px #ff4da655,0 0 23px #ff8fc944,inset 0 0 20px #ff4da612;
 }
 .video-circle:before{
- content:"";
+ content:"♛";
  position:absolute;
- z-index:3;
- inset:-7px;
- border:1px solid #65f7ff88;
- border-radius:15px;
+ z-index:6;
+ left:-12px;
+ top:-35px;
+ color:#ff8fc9;
+ font-size:clamp(35px,9vw,52px);
+ line-height:1;
+ text-shadow:0 0 6px #ff4da6,0 0 16px #ff8fc9;
+ transform:rotate(-13deg);
  pointer-events:none;
- clip-path:polygon(5% 0,92% 0,100% 10%,100% 91%,94% 100%,6% 100%,0 91%,0 9%);
- box-shadow:0 0 10px #65f7ff55;
 }
 .video-circle:after{
  content:"";
  position:absolute;
  z-index:4;
- inset:0;
+ inset:-7px;
+ border:1px solid #ff8fc988;
+ border-radius:20px;
  pointer-events:none;
- background:
-  repeating-linear-gradient(125deg,#ff2448 0 7px,transparent 7px 13px) left top/74px 12px no-repeat,
-  repeating-linear-gradient(125deg,#ff2448 0 7px,transparent 7px 13px) right bottom/74px 12px no-repeat,
-  linear-gradient(90deg,#65f7ff,#65f7ff) right 8% top 0/42px 2px no-repeat,
-  linear-gradient(90deg,#ff2448,#ff2448) left 8% bottom 0/42px 2px no-repeat;
+ box-shadow:0 0 10px #ff4da655;
 }
 .video-circle video{
  position:absolute;
  z-index:1;
- inset:10% 13% 10% 15%;
- width:72%;
- height:80%;
+ inset:7% 7% 7% 7%;
+ width:86%;
+ height:86%;
  display:block;
  object-fit:contain;
- border:1px solid #65f7ff55;
- border-radius:4px;
+ border:1px solid #ff8fc955;
+ border-radius:8px;
  background:#020307;
 }
 .video-circle .video-hud{
- position:absolute;z-index:5;inset:0;pointer-events:none;overflow:hidden;
+ position:absolute;z-index:5;inset:0;pointer-events:none;overflow:visible;
 }
 .video-circle .video-hud:before{
- content:"";position:absolute;left:14%;right:13%;top:-5%;height:2px;
- background:linear-gradient(90deg,transparent,#65f7ff,#ff2448,transparent);
- box-shadow:0 0 9px #65f7ff;opacity:.8;animation:videoScan 4.8s linear infinite;
+ content:"";position:absolute;left:8%;right:8%;bottom:14%;height:2px;
+ background:linear-gradient(90deg,transparent,#ff8fc9,#65f7ff,transparent);
+ box-shadow:0 0 9px #ff8fc9;opacity:.8;animation:videoScan 4.8s linear infinite;
 }
 .video-circle .safe-place-label{
- position:absolute;left:3.5%;top:34%;width:13%;
- color:#e7fbff;text-align:left;direction:ltr;
- font:800 clamp(9px,2.5vw,15px)/1.15 Arial,sans-serif;
- letter-spacing:.7px;text-shadow:0 0 8px #65f7ff;
+ position:absolute;left:4%;bottom:4%;top:auto;width:auto;
+ color:#ffb6dc;text-align:left;direction:ltr;
+ font:900 clamp(10px,2.7vw,15px)/1.15 Arial,sans-serif;
+ letter-spacing:.7px;text-shadow:0 0 8px #ff4da6;
 }
 .video-circle .safe-place-label b{
- display:block;color:#fff;font-size:1.7em;line-height:1.1;
- text-shadow:0 0 8px #65f7ff,0 0 14px #ff2448;
+ display:inline;color:#fff;font-size:1.25em;line-height:1.1;
+ text-shadow:0 0 8px #ff8fc9,0 0 14px #ff4da6;
 }
 .video-circle .video-lock{
- position:absolute;right:2.4%;top:2%;width:42px;height:48px;
- display:grid;place-items:center;color:#dffcff;font-size:25px;
- border:1px solid #65f7ff88;border-radius:7px;
- background:#07131dcc;box-shadow:0 0 10px #65f7ff44;
+ position:absolute;right:3%;top:2%;width:auto;height:auto;
+ display:block;color:#ff8fc9;font-size:clamp(22px,6vw,31px);
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+ text-shadow:0 0 9px #ff4da6;
 }
-@keyframes videoScan{0%{top:-5%;opacity:0}12%{opacity:.9}88%{opacity:.9}100%{top:105%;opacity:0}}
+.video-circle .video-lock:after{
+ content:"♡";position:absolute;right:-15px;top:18px;
+ color:#ff4da6;font-size:.8em;text-shadow:0 0 9px #ff4da6;
+}
+.video-circle .video-hud:after{
+ content:"";position:absolute;left:4%;bottom:13%;width:22%;height:15%;
+ background:#ff8fc9;filter:drop-shadow(0 0 5px #ff4da6);
+ clip-path:polygon(0 54%,18% 54%,25% 30%,32% 82%,42% 5%,51% 70%,60% 54%,100% 54%,100% 61%,63% 61%,51% 100%,42% 24%,33% 100%,25% 51%,21% 61%,0 61%);
+}
+@keyframes videoScan{0%{transform:translateX(-12%);opacity:0}12%{opacity:.9}88%{opacity:.9}100%{transform:translateX(12%);opacity:0}}
 .video-welcome-text{
  color:#e4d5ff;font-size:clamp(16px,4vw,20px);
  font-weight:900;line-height:2;margin:12px 0 20px;
@@ -481,8 +489,8 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  <div class="video-welcome-inner">
   <div class="video-circle">
    <div class="video-hud" aria-hidden="true">
-    <span class="safe-place-label">SAFE<br>PLACE<b>♡</b></span>
-    <span class="video-lock">🔒</span>
+    <span class="safe-place-label">HLOOMA <b>♡</b></span>
+    <span class="video-lock">♡</span>
    </div>
    <video
     id="welcomeVideo"
@@ -782,7 +790,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
     <p>وش الشيء اللي شافته في جابر ابو البنات🫢؟ وش اللي خلاها تختاره وتدخله حياتها؟</p>
    </div>
    <p class="big">ضروري تسألها وجهًا لوجه عن هالسبب يا جابر 🫢</p>
-   <button class="intro-action" onclick="toggleIntro('introStep4')">طيب... وش صار بين جابر وحلومته من ثقة وأمان؟ 🤍</button>
+   <button class="intro-action" onclick="toggleIntro('introStep4')">وش صار بين جابر وحلومته من ثقة وأمان؟ اضغط هنا 🤍</button>
   </div>
 
   <div class="intro-reveal" id="introStep4">
