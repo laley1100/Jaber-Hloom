@@ -1031,7 +1031,7 @@ document.addEventListener('click',event=>{
  buttonClickSound();
 },true);
 
-/* إنذار إلكتروني للتهكير مع اهتزاز متزامن *//* إنذار تهكير إلكتروني مستقبلي */
+/* إنذار تهكير إلكتروني مستقبلي */
 let hackAlarmTimer = null;
 let hackVibrationTimer = null;
 let hackAlarmActive = false;
@@ -1041,8 +1041,6 @@ function playHackAlarmPulse(){
  if(!ctx) return;
 
  const now = ctx.currentTime;
-
- /* نغمات رقمية متدرجة */
  const notes = [
   {f:660, t:0,    d:.12},
   {f:880, t:.16,  d:.12},
@@ -1055,20 +1053,14 @@ function playHackAlarmPulse(){
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   const filter = ctx.createBiquadFilter();
-
   const start = now + note.t;
   const end = start + note.d;
 
   osc.type = 'sine';
   osc.frequency.setValueAtTime(note.f,start);
-  osc.frequency.exponentialRampToValueAtTime(
-   note.f * 1.04,
-   end
-  );
-
+  osc.frequency.exponentialRampToValueAtTime(note.f * 1.04,end);
   filter.type = 'lowpass';
   filter.frequency.value = 2200;
-
   gain.gain.setValueAtTime(.0001,start);
   gain.gain.exponentialRampToValueAtTime(.065,start+.025);
   gain.gain.setValueAtTime(.045,end-.035);
@@ -1077,7 +1069,6 @@ function playHackAlarmPulse(){
   osc.connect(filter);
   filter.connect(gain);
   gain.connect(ctx.destination);
-
   osc.start(start);
   osc.stop(end+.02);
  });
@@ -1086,7 +1077,6 @@ function playHackAlarmPulse(){
 function startHackAlarm(){
  stopHackAlarm();
  hackAlarmActive = true;
-
  playHackAlarmPulse();
 
  hackAlarmTimer = setInterval(()=>{
@@ -1097,9 +1087,7 @@ function startHackAlarm(){
   if(navigator.vibrate){
    navigator.vibrate([100,90,100,250]);
    hackVibrationTimer = setInterval(()=>{
-    if(hackAlarmActive){
-     navigator.vibrate([100,90,100,250]);
-    }
+    if(hackAlarmActive) navigator.vibrate([100,90,100,250]);
    },1800);
   }
  }catch(e){}
@@ -1107,34 +1095,16 @@ function startHackAlarm(){
 
 function stopHackAlarm(){
  hackAlarmActive = false;
-
  if(hackAlarmTimer){
   clearInterval(hackAlarmTimer);
   hackAlarmTimer = null;
  }
-
  if(hackVibrationTimer){
   clearInterval(hackVibrationTimer);
   hackVibrationTimer = null;
  }
-
  try{
   if(navigator.vibrate) navigator.vibrate(0);
- }catch(e){}
-};
-
- if(hackAlarmTimer){
-  clearInterval(hackAlarmTimer);
-  hackAlarmTimer=null;
- }
-
- if(hackVibrationTimer){
-  clearInterval(hackVibrationTimer);
-  hackVibrationTimer=null;
- }
-
- try{
-  if(navigator.vibrate)navigator.vibrate(0);
  }catch(e){}
 }
 
