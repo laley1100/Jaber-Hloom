@@ -120,24 +120,25 @@ p{line-height:2;color:#eee}
  box-shadow:0 0 22px #8b5cf622,inset 0 0 18px #a855f70b;
 }
 
-/* إطار الفيديو: بيضاوي بحواف أنعم وارتفاع أقصر قليلًا */
+/* إطار فيديو عمودي منتظم بحواف احترافية */
 .video-circle{
- width:min(78vw,300px);
- height:min(54dvh,470px);
+ position:relative;
+ width:min(78vw,320px);
  aspect-ratio:9 / 16;
- border-radius:48% / 22%;
+ max-height:58dvh;
  overflow:hidden;
- margin:0 auto 20px;
- border:2px solid #b98aff;
- box-shadow:0 0 12px #a855f7,0 0 24px #713cff55;
+ margin:0 auto 22px;
+ border:2px solid #65f7ff;
+ border-radius:22px;
  background:#05030c;
+ box-shadow:0 0 0 5px #65f7ff12,0 10px 32px #0009,0 0 24px #65f7ff33;
 }
 .video-circle video{
  width:100%;
  height:100%;
  display:block;
  object-fit:contain;
- border-radius:inherit;
+ border-radius:20px;
  background:#05030c;
 }
 .video-welcome-text{
@@ -253,7 +254,9 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 .intro-hack.show{display:grid}
 .intro-hack .terminal{max-width:570px;margin:20px auto}
 .intro-hack .hack-title{font-size:clamp(32px,9vw,58px)}
-.extra-launcher{position:fixed;z-index:30;left:12px;bottom:14px;border:1px solid #65f7ff;border-radius:30px;padding:11px 16px;background:linear-gradient(110deg,#07151b,#102a32);color:#d9fdff;font-weight:900;font-size:12px;box-shadow:0 0 12px #65f7ff44;cursor:pointer;animation:archivePulse 2.8s infinite;touch-action:manipulation}
+.archive-entry-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;margin:28px auto 12px;padding:16px 10px;border-top:1px solid #65f7ff30}
+.extra-launcher{position:relative;z-index:2;left:auto;bottom:auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #65f7ff;border-radius:30px;padding:12px 22px;background:linear-gradient(110deg,#07151b,#102a32);color:#d9fdff;font-weight:900;font-size:13px;box-shadow:0 0 12px #65f7ff44;cursor:pointer;animation:archivePulse 2.8s infinite;touch-action:manipulation}
+.archive-entry-wrap .small{margin:0;font-size:11px;color:#b9adcc;text-align:center}
 @keyframes archivePulse{0%,100%{box-shadow:0 0 10px #65f7ff33}50%{box-shadow:0 0 18px #65f7ff77}}
 .extra-overlay{display:none;position:fixed;inset:0;z-index:100;background:#050308f5;overflow-y:auto;padding:22px 13px 40px}
 .extra-overlay.show{display:block;animation:pageIn .35s}
@@ -332,7 +335,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  .balloon-area{gap:14px}
  .balloon{width:75px;height:100px}
  .video-welcome-inner{padding:18px 14px}
- .video-circle{width:min(78vw,300px);height:min(53dvh,450px)}
+ .video-circle{width:min(78vw,320px);max-height:58dvh;height:auto;aspect-ratio:9 / 16}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -443,7 +446,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 </div>
 
 <div class="toast" id="toast"></div>
-<button class="extra-launcher" onclick="openExtraFiles()" aria-label="فتح الأرشيف والمساحات الخاصة">🔐 افتح الأرشيف الخاص ✦</button>
+
 
 <!-- اسرار اضافيه خاصه -->
 <div class="extra-overlay" id="extraOverlay">
@@ -777,6 +780,11 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   <span class="cyan">&gt; مستوى التأثر بحلومة: مرتفع جدًا</span>
  </div>
  <button class="btn" onclick="go(6)">اكتشف عالم حلومة</button>
+
+ <div class="archive-entry-wrap" id="archiveEntry" style="display:none">
+  <button class="extra-launcher" onclick="openExtraFiles()" aria-label="اكتشاف المساحة الخاصة">🔐 اكتشفي المساحة الخاصة</button>
+  <p class="small">تظهر هذه المساحة بعد اكتمال تفاصيل الحكاية 🤍</p>
+ </div>
 </section>
 
 <section class="page" id="p6">
@@ -1031,7 +1039,7 @@ document.addEventListener('click',event=>{
  buttonClickSound();
 },true);
 
-/* إنذار تهكير إلكتروني قوي بنغمة إنذار أمني */
+/* إنذار طوارئ بنمط EAS: نغمتان متزامنتان 853Hz و960Hz */
 let hackAlarmTimer = null;
 let hackVibrationTimer = null;
 let hackAlarmActive = false;
@@ -1041,44 +1049,25 @@ function playHackAlarmPulse(){
  if(!ctx) return;
 
  const now = ctx.currentTime;
- const pulseCount = 6;
+ const duration = 1.85;
 
- /* صفارة أمنية إلكترونية ثنائية النغمة مع نبضات متقطعة */
- for(let i=0;i<pulseCount;i++){
-  const start = now + i * .205;
-  const end = start + .145;
-  const high = i % 2 === 0 ? 1180 : 860;
-
+ [853,960].forEach((frequency,index)=>{
   const osc = ctx.createOscillator();
-  const sub = ctx.createOscillator();
   const gain = ctx.createGain();
-  const filter = ctx.createBiquadFilter();
 
-  osc.type = 'sawtooth';
-  osc.frequency.setValueAtTime(high,start);
-  osc.frequency.exponentialRampToValueAtTime(high * 1.08,end);
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(frequency,now);
 
-  sub.type = 'square';
-  sub.frequency.setValueAtTime(high / 2,start);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(index===0 ? 0.105 : 0.095,now+0.035);
+  gain.gain.setValueAtTime(index===0 ? 0.105 : 0.095,now+duration-0.08);
+  gain.gain.linearRampToValueAtTime(0.0001,now+duration);
 
-  filter.type = 'lowpass';
-  filter.frequency.setValueAtTime(2600,start);
-
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(.13,start + .012);
-  gain.gain.setValueAtTime(.105,end - .025);
-  gain.gain.exponentialRampToValueAtTime(.0001,end);
-
-  osc.connect(filter);
-  sub.connect(filter);
-  filter.connect(gain);
+  osc.connect(gain);
   gain.connect(ctx.destination);
-
-  osc.start(start);
-  sub.start(start);
-  osc.stop(end + .015);
-  sub.stop(end + .015);
- }
+  osc.start(now);
+  osc.stop(now+duration+0.03);
+ });
 }
 
 function startHackAlarm(){
@@ -1089,16 +1078,14 @@ function startHackAlarm(){
 
  hackAlarmTimer = setInterval(()=>{
   if(hackAlarmActive) playHackAlarmPulse();
- },1500);
+ },2350);
 
  try{
   if(navigator.vibrate){
-   navigator.vibrate([180,70,180,70,320]);
+   navigator.vibrate([700,180,700,350]);
    hackVibrationTimer = setInterval(()=>{
-    if(hackAlarmActive){
-     navigator.vibrate([180,70,180,70,320]);
-    }
-   },1800);
+    if(hackAlarmActive) navigator.vibrate([700,180,700,350]);
+   },2350);
   }
  }catch(e){}
 }
@@ -1337,6 +1324,13 @@ function closeVideoWelcome(){
 
 /* المساحات الإضافية */
 function openExtraFiles(){
+ const storyPage=document.getElementById('p5');
+ const finalStoryDetail=document.getElementById('introStep6');
+ if(!identityCompleted || !storyPage || !storyPage.classList.contains('active') ||
+    !finalStoryDetail || !finalStoryDetail.classList.contains('open')){
+  toast('كمّل تفاصيل الحكاية أول يا مسعف قلبي 🤍');
+  return;
+ }
  const overlay=document.getElementById('extraOverlay');
  overlay.classList.add('show');
  overlay.scrollTop=0;
@@ -1363,6 +1357,10 @@ function toggleIntro(id){
  const el=document.getElementById(id);
  el.classList.toggle('open');
  effects();
+ if(id==='introStep6' && el.classList.contains('open')){
+  const archiveEntry=document.getElementById('archiveEntry');
+  if(archiveEntry) archiveEntry.style.display='flex';
+ }
  if(el.classList.contains('open')){
   setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
  }
