@@ -590,7 +590,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
   <div class="orbit-center">🤍</div>
  </div>
- <h1>SAFE  PLACE  </h1>
+ <h1>Safe   PLace  </h1>
  <p class="big"> Hloom 🤍 Jaber   </p>
  <div class="panel">
   <p class="big">ركز يا جابر ... 🫢</p>
@@ -671,7 +671,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
    <div class="identity-line" id="idNickname"><span class="identity-label">بعض مميزات المسعف هذا:</span><span class="identity-value" id="nicknameValue"></span></div>
    <div class="identity-line" id="idZodiac"><span class="identity-label">البرج:</span><span class="identity-value" id="zodiacValue"></span></div>
    <div class="identity-line" id="idSpecial"><span class="identity-label">الحالة:</span><span class="identity-value" id="specialValue"></span></div>
-   <div class="identity-line" id="idSafePlace"><span class="identity-label">الاسم الخاص عند حلومة:</span><span class="identity-value"> SAFE PLACE 🤍</span></div>
+   <div class="identity-line" id="idSafePlace"><span class="identity-label">الاسم الخاص عند حلومة:</span><span class="identity-value"> Safe place 🤍</span></div>
    <div class="identity-finish" id="identityFinish">✓ اكتمل التحقق من هوية صاحب الحكاية</div>
   </div>
   <p class="small">تنبيه: العناد صفة مثبتة عند هذا المسعف  😂</p>
@@ -686,10 +686,10 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 
 <!-- الشاشة الخامسة: الترحيب بجابر بعد الهوية -->
 <section class="page center" id="p5">
- <div class="heart">اهلا مسعف قلبي </div>
+ <div class="heart">اهلا يا مسعف قلبي </div>
  <h1 class="glow">Special story</h1>
  <div class="panel">
-  <h2>لقاء ما كان ب الحسبان 🤍</h2>
+  <h2>لقاء تفاصيله غريبه وما كان ب الحسبان 🤍</h2>
   <p class="big">قبل ما يظهر جابر في حياة حلومه الكتكوته...</p>
   <p>أحلام بحياتها ما كانت تعطي أحد وجه، وكثير حاولوا يلفتوا انتباهها، لكنها ما كانت تفتح الباب لأي أحد .</p>
   <p>كانت عايشة حياتها، وعندها عالمها الخاص، وما كانت تتخيل إن شخصًا ممكن يغيّر نظرتها   .</p>
@@ -698,7 +698,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   <div class="intro-reveal" id="introStep2">
    <h3>جابر؟ كان مجرد شخص عادي جدا بالنسبه لحلومه! 🫢</h3>
    <p>حتى جابر نفسه ما كان في بال أحلام إنها ممكن تصير حبيبته او ممكن تحبه لانه ابدا شخص مختلف عن الي ممكن تحبه، أو حتى تتكلم معه وتدخل معه في حكاية تخصهم.</p>
-   <p>ما كانت تتوقع إن المسعف اللي قابلته في ظروف عادية يصير له كل هالمكانه في قلبها.</p>
+   <p>ما كانت تتوقع إن المسعف اللي قابلته في ظروف غريبه وطارئه و يصير له كل هالمكانه في قلبها.</p>
    <button class="intro-action" onclick="toggleIntro('introStep3')">وليش جابر بالذات؟ اضغط هنا 💗</button>
   </div>
 
@@ -709,7 +709,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
    <p>لكن جابر اختارته وصار له شعور ومكانة ما عرفت حلومة تشرحها بالكلام.</p>
    <div class="extra-banner">
     <h3>وهنا السؤال اللي يحتاج إجابة من حلومة نفسها...</h3>
-    <p>وش الشيء اللي شافته في جابر ابو البنات🫢؟ وش اللي خلاه مختلفًا وتدخله حياتها؟</p>
+    <p>وش الشيء اللي شافته في جابر ابو البنات🫢؟ وش اللي خلاها تختاره وتدخله حياتها؟</p>
    </div>
    <p class="big">ضروري تسألها وجهًا لوجه عن هالسبب يا جابر 🫢</p>
    <button class="intro-action" onclick="toggleIntro('introStep4')">طيب... وش صار بين جابر وحلومته من ثقة وأمان؟ 🤍</button>
@@ -1199,9 +1199,9 @@ function nicknameVerify(){
  const field=document.getElementById('nicknameAnswer');
  const val=normalize(field.value);
  const msg=document.getElementById('nicknameMsg');
- const accepted=['مسعف قلبي','حبيبي الحلو'];
+ const accepted=['يا مسعف قلبي','حبيبي الحلو'];
  if(!val){msg.textContent='اكتب اللقب يا جابر 😂';field.focus();effects();return}
- if(!accepted.includes(val)){msg.textContent='غلط يا بيبي نو فكر شويا اممم ياترا اي جابر انتا الصاحي او ابو عصير🫢';field.focus();effects();return}
+ if(!accepted.includes(val)){msg.textContent='غلط يا بيبي نو فكر شويا اممم ياترا اي جابر انتا الصاحي او ابو عصير بغششك شوي كالعاده اممم اكتب يا مسعف قلبي او حبيبي الحلو كذا حلوه تدلعك🫢';field.focus();effects();return}
  msg.textContent='تم قبول اللقب السري 🤍';
  effects();showNicknameWarning();
 }
