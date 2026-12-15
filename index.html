@@ -1031,68 +1031,97 @@ document.addEventListener('click',event=>{
  buttonClickSound();
 },true);
 
-/* إنذار إلكتروني للتهكير مع اهتزاز متزامن */
-let hackAlarmTimer=null;
-let hackVibrationTimer=null;
-let hackAlarmActive=false;
+/* إنذار إلكتروني للتهكير مع اهتزاز متزامن *//* إنذار تهكير إلكتروني مستقبلي */
+let hackAlarmTimer = null;
+let hackVibrationTimer = null;
+let hackAlarmActive = false;
 
 function playHackAlarmPulse(){
- const ctx=getAudioContext();
- if(!ctx)return;
+ const ctx = getAudioContext();
+ if(!ctx) return;
 
- const now=ctx.currentTime;
- const frequencies=[920,420,1080,520];
+ const now = ctx.currentTime;
 
- frequencies.forEach((frequency,index)=>{
-  const start=now+index*.16;
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
+ /* نغمات رقمية متدرجة */
+ const notes = [
+  {f:660, t:0,    d:.12},
+  {f:880, t:.16,  d:.12},
+  {f:1175,t:.32,  d:.16},
+  {f:880, t:.58,  d:.12},
+  {f:1320,t:.74,  d:.20}
+ ];
 
-  osc.type='sawtooth';
-  osc.frequency.setValueAtTime(frequency,start);
+ notes.forEach(note=>{
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+
+  const start = now + note.t;
+  const end = start + note.d;
+
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(note.f,start);
   osc.frequency.exponentialRampToValueAtTime(
-   frequency*0.72,
-   start+.13
+   note.f * 1.04,
+   end
   );
 
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(.075,start+.018);
-  gain.gain.setValueAtTime(.055,start+.075);
-  gain.gain.exponentialRampToValueAtTime(.0001,start+.15);
+  filter.type = 'lowpass';
+  filter.frequency.value = 2200;
 
-  osc.connect(gain);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.065,start+.025);
+  gain.gain.setValueAtTime(.045,end-.035);
+  gain.gain.exponentialRampToValueAtTime(.0001,end);
+
+  osc.connect(filter);
+  filter.connect(gain);
   gain.connect(ctx.destination);
 
   osc.start(start);
-  osc.stop(start+.16);
+  osc.stop(end+.02);
  });
 }
 
 function startHackAlarm(){
  stopHackAlarm();
- hackAlarmActive=true;
+ hackAlarmActive = true;
 
  playHackAlarmPulse();
 
- hackAlarmTimer=setInterval(()=>{
-  if(!hackAlarmActive)return;
-  playHackAlarmPulse();
- },850);
+ hackAlarmTimer = setInterval(()=>{
+  if(hackAlarmActive) playHackAlarmPulse();
+ },1500);
 
  try{
   if(navigator.vibrate){
-   navigator.vibrate([220,100,220,100,400,150,220]);
-   hackVibrationTimer=setInterval(()=>{
+   navigator.vibrate([100,90,100,250]);
+   hackVibrationTimer = setInterval(()=>{
     if(hackAlarmActive){
-     navigator.vibrate([220,100,220,100,400,150,220]);
+     navigator.vibrate([100,90,100,250]);
     }
-   },1700);
+   },1800);
   }
  }catch(e){}
 }
 
 function stopHackAlarm(){
- hackAlarmActive=false;
+ hackAlarmActive = false;
+
+ if(hackAlarmTimer){
+  clearInterval(hackAlarmTimer);
+  hackAlarmTimer = null;
+ }
+
+ if(hackVibrationTimer){
+  clearInterval(hackVibrationTimer);
+  hackVibrationTimer = null;
+ }
+
+ try{
+  if(navigator.vibrate) navigator.vibrate(0);
+ }catch(e){}
+};
 
  if(hackAlarmTimer){
   clearInterval(hackAlarmTimer);
