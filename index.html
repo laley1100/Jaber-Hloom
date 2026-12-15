@@ -120,25 +120,48 @@ p{line-height:2;color:#eee}
  box-shadow:0 0 22px #8b5cf622,inset 0 0 18px #a855f70b;
 }
 
-/* إطار فيديو عمودي منتظم بحواف احترافية */
+/* إطار فيديو هكر مبتكر: أصغر، بزوايا HUD، ومن دون تغطية الوجه أو السماعات */
 .video-circle{
  position:relative;
- width:min(78vw,320px);
+ isolation:isolate;
+ width:min(68vw,280px);
  aspect-ratio:9 / 16;
- max-height:58dvh;
+ max-height:54dvh;
  overflow:hidden;
  margin:0 auto 22px;
- border:2px solid #65f7ff;
- border-radius:22px;
- background:#05030c;
- box-shadow:0 0 0 5px #65f7ff12,0 10px 32px #0009,0 0 24px #65f7ff33;
+ padding:8px;
+ border:1px solid transparent;
+ border-radius:19px;
+ background:linear-gradient(#05030c,#05030c) padding-box,
+            linear-gradient(145deg,#65f7ff 0%,#8b5cf6 42%,#ff416c 72%,#65f7ff 100%) border-box;
+ box-shadow:0 0 0 4px #65f7ff0d,0 10px 28px #000b,0 0 20px #65f7ff25;
+}
+.video-circle::before{
+ content:"";
+ position:absolute;
+ inset:3px;
+ z-index:3;
+ pointer-events:none;
+ border-radius:14px;
+ background:
+  linear-gradient(#65f7ff,#65f7ff) left top/23px 2px no-repeat,
+  linear-gradient(#65f7ff,#65f7ff) left top/2px 23px no-repeat,
+  linear-gradient(#8b5cf6,#8b5cf6) right top/23px 2px no-repeat,
+  linear-gradient(#8b5cf6,#8b5cf6) right top/2px 23px no-repeat,
+  linear-gradient(#ff416c,#ff416c) left bottom/23px 2px no-repeat,
+  linear-gradient(#ff416c,#ff416c) left bottom/2px 23px no-repeat,
+  linear-gradient(#65f7ff,#65f7ff) right bottom/23px 2px no-repeat,
+  linear-gradient(#65f7ff,#65f7ff) right bottom/2px 23px no-repeat;
+ filter:drop-shadow(0 0 3px #65f7ff99);
 }
 .video-circle video{
+ position:relative;
+ z-index:1;
  width:100%;
  height:100%;
  display:block;
  object-fit:contain;
- border-radius:20px;
+ border-radius:12px;
  background:#05030c;
 }
 .video-welcome-text{
@@ -254,7 +277,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 .intro-hack.show{display:grid}
 .intro-hack .terminal{max-width:570px;margin:20px auto}
 .intro-hack .hack-title{font-size:clamp(32px,9vw,58px)}
-.archive-entry-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;margin:28px auto 12px;padding:16px 10px;border-top:1px solid #65f7ff30}
+.archive-entry-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:9px;margin:30px auto 24px;padding:18px 10px 8px;border-top:1px solid #65f7ff30;position:relative;clear:both}
 .extra-launcher{position:relative;z-index:2;left:auto;bottom:auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #65f7ff;border-radius:30px;padding:12px 22px;background:linear-gradient(110deg,#07151b,#102a32);color:#d9fdff;font-weight:900;font-size:13px;box-shadow:0 0 12px #65f7ff44;cursor:pointer;animation:archivePulse 2.8s infinite;touch-action:manipulation}
 .archive-entry-wrap .small{margin:0;font-size:11px;color:#b9adcc;text-align:center}
 @keyframes archivePulse{0%,100%{box-shadow:0 0 10px #65f7ff33}50%{box-shadow:0 0 18px #65f7ff77}}
@@ -781,10 +804,6 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  </div>
  <button class="btn" onclick="go(6)">اكتشف عالم حلومة</button>
 
- <div class="archive-entry-wrap" id="archiveEntry" style="display:none">
-  <button class="extra-launcher" onclick="openExtraFiles()" aria-label="اكتشاف المساحة الخاصة">🔐 اكتشفي المساحة الخاصة</button>
-  <p class="small">تظهر هذه المساحة بعد اكتمال تفاصيل الحكاية 🤍</p>
- </div>
 </section>
 
 <section class="page" id="p6">
@@ -946,6 +965,12 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  </div>
  <button class="btn" onclick="go(7)">ارجع للأرشيف الكيوت 📸</button>
  <button class="btn secondary" onclick="go(1)">ارجع لبوابة الدخول 🔐</button>
+
+ <div class="archive-entry-wrap" id="archiveEntry">
+  <div class="eyebrow">PRIVATE ACCESS • FINAL STAGE</div>
+  <button class="extra-launcher" onclick="openExtraFiles()" aria-label="فتح الأرشيف الخاص">🔐 افتح المساحة الخاصة</button>
+  <p class="small">وصلت لنهاية الحكاية... هنا تبدأ التفاصيل الخاصة 🤍</p>
+ </div>
 </section>
 
 <footer>   مسعف قلبي 🤍حلومه</footer>
@@ -1324,11 +1349,9 @@ function closeVideoWelcome(){
 
 /* المساحات الإضافية */
 function openExtraFiles(){
- const storyPage=document.getElementById('p5');
- const finalStoryDetail=document.getElementById('introStep6');
- if(!identityCompleted || !storyPage || !storyPage.classList.contains('active') ||
-    !finalStoryDetail || !finalStoryDetail.classList.contains('open')){
-  toast('كمّل تفاصيل الحكاية أول يا مسعف قلبي 🤍');
+ const finalPage=document.getElementById('p12');
+ if(!identityCompleted || !finalPage || !finalPage.classList.contains('active')){
+  toast('كمّل تفاصيل الحكاية للنهاية أول يا مسعف قلبي 🤍');
   return;
  }
  const overlay=document.getElementById('extraOverlay');
