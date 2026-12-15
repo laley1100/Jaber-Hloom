@@ -495,26 +495,6 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
-/* FRAME 04 — ROYAL PROTECTION: crown + pink hearts + hacker HUD */
-.video-circle{
- border:2px solid #ff8fc9;
- border-radius:20px;
- background:linear-gradient(#050711,#050711) padding-box,linear-gradient(145deg,#ff4da6,#ffd28b 28%,#37bfff 68%,#ff4da6) border-box;
- box-shadow:0 0 13px #ff4da677,0 0 27px #37bfff55,inset 0 0 18px #37bfff12;
-}
-.video-circle:before{content:"";left:-9px;top:-9px;width:25px;height:25px;border:0;border-radius:0;background:none;filter:none}
-.video-circle:after{inset:-8px;border:1px solid #ff8fc9;border-radius:24px;border-style:solid;box-shadow:0 0 12px #ff4da677,0 0 20px #37bfff33;animation:videoBorderSpin 18s linear infinite}
-.video-circle .video-hud{background:none}
-.video-circle .video-hud:before{display:none}
-.video-circle .video-hud:after{left:5%;right:auto;bottom:8%;width:27%;height:18px;background:#ff8fc9;filter:drop-shadow(0 0 6px #ff4da6);clip-path:polygon(0 48%,20% 48%,27% 10%,34% 90%,42% 48%,60% 48%,68% 0,76% 100%,83% 48%,100% 48%,100% 62%,83% 62%,76% 100%,68% 20%,60% 62%,42% 62%,34% 100%,27% 30%,20% 62%,0 62%)}
-.video-circle .royal-crown{position:absolute;z-index:12;left:-12px;top:-34px;color:#ffd28b;font:900 42px/1 Georgia,serif;text-shadow:0 0 5px #ffd28b,0 0 13px #ff4da6;transform:rotate(-12deg)}
-.video-circle .royal-hearts{position:absolute;z-index:12;right:-17px;top:9%;color:#ff8fc9;font:900 24px/1.25 Georgia,serif;text-shadow:0 0 7px #ff4da6,0 0 14px #ff8fc9;animation:royalHeartGlow 2s ease-in-out infinite}
-.video-circle .royal-ecg{position:absolute;z-index:12;left:5%;bottom:4%;color:#ff8fc9;font:900 34px/1 monospace;text-shadow:0 0 8px #ff4da6}
-.video-circle .video-tech-top{top:4%;left:5%;font-size:7px;color:#b9f5ff;border-color:#37bfff88}
-.video-circle .video-tech-bottom{bottom:1%;left:35%;right:5%;font-size:6px;color:#ffc5e2;border-color:#ff8fc977}
-.video-circle .video-lock,.video-circle .safe-place-label{display:none!important}
-@keyframes royalHeartGlow{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.08)}}
-@media(max-width:380px){.video-circle .royal-crown{font-size:36px;top:-29px}.video-circle .royal-hearts{right:-13px;font-size:20px}.video-circle .video-tech-bottom{font-size:5px}}
 </style>
 </head>
 
@@ -541,7 +521,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
     وقد تظهر بعض المعلومات تدريجيًا بعد إتمام مراحل التحقق.
     <br>تابع بحذر 
    </p>
-   <button class="btn" id="gateNextBtn" type="button">قرأت التنبيه موافق    ←</button>
+   <button class="btn" id="gateNextBtn" type="button" onclick="showJaberGate()">قرأت التنبيه موافق    ←</button>
   </div>
 
   <div class="gate-step" id="gatePermission">
@@ -591,11 +571,19 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 <!-- شاشة الفيديو الترحيبية بعد الضغط على زر الاستعادة -->
 <div class="video-welcome" id="videoWelcome">
  <div class="video-welcome-inner">
-  <div class="video-circle">
-   <div class="video-hud" aria-hidden="true">
-    <span class="royal-crown">♛</span>
-    <span class="royal-hearts">♡<br>♡</span>
-    <span class="royal-ecg">⌁</span>
+  <div class="video-circle frame-royal-04">
+      <div class="royal04-crown" aria-hidden="true">
+    <svg viewBox="0 0 100 72" role="presentation">
+     <path d="M8 18 L27 43 L49 7 L72 43 L92 16 L84 59 L17 59 Z" fill="#ff4da6" fill-opacity=".10" stroke="#ff8fc9" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M17 64 H85" stroke="#ff8fc9" stroke-width="5" stroke-linecap="round"/>
+     <circle cx="8" cy="15" r="5" fill="#fff0fa"/><circle cx="49" cy="6" r="5" fill="#fff0fa"/><circle cx="93" cy="13" r="5" fill="#fff0fa"/>
+    </svg>
+   </div>
+   <div class="royal04-hearts" aria-hidden="true">
+    <svg viewBox="0 0 62 78"><path d="M30 69 C24 59 5 47 5 27 C5 7 27 3 31 22 C38 3 58 8 57 27 C56 47 38 60 30 69Z"/><path d="M48 77 C44 70 34 63 34 53 C34 43 46 40 49 50 C53 40 63 44 62 54 C61 64 53 72 48 77Z"/></svg>
+   </div>
+   <div class="royal04-ecg" aria-hidden="true"></div>
+<div class="video-hud" aria-hidden="true">
     <span class="video-tech-top">CAM.FEED // 01<br>ENCRYPTED STREAM</span>
     <span class="video-tech-bottom">PULSE SIGNAL <i></i> LINK: STABLE</span>
    </div>
@@ -799,7 +787,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   <h2 class="glow">جابر حبيب حلومه</h2>
   <span class="tag">المسعف جابر</span><span class="tag">دلّوعة جابر</span><span class="tag">MY SAFE PLACE 🤍</span>
  </div>
- <button class="btn" onclick="go(2);effects()">ابدأ التحقق 🔓</button>
+ <button class="btn" type="button" onclick="go(2)">ابدأ التحقق 🔓</button>
  <p class="small">تنبيه: الدخول قد يسبب ابتسامة غير مبررة 😂</p>
 </section>
 
@@ -1147,6 +1135,24 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 </main>
 <style>
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* FRAME 04 — selected royal protection design, faithfully recreated */
+.video-circle.frame-royal-04{position:relative;isolation:isolate;overflow:visible;border:3px solid #ff4da6;border-radius:3px;background:#05040a;box-shadow:0 0 7px #ff4da6,0 0 18px #ff4da688,inset 0 0 14px #ff4da622;outline:0;animation:royal04Glow 3s ease-in-out infinite}
+.video-circle.frame-royal-04:after{content:"";position:absolute;z-index:4;inset:-8px;border:2px solid #ff8fc9;border-radius:4px;pointer-events:none;box-shadow:0 0 8px #ff4da6,0 0 18px #ff4da655;clip-path:polygon(0 0,35% 0,35% 1.5%,65% 1.5%,65% 0,100% 0,100% 100%,76% 100%,76% 98.5%,24% 98.5%,24% 100%,0 100%)}
+.video-circle.frame-royal-04:before{content:"";position:absolute;z-index:7;left:-12px;top:10%;width:7px;height:78%;background:repeating-linear-gradient(to bottom,#ff8fc9 0 5px,transparent 5px 12px);filter:drop-shadow(0 0 5px #ff4da6);pointer-events:none}
+.video-circle.frame-royal-04 video{inset:3.2%;width:93.6%;height:93.6%;border:1px solid #ff8fc977;border-radius:0;object-fit:contain;background:#020207}
+.video-circle.frame-royal-04 .video-hud{z-index:5;inset:0;overflow:visible;background:repeating-linear-gradient(0deg,transparent 0 8px,#ff8fc90a 9px 10px)}
+.video-circle.frame-royal-04 .video-hud:before{content:"";position:absolute;left:4%;right:4%;top:0;bottom:auto;height:3px;background:linear-gradient(90deg,#ff4da6,transparent 25%,#ff8fc9 70%,transparent);box-shadow:0 0 8px #ff4da6;animation:none}
+.video-circle.frame-royal-04 .video-hud:after{display:none}
+.video-circle.frame-royal-04 .video-tech-top{top:4%;left:6%;z-index:10;padding:3px 5px;font-size:7px;color:#ffd6ea;background:#120712dd;border:1px solid #ff8fc977;box-shadow:0 0 8px #ff4da633}
+.video-circle.frame-royal-04 .video-tech-bottom,.video-circle.frame-royal-04 .video-lock{display:none!important}
+.royal04-crown{position:absolute;z-index:14;left:-20px;top:-24px;width:66px;height:49px;transform:rotate(-13deg);pointer-events:none;filter:drop-shadow(0 0 5px #ff4da6) drop-shadow(0 0 10px #ff8fc9)}
+.royal04-crown svg{display:block;width:100%;height:100%;overflow:visible}
+.royal04-hearts{position:absolute;z-index:14;right:-19px;top:5%;width:48px;height:67px;pointer-events:none;filter:drop-shadow(0 0 5px #ff4da6) drop-shadow(0 0 9px #ff8fc9)}
+.royal04-hearts svg{width:100%;height:100%;overflow:visible;fill:#ff8fc9;fill-opacity:.16;stroke:#ff8fc9;stroke-width:3}
+.royal04-ecg{position:absolute;z-index:14;left:4%;bottom:3.2%;width:31%;height:22px;pointer-events:none;background:#ff8fc9;filter:drop-shadow(0 0 5px #ff4da6);clip-path:polygon(0 48%,17% 48%,24% 15%,31% 88%,39% 0,48% 100%,56% 48%,100% 48%,100% 60%,57% 60%,48% 100%,39% 20%,31% 100%,24% 35%,17% 60%,0 60%)}
+@keyframes royal04Glow{0%,100%{box-shadow:0 0 7px #ff4da6,0 0 18px #ff4da688,inset 0 0 14px #ff4da622}50%{box-shadow:0 0 12px #ff4da6,0 0 25px #ff4da6cc,inset 0 0 18px #ff4da644}}
+@media(max-width:380px){.royal04-crown{width:58px;height:44px;left:-17px;top:-21px}.royal04-hearts{right:-15px;width:40px;height:59px}.royal04-ecg{height:18px}}
 </style>
 
 <script>
@@ -1487,23 +1493,14 @@ function showJaberGate(){
  if(!welcome||!permission)return;
  welcome.classList.remove('active');
  permission.classList.add('active');
+ const warning=document.getElementById('warningScreen');
+ const box=document.querySelector('.warning-box');
+ if(warning)warning.scrollTop=0;
+ if(box)box.scrollTop=0;
  effects();
 }
 
-/* ربط مباشر لزر أول شاشة */
-const firstGateButton=document.getElementById('gateNextBtn');
-if(firstGateButton){
- firstGateButton.addEventListener('click',function(){
-  const welcome=document.getElementById('gateWelcome');
-  const permission=document.getElementById('gatePermission');
-  if(!welcome||!permission)return;
-  welcome.classList.remove('active');
-  permission.classList.add('active');
-  document.getElementById('warningScreen').scrollTop=0;
-  document.querySelector('.warning-box').scrollTop=0;
-  effects();
- });
-}
+/* زر شاشة التنبيه: انتقال مباشر ومتوافق مع اللمس */
 
 function showSweetheartCheck(){
  document.getElementById('gatePermission').classList.remove('active');
@@ -2080,4 +2077,6 @@ document.getElementById('lastAnswer').addEventListener('keydown',e=>{if(e.key===
 
 /* تجهيز معرض الصور */
 renderCarousel();
-</script
+</script>
+</body>
+</html>
