@@ -139,6 +139,7 @@ p{line-height:2;color:#eee}
 .hack-title{color:#75dcff;font-size:clamp(38px,10vw,70px);font-weight:900;text-shadow:0 0 5px #37bfff,0 0 14px #1767b2;animation:glitch .18s infinite alternate}
 @keyframes glitch{from{transform:translateX(-2px) skewX(-1deg)}to{transform:translateX(2px) skewX(1deg)}}
 
+.hack-mark{width:76px;height:76px;margin:0 auto 14px;display:grid;place-items:center;border:1px solid #37bfff;border-radius:18px;color:#75dcff;background:linear-gradient(145deg,#071629,#101020);font:900 27px ui-monospace,monospace;letter-spacing:-3px;box-shadow:0 0 18px #37bfff66,inset 0 0 16px #37bfff22;transform:rotate(-4deg)}
 /* شاشة الفيديو الترحيبية */
 .video-welcome{
  position:fixed;inset:0;z-index:175;display:none;place-items:center;
@@ -252,6 +253,26 @@ p{line-height:2;color:#eee}
 .video-circle .video-lock{z-index:9;right:5%;top:4%;padding:3px 7px;border:1px solid #37bfff88;border-radius:6px;background:#06111dcc;color:#75dcff;font-size:10px;font-family:monospace;letter-spacing:1px}
 .video-circle .video-lock:before{content:"LIVE • SECURE"}
 .video-circle .video-lock:after{content:""}
+/* طبقات إطار HLOOMA: واجهة مطوّرة بأسلوب Cyberpunk / hacker girl */
+.video-circle{border-width:2px;outline:1px solid #ff8fc955;outline-offset:5px}
+.video-circle:after{inset:-11px;border:1px solid #37bfff88;border-radius:25px;box-shadow:0 0 14px #37bfff55, inset 0 0 12px #ff4da622}
+.video-circle .video-hud:after{
+ left:7%;bottom:12%;width:86%;height:18px;
+ clip-path:polygon(0 48%,8% 48%,10% 12%,12% 88%,14% 48%,24% 48%,27% 0,30% 100%,33% 48%,43% 48%,46% 20%,49% 78%,52% 48%,64% 48%,67% 5%,70% 95%,73% 48%,88% 48%,91% 25%,94% 72%,96% 48%,100% 48%,100% 62%,96% 62%,94% 88%,91% 42%,88% 62%,73% 62%,70% 100%,67% 18%,64% 62%,52% 62%,49% 92%,46% 34%,43% 62%,33% 62%,30% 100%,27% 18%,24% 62%,14% 62%,12% 100%,10% 30%,8% 62%,0 62%);
+ animation:heartbeatTrace 2.4s ease-in-out infinite;
+}
+.video-circle .video-tech-top,.video-circle .video-tech-side,.video-circle .video-tech-bottom{
+ position:absolute;z-index:10;pointer-events:none;color:#9cecff;
+ font:700 8px/1.55 ui-monospace,Consolas,monospace;letter-spacing:1px;
+ text-shadow:0 0 7px #37bfff;background:#06111ddd;border:1px solid #37bfff77;
+ box-shadow:0 0 10px #37bfff22;padding:5px 7px;border-radius:4px;
+}
+.video-circle .video-tech-top{top:4%;left:5%;text-align:left}
+.video-circle .video-tech-side{right:-22px;top:34%;writing-mode:vertical-rl;transform:rotate(180deg);color:#ffb6dc;border-color:#ff8fc977;text-shadow:0 0 7px #ff4da6}
+.video-circle .video-tech-bottom{left:5%;right:5%;bottom:2%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:7px;color:#ffc5e2;border-color:#ff8fc977}
+.video-circle .video-tech-bottom i{display:inline-block;width:36px;height:9px;border-top:2px solid #ff8fc9;border-bottom:1px solid #ff8fc966;clip-path:polygon(0 45%,20% 45%,28% 0,37% 100%,47% 30%,57% 70%,66% 45%,100% 45%,100% 65%,66% 65%,57% 90%,47% 50%,37% 100%,28% 20%,20% 65%,0 65%);background:#ff8fc9;filter:drop-shadow(0 0 4px #ff4da6)}
+@keyframes heartbeatTrace{0%,100%{opacity:.68;filter:drop-shadow(0 0 3px #ff4da6)}50%{opacity:1;filter:drop-shadow(0 0 9px #ff4da6)}}
+@media(max-width:380px){.video-circle .video-tech-side{right:-16px;font-size:7px}.video-circle .video-tech-top{font-size:7px}}
 @keyframes videoPulse{50%{opacity:.35}}
 @keyframes videoBorderSpin{to{filter:hue-rotate(360deg)}}
 @keyframes videoScanVertical{0%{transform:translateY(-110%);opacity:0}15%,85%{opacity:.9}100%{transform:translateY(110%);opacity:0}}
@@ -533,8 +554,11 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  <div class="video-welcome-inner">
   <div class="video-circle">
    <div class="video-hud" aria-hidden="true">
-    <span class="safe-place-label">HLOOMA <b>♡</b></span>
-    <span class="video-lock">♡</span>
+    <span class="safe-place-label">HLOOMA <b>// ROOT ACCESS</b></span>
+    <span class="video-lock">SECURE LINK</span>
+    <span class="video-tech-top">SYS.ID // HL-01<br>ENCRYPTED CHANNEL</span>
+    <span class="video-tech-side">0x48&nbsp; 0x4C&nbsp; 0x4F&nbsp; 0x4F<br>TRACE: BLOCKED</span>
+    <span class="video-tech-bottom">HEARTBEAT MONITOR <i></i> SIGNAL: STABLE</span>
    </div>
    <video
     id="welcomeVideo"
@@ -558,7 +582,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  <div>
   <div class="hack-title">تم التهكير بنجاح!</div>
   <p class="hack-sub">تم تهكير قلب جابر  بنجاح ❤️‍🔥</p>
-  <div class="heart">🤍</div>
+  <div class="hack-mark" aria-hidden="true">&lt;/&gt;</div>
   <p>تم الاختراق وانهار نظام المكابرة عند جابر من تأثير حلومة 😂🤍</p>
   <p class="small">جاري فتح الهوية الرقمية لصاحب الحكاية للتحقق...</p>
  </div>
@@ -1283,7 +1307,40 @@ function startHackAlarm(){
  }catch(e){}
 }
 
-/* إنذار اختراق منفصل: صفارة متصاعدة/هابطة بدل تكرار نغمة EAS */
+/* تنبيه اختراق ناعم: نغمات رقمية هادئة بدل الصفارات الحادة */
+function startBreachAlarm(){
+ stopHackAlarm();
+ hackAlarmActive=true;
+ const ctx=getAudioContext();
+ if(!ctx)return;
+ const now=ctx.currentTime;
+ // ثلاث نقرات إلكترونية دافئة بصوت منخفض، مثل تأكيد دخول نظام آمن.
+ [523.25,659.25,783.99].forEach((hz,index)=>{
+  const start=now+index*.16;
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  const filter=ctx.createBiquadFilter();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(hz,start);
+  osc.frequency.exponentialRampToValueAtTime(hz*1.025,start+.16);
+  filter.type='lowpass';filter.frequency.setValueAtTime(1800,start);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.linearRampToValueAtTime(.038,start+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.34);
+  osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+  osc.start(start);osc.stop(start+.36);
+ });
+ // لمعة رقمية قصيرة وخافتة في النهاية.
+ const tail=ctx.createOscillator(), tailGain=ctx.createGain();
+ tail.type='triangle';tail.frequency.setValueAtTime(1174.66,now+.52);
+ tailGain.gain.setValueAtTime(.0001,now+.52);
+ tailGain.gain.linearRampToValueAtTime(.018,now+.55);
+ tailGain.gain.exponentialRampToValueAtTime(.0001,now+.78);
+ tail.connect(tailGain);tailGain.connect(ctx.destination);
+ tail.start(now+.52);tail.stop(now+.8);
+ try{if(navigator.vibrate)navigator.vibrate([35,45,35])}catch(e){}
+}
+
 function startBreachAlarm(){
  stopHackAlarm();
  hackAlarmActive=true;
