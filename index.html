@@ -111,6 +111,28 @@ p{line-height:2;color:#eee}
 @keyframes emsScan{from{top:17%;opacity:.35}to{top:77%;opacity:1}}
 .ems-status{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#b7eaff;font:800 9px monospace;letter-spacing:.7px}
 .ems-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#64ff9b;box-shadow:0 0 8px #64ff9b;margin-right:5px}
+
+/* بوابة هكر طولية بدل أيقونة السيارة/الإسعاف */
+.hacker-ems-visual{width:min(78vw,330px,calc(58dvh * 9 / 16));height:auto;aspect-ratio:9/16;margin:22px auto 28px;border-radius:12px;background:radial-gradient(ellipse at 50% 42%,#102c3b 0%,#07121c 43%,#03070d 100%);box-shadow:0 0 28px #37bfff35,0 0 65px #ff8fc91a,inset 0 0 35px #37bfff18;clip-path:none;border:1px solid #58eaff99}
+.hacker-ems-visual:before{inset:9px;border:1px solid #37bfff66;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
+.hacker-ems-visual:after{left:5%;right:5%;top:0;height:100%;background:repeating-linear-gradient(0deg,transparent 0 8px,#37bfff09 9px 10px);opacity:.7}
+.ems-crown{position:absolute;top:12%;left:50%;transform:translateX(-50%);font-size:36px;color:#ffd28b;text-shadow:0 0 8px #ffd28b,0 0 22px #ff8fc9;z-index:3;animation:crownGlow 2.4s ease-in-out infinite}
+@keyframes crownGlow{50%{filter:brightness(1.6);transform:translateX(-50%) translateY(-4px)}}
+.ems-main-icon{top:38%;font:900 clamp(22px,6vw,30px) ui-monospace,monospace;letter-spacing:3px;color:#e8fbff;text-shadow:0 0 8px #37bfff,0 0 22px #37bfff;white-space:nowrap;animation:glitchWord 4s infinite}
+@keyframes glitchWord{0%,94%,100%{text-shadow:0 0 8px #37bfff,0 0 22px #37bfff}95%{text-shadow:-3px 0 #ff4da6,3px 0 #65f7ff}}
+.ems-subtitle{position:absolute;top:46%;left:0;right:0;text-align:center;color:#75ffb5;font:800 8px ui-monospace,monospace;letter-spacing:2px;z-index:3}
+.ems-heartline{position:absolute;top:56%;left:12%;right:12%;height:42px;overflow:hidden;border-top:1px solid #37bfff33;border-bottom:1px solid #37bfff33;z-index:3}
+.ems-heartline:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#37bfff18,transparent);animation:heartSweep 2.3s linear infinite}
+.ems-heartline span{position:absolute;inset:0;background:#65f7ff;clip-path:polygon(0 52%,22% 52%,29% 52%,34% 20%,39% 84%,44% 42%,50% 52%,100% 52%,100% 56%,50% 56%,44% 48%,39% 91%,34% 28%,30% 56%,0 56%);filter:drop-shadow(0 0 5px #65f7ff);animation:ecgFlash 1.5s linear infinite}
+@keyframes heartSweep{to{transform:translateX(100%)}}
+@keyframes ecgFlash{50%{opacity:.45}}
+.ems-code{bottom:15%;font-size:9px;line-height:2.1}
+.ems-status{bottom:7%;font-size:8px}
+.ems-corner{top:7%;font-size:8px}
+.ems-scanline{z-index:4;animation:emsScan 3s ease-in-out infinite alternate}
+.orbit-center.hack-core{border-radius:12px;background:radial-gradient(circle,#123342,#06101a);color:#65f7ff;font:900 28px ui-monospace,monospace;text-shadow:0 0 12px #37bfff;box-shadow:0 0 22px #37bfff66;transform:rotate(45deg)}
+.orbit-center.hack-core span{transform:rotate(-45deg);display:block}
+
 /* الأزرق نفسه يلوّن عناوين وخطوط الشاشات مثل لحظة يا جابر */
 .hacker-blue-title{color:#75dcff!important;text-shadow:0 0 7px #37bfff,0 0 15px #1767b2!important}
 .glow,h1.glow,h2,h3,.big,.brand,.warning-title,.warning-line,.counter,.story-toggle,.tag{ text-shadow:0 0 7px #1767b255; }
@@ -643,6 +665,16 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 #p6 .story-reveal.open p,#p6 .story-reveal.open h3{animation:memoryLineIn .6s both}
 #p6 .story-reveal.open p:nth-of-type(2){animation-delay:.15s}
 @keyframes nodePulse{50%{box-shadow:0 0 18px #37bfff,0 0 28px #ff8fc966;transform:scale(1.25)}}
+
+.puzzle-clue{width:min(100%,310px);margin:12px auto 16px;padding:12px;border:1px solid #37bfff66;border-radius:10px;background:linear-gradient(135deg,#06141d,#0b1d27);display:grid;gap:5px;box-shadow:inset 0 0 18px #37bfff12}
+.puzzle-clue small{font:800 8px ui-monospace,monospace;letter-spacing:1px;color:#75ffb5;direction:ltr}
+.puzzle-clue strong{font:900 27px ui-monospace,monospace;color:#eaffff;letter-spacing:3px;direction:ltr;text-shadow:0 0 10px #37bfff}
+.puzzle-clue i{color:#ff8fc9;font-style:normal}.puzzle-clue span{font-size:10px;color:#9cecff}
+.number-pad{width:min(100%,230px);margin:10px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;direction:ltr}
+.number-pad button{min-height:39px;border:1px solid #37bfff66;border-radius:8px;background:linear-gradient(145deg,#0b202c,#07111a);color:#dffaff;font:900 16px ui-monospace,monospace;box-shadow:inset 0 0 10px #37bfff0b}
+.number-pad button:active{transform:scale(.94);background:#123746}.number-pad .pad-clear{font:800 10px Cairo,sans-serif;color:#ffb5d8}
+.code-entry input{cursor:default}
+
 /* لغز رقمي قابل للحل مع تلميحات وغشّات واضحة */
 .decode-game{direction:rtl!important;text-align:center!important}
 .decode-game .decode-top{direction:ltr}
@@ -810,7 +842,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
    </div>
    <div class="center">
     <div class="orbit-wrap">
-     <div class="orbit"></div><div class="orbit two"></div><div class="orbit-center">🚑</div>
+     <div class="orbit"></div><div class="orbit two"></div><div class="orbit-center hack-core"><span>⌁</span></div>
     </div>
     <span class="tag">قبل المافيا جابر</span>
     <span class="tag">بعد ظهور المسعف: ضياع رسمي 😂</span>
@@ -927,12 +959,14 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 
 <section class="page active center" id="p1">
  <div class="eyebrow">مساحة خاصة للغاية • لا يفتح إلا بإذن حلومة الحلوه</div>
- <div class="hacker-ems-visual" aria-label="واجهة هكر وإسعاف رقمية">
-  <div class="ems-corner ems-corner-a">SYS // 24.01</div>
-  <div class="ems-corner ems-corner-b">SECURE LINK</div>
-  <div class="ems-main-icon">🚑</div>
-  <div class="ems-cross">✚</div>
-  <div class="ems-code ems-code-left">&gt; ACCESS<br>&gt; SCANNING<br>&gt; ONLINE</div>
+ <div class="hacker-ems-visual" aria-label="واجهة هكر رقمية خاصة بحلومة وجابر">
+  <div class="ems-crown">♛</div>
+  <div class="ems-corner ems-corner-a">ROOT://HLOOMA</div>
+  <div class="ems-corner ems-corner-b">PRIVATE LINK</div>
+  <div class="ems-main-icon">HLOOMA</div>
+  <div class="ems-subtitle">HEART SYSTEM // ONLINE</div>
+  <div class="ems-heartline"><span></span></div>
+  <div class="ems-code ems-code-left">&gt; decrypting<br>&gt; memories<br>&gt; connected</div>
   <div class="ems-code ems-code-right">0101<br>1010<br>1101</div>
   <div class="ems-scanline"></div>
   <div class="ems-status"><i></i> HLOOMA × JABER • CONNECTION ACTIVE</div>
@@ -1112,7 +1146,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
  <div class="panel center decode-game" id="decodeGame">
   <div class="decode-top"><span><i></i> ROOT://HEART_ARCHIVE</span><span>SECURITY LEVEL: 04</span></div>
   <div class="decode-title"><span class="bracket">[</span> MEMORY LOCK <span class="bracket">]</span></div>
-  <p class="decode-sub">فيه ذكرى مقفلة برمز من 4 أرقام... الرمز موجود في حكايتكم نفسها. ركّز بالتفاصيل 🔐</p>
+  <p class="decode-sub">مهمتك: افتح أرشيف أول لقاء بينكم. خذ <b>اليوم ثم الشهر</b> من التاريخ الظاهر هنا، واكتب 4 أرقام بالترتيب. <b>مثال: DDMM</b> 🔐</p><div class="puzzle-clue"><small>FIRST MEETING // FOUND IN ARCHIVE</small><strong>24 <i>/</i> 01 <i>/</i> 2026</strong><span>اليوم ← الشهر</span></div>
   <div class="lock-visual" aria-hidden="true"><div class="lock-orbit"></div><div class="lock-core">⌑</div><div class="lock-scan"></div></div>
   <div class="file-stack">
    <div class="memory-file" id="memoryFile0"><span class="file-icon">▧</span><span><b>FILE_01.bin</b><small>SAFE_PLACE // 256-bit</small></span><em>LOCKED</em></div>
@@ -1120,7 +1154,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
    <div class="memory-file" id="memoryFile2"><span class="file-icon">▧</span><span><b>FILE_03.bin</b><small>JABER_LOG // CLASSIFIED</small></span><em>LOCKED</em></div>
   </div>
   <label class="command-label" for="memoryCode">ENTER 4-DIGIT ACCESS CODE</label>
-  <div class="code-entry"><span>ACCESS://</span><input id="memoryCode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="أدخل رمز الدخول المكون من أربعة أرقام"><button class="command-run" type="button" onclick="decodeMemories()">UNLOCK ↵</button></div>
+  <div class="code-entry"><span>ACCESS://</span><input id="memoryCode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="_ _ _ _" aria-label="أدخل رمز الدخول المكون من أربعة أرقام" readonly><button class="command-run" type="button" onclick="decodeMemories()">UNLOCK ↵</button></div><div class="number-pad" aria-label="لوحة إدخال الرمز"><button type="button" onclick="keyMemory(1)">1</button><button type="button" onclick="keyMemory(2)">2</button><button type="button" onclick="keyMemory(3)">3</button><button type="button" onclick="keyMemory(4)">4</button><button type="button" onclick="keyMemory(5)">5</button><button type="button" onclick="keyMemory(6)">6</button><button type="button" onclick="keyMemory(7)">7</button><button type="button" onclick="keyMemory(8)">8</button><button type="button" onclick="keyMemory(9)">9</button><button type="button" class="pad-clear" onclick="keyMemory('clear')">مسح</button><button type="button" onclick="keyMemory(0)">0</button><button type="button" class="pad-clear" onclick="keyMemory('back')">⌫</button></div>
   <div class="hint-console" id="hintConsole" aria-live="polite">> SYSTEM: ينتظر الرمز الصحيح...</div>
   <div class="hint-actions">
    <button type="button" class="hint-btn" onclick="memoryHint(1)">تلميح 01</button>
@@ -1176,7 +1210,7 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 
 <section class="page center" id="p8">
  <h2>🚘 أرشيف لفات السيارة</h2>
- <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orbit-center">🚘</div></div>
+ <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div><div class="orbit-center hack-core"><span>⌁</span></div></div>
  <div class="panel">
   <h2 class="glow">لفات حلومة ومسعف قلبها</h2>
   <p>فيه مشاوير تمر وتنتهي...</p><p>وفيه مشاوير تظل في الذاكرة، حتى لو كانت مجرد لفة بالسيارة.</p>
@@ -2218,12 +2252,22 @@ function hugQuiz(choice){
 /* لغز الذاكرة: الرمز مستخرج من تاريخ أول لقاء، مع تلميحات متدرجة */
 let memoriesDecoded=false;
 let memoryHintsShown=0;
+function keyMemory(value){
+ const field=document.getElementById('memoryCode');
+ if(!field || field.disabled || memoriesDecoded)return;
+ if(value==='clear'){field.value='';}
+ else if(value==='back'){field.value=field.value.slice(0,-1);}
+ else if(field.value.length<4){field.value+=String(value);}
+ const box=document.getElementById('hintConsole');
+ if(box)box.textContent='> أدخل اليوم ثم الشهر. عدد الأرقام: '+field.value.length+'/4';
+ effects();
+}
 function memoryHint(level){
  const box=document.getElementById('hintConsole');
  const hints={
-  1:'تلميح 01: ارجع لبداية الحكاية... فيه تاريخ مميز جدًا مذكور في الموقع.',
-  2:'تلميح 02: خذ اليوم والشهر من تاريخ أول لقاء، واكتبهم وراء بعض. اليوم أولًا ثم الشهر.',
-  3:'الغشّة 😏: اليوم كان 24 والشهر 01... الرمز هو 2401.'
+  1:'تلميح 01: التاريخ ظاهر قدامك في بطاقة FIRST MEETING.',
+  2:'تلميح 02: أول خانتين من الرمز هما رقم اليوم (24)، وآخر خانتين هما رقم الشهر (01).',
+  3:'الغشّة 😏: الرمز كاملًا هو 2401. عبّيته لك؛ اضغط UNLOCK.'
  };
  if(level>memoryHintsShown+1 && level!==3){box.textContent='افتح التلميحات بالترتيب 😉';return;}
  memoryHintsShown=Math.max(memoryHintsShown,level);
@@ -2305,4 +2349,4 @@ activateModule(1);
 renderCarousel();
 </script>
 </body>
-</html>
+</html></html>
