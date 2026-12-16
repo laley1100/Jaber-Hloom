@@ -583,6 +583,47 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 .intro-action.unlocked:after{content:"  ✓ ACCESS GRANTED";display:block;direction:ltr;text-align:left;margin-top:5px;color:#75ffb5;font:800 9px ui-monospace,monospace;letter-spacing:1px}
 @media(prefers-reduced-motion:reduce){.module-access:before,#p5>.heart,#p5>h1:after{animation:none!important}.page.module-opening>*{animation:none!important}}
 
+
+/* ===== IMMERSIVE HACKER STORY EXPERIENCE ===== */
+.story-core{position:relative;max-width:680px;margin:12px auto 24px;padding:13px 14px 11px;border:1px solid #37bfff66;border-radius:18px;background:radial-gradient(ellipse at 18% 50%,#0d3b5033,transparent 48%),linear-gradient(135deg,#050d16f5,#0a111df5 58%,#180b1af5);box-shadow:0 0 24px #37bfff20,inset 0 0 28px #37bfff0b;overflow:hidden;text-align:left;direction:ltr}
+.story-core:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#65f7ff08 5px);pointer-events:none;animation:coreScan 7s linear infinite}
+@keyframes coreScan{to{background-position:0 90px}}
+.core-head,.core-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;font:800 8px ui-monospace,monospace;letter-spacing:1.1px;color:#a8f6ff}
+.core-head i,.decode-top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#75ffb5;box-shadow:0 0 9px #75ffb5;margin-right:5px;animation:coreBlink 1s infinite}
+.core-head b{color:#75ffb5}.core-grid{display:grid;grid-template-columns: minmax(112px, .8fr) 1.5fr;gap:12px;align-items:center;padding:12px 0}
+.core-orbit{height:128px;position:relative;display:grid;place-items:center}.orbit-ring{position:absolute;border:1px solid #37bfff77;border-radius:50%;inset:8px;box-shadow:0 0 14px #37bfff18;animation:orbitSpin 9s linear infinite}.ring-b{inset:20px;border-style:dashed;border-color:#ff8fc988;animation-direction:reverse;animation-duration:13s}.orbit-heart{width:53px;height:53px;border-radius:16px;display:grid;place-items:center;font-size:37px;color:#ff9bd1;border:1px solid #ff8fc988;background:#ff4da614;box-shadow:0 0 24px #ff4da633;animation:heartPulse 1.4s infinite}.orbit-node{position:absolute;padding:3px 5px;background:#07121c;border:1px solid #37bfff66;color:#9cf8ff;font:800 8px ui-monospace,monospace}.node-a{top:4px;left:0}.node-b{bottom:8px;right:0}.node-c{top:50%;right:-2px}.core-data small{display:block;color:#ff9bd1;font:800 8px ui-monospace,monospace;letter-spacing:1px}.core-data strong{display:block;margin:6px 0;color:#f4fbff;font:900 clamp(15px,4vw,22px) ui-monospace,monospace;letter-spacing:1px;text-shadow:0 0 13px #37bfff66}.core-data strong em{color:#ff8fc9;font-style:normal}.core-wave{height:24px;display:flex;align-items:center;gap:4px;margin:8px 0}.core-wave i{width:5px;height:8px;border-radius:5px;background:#65f7ff;box-shadow:0 0 8px #37bfff;animation:waveBars .8s ease-in-out infinite alternate}.core-wave i:nth-child(3n){animation-delay:.2s}.core-wave i:nth-child(2n){animation-delay:.4s}.core-wave i:nth-child(4n){animation-delay:.6s}.core-log{display:grid;gap:4px;color:#7fabb9;font:700 8px/1.5 ui-monospace,monospace}.core-log .core-live{color:#c7fbff}.core-live b{color:#75ffb5}.core-progress{height:2px;background:#15303b;overflow:hidden}.core-progress i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#37bfff,#ff8fc9,#75ffb5);box-shadow:0 0 10px #65f7ff;animation:coreLoad 3s ease-in-out infinite alternate}.core-foot{padding-top:9px;color:#668c9a;font-size:7px}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}@keyframes heartPulse{50%{transform:scale(1.09);box-shadow:0 0 32px #ff4da688}}@keyframes waveBars{to{height:22px}}@keyframes coreBlink{50%{opacity:.25}}@keyframes coreLoad{to{width:96%}}
+#p5>.heart{font-size:clamp(31px,8vw,52px)!important;letter-spacing:-1px!important;line-height:1.35!important;padding:8px 12px 13px!important;color:#fff!important;text-shadow:0 0 5px #fff,0 0 13px #ff4da6,0 0 28px #37bfff!important;animation:welcomeSignal 2.2s ease-in-out infinite, textFlicker 5s steps(1) infinite!important}
+#p5>.heart:before{content:"INCOMING TRANSMISSION // FOR JABER";display:block;direction:ltr;font:800 8px ui-monospace,monospace;letter-spacing:2px;color:#65f7ff;margin-bottom:7px;text-shadow:0 0 8px #37bfff}
+@keyframes textFlicker{0%,96%,100%{opacity:1}97%{opacity:.72}98%{opacity:1}99%{opacity:.86}}
+#p5>.panel{position:relative;overflow:hidden;border-color:#37bfff66;background:linear-gradient(145deg,#081521f5,#100d1bf5);box-shadow:0 0 22px #37bfff16,inset 0 0 28px #37bfff08}
+#p5>.panel:before{content:"STORY DATA // DECRYPTED IN FRAGMENTS";display:block;direction:ltr;text-align:left;margin:-2px 0 14px;color:#65f7ff;font:800 8px ui-monospace,monospace;letter-spacing:1.2px}
+#p5>.panel>p{position:relative;text-align:right;padding:10px 13px;margin:9px 0;border-right:2px solid #37bfff;background:linear-gradient(90deg,#37bfff08,transparent);border-radius:7px;line-height:2.05;animation:storyDataIn .75s both}
+#p5>.panel>p:nth-of-type(2){animation-delay:.12s}#p5>.panel>p:nth-of-type(3){animation-delay:.24s}#p5>.panel>p:nth-of-type(4){animation-delay:.36s}
+@keyframes storyDataIn{from{opacity:0;transform:translateX(15px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.intro-reveal{position:relative;overflow:hidden;border:1px solid #37bfff77!important;background:linear-gradient(145deg,#061722,#0d101d 70%,#1b0c1b)!important;box-shadow:inset 0 0 24px #37bfff0d,0 0 18px #37bfff12}
+.intro-reveal:before{content:"< MEMORY_NODE :: DECRYPTED />";display:block;direction:ltr;text-align:left;color:#75ffb5;font:800 8px ui-monospace,monospace;letter-spacing:1px;padding-bottom:10px;border-bottom:1px dashed #37bfff44;margin-bottom:12px}
+.intro-reveal p{position:relative;padding:8px 11px;border-right:1px solid #65f7ff77;background:#37bfff08;border-radius:5px;line-height:2.1}
+.intro-action{background:linear-gradient(100deg,#071b27,#102032)!important;border:1px solid #37bfff88!important;color:#c9faff!important;box-shadow:0 0 12px #37bfff18!important}
+/* ذاكرة الموقع كأنها وحدات بيانات حية */
+#p6>.center:first-child{color:#eafcff;text-shadow:0 0 12px #37bfff88}#p6>.center:nth-child(2){color:#8bb8c7;font:700 12px ui-monospace,monospace}
+#p6 .storyline article{position:relative;margin:22px 0 22px 4px;padding:0 0 0 0}
+#p6 .storyline article:after{content:"NODE ONLINE";position:absolute;left:9px;top:14px;color:#75ffb5;font:700 7px ui-monospace,monospace;pointer-events:none;opacity:.65}
+#p6 .story-toggle{min-height:68px;padding:16px 14px 12px!important;background:linear-gradient(110deg,#07131e,#0e1724 60%,#170d1c)!important;border:1px solid #37bfff66!important;border-radius:11px!important;box-shadow:inset 0 0 22px #37bfff08,0 0 13px #37bfff0b!important}
+#p6 .story-toggle:before{content:"MEMORY_NODE // ENCRYPTED // 256-BIT"!important;color:#65f7ff!important}
+#p6 .story-toggle:after{content:"[ + ]"!important;font-size:12px!important}
+#p6 .story-toggle.memory-open:after{content:"[ OK ]"!important}
+#p6 .story-reveal{margin-top:7px;padding:17px!important;border-radius:10px!important;background:linear-gradient(145deg,#06151b,#0b111c)!important;box-shadow:inset 0 0 25px #37bfff0b}
+/* Command-line memory game */
+.decode-game{margin-top:30px!important;padding:17px!important;text-align:left!important;direction:ltr!important;border:1px solid #37bfff88!important;background:radial-gradient(ellipse at 50% 0%,#0c3446aa,transparent 65%),linear-gradient(145deg,#050d15,#0b101c 65%,#170c1b)!important;box-shadow:0 0 26px #37bfff1b,inset 0 0 30px #37bfff0b!important;overflow:hidden}
+.decode-top{display:flex;justify-content:space-between;gap:8px;color:#9cecff;font:800 8px ui-monospace,monospace;letter-spacing:1px;padding-bottom:10px;border-bottom:1px solid #37bfff44}.decode-title{text-align:center;color:#f5fdff;font:900 clamp(17px,5vw,23px) ui-monospace,monospace;letter-spacing:2px;margin:17px 0 5px;text-shadow:0 0 13px #37bfff77}.decode-title .bracket{color:#ff8fc9}.decode-sub{text-align:center!important;color:#a5c8d2!important;font-size:12px!important;line-height:1.9!important}
+.file-stack{display:grid;gap:8px;margin:18px 0}.memory-file{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #37bfff44;border-radius:8px;background:#071722;transition:.4s;color:#d8faff}.memory-file .file-icon{font-size:20px;color:#37bfff}.memory-file span:nth-child(2){display:grid;gap:3px;flex:1}.memory-file b{font:800 10px ui-monospace,monospace;letter-spacing:1px}.memory-file small{color:#648b9a;font:700 7px ui-monospace,monospace;letter-spacing:.8px}.memory-file em{font:800 8px ui-monospace,monospace;color:#ff9aaf;font-style:normal}.memory-file.file-unlocked{border-color:#75ffb5;background:#08231e;box-shadow:0 0 14px #75ffb522;transform:translateX(-3px)}.memory-file.file-unlocked em{color:#75ffb5}.memory-file.file-unlocked .file-icon{color:#75ffb5;text-shadow:0 0 9px #75ffb5}
+.command-label{display:block;color:#65f7ff;font:800 8px ui-monospace,monospace;letter-spacing:1.2px;margin:15px 0 7px}.command-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px;border:1px solid #37bfff77;border-radius:8px;background:#02090f}.command-prefix{color:#75ffb5;font:700 9px ui-monospace,monospace;white-space:nowrap}.command-input{flex:1;min-width:110px;border:0!important;outline:0!important;background:transparent!important;color:#eaffff!important;font:700 12px ui-monospace,monospace!important;direction:ltr!important;text-align:left!important;padding:8px 3px!important;box-shadow:none!important}.command-input::placeholder{color:#477786}.command-run{border:1px solid #65f7ff88;border-radius:5px;padding:8px 12px;background:#0a2b38;color:#bffaff;font:900 9px ui-monospace,monospace}.command-run:disabled{opacity:.5}
+.decode-console{display:grid;gap:5px;min-height:70px;margin-top:12px;padding:11px;border:1px solid #37bfff33;border-radius:7px;background:#02080d;color:#75aebc;font:700 9px/1.7 ui-monospace,monospace;direction:ltr;text-align:left}.decode-console span{animation:consoleLine .35s both}.decode-console .console-ok{color:#75ffb5}.decode-console .console-error{color:#ff8fa7}.decoded-secrets{display:grid;gap:7px;margin-top:12px}.decoded-secret{display:none;padding:12px;border-right:2px solid #75ffb5;border-radius:6px;background:linear-gradient(90deg,#75ffb50c,#75ffb51a);color:#e6fff3;text-align:right;direction:rtl;font-weight:800;animation:storyDataIn .5s both}.decoded-secret.revealed{display:block}.decode-success{display:none;margin-top:13px;padding:10px;border:1px solid #75ffb577;color:#75ffb5;text-align:center;font:900 9px ui-monospace,monospace;letter-spacing:1px;box-shadow:0 0 17px #75ffb522}.decode-success span{color:#ff8fc9;font-size:15px}.decode-success.show{display:block;animation:storyDataIn .6s both}
+@keyframes consoleLine{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:none}}
+@media(max-width:420px){.core-grid{grid-template-columns:105px 1fr;gap:8px}.core-orbit{height:112px}.core-data small{font-size:7px}.core-log{font-size:7px}.story-core{padding:11px}.decode-game{padding:13px!important}.command-prefix{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.story-core:before,.orbit-ring,.orbit-heart,.core-wave i,.core-progress i,#p5>.heart{animation:none!important}}
+
 </style>
 </head>
 
@@ -955,6 +996,15 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 <section class="page center" id="p5">
  <div class="heart">اهلا يا مسعف قلبي </div>
  <h1 class="glow">Special story</h1>
+ <div class="story-core" aria-label="قلب الحكاية الرقمي">
+  <div class="core-head"><span><i></i> STORY_CORE.exe</span><b>RUNNING</b></div>
+  <div class="core-grid">
+   <div class="core-orbit"><div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-heart">♡</div><span class="orbit-node node-a">24.01</span><span class="orbit-node node-b">J+B</span><span class="orbit-node node-c">01</span></div>
+   <div class="core-data"><small>RECOVERING PERSONAL MEMORY</small><strong>HLOOMA <em>×</em> JABER</strong><div class="core-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="core-log"><span>> locating the beginning...</span><span>> unexpected connection detected</span><span class="core-live">> memory stream: <b>ACTIVE</b></span></div></div>
+  </div>
+  <div class="core-progress"><i></i></div>
+  <div class="core-foot"><span>PRIVATE STORY DATABASE</span><span>ENCRYPTION: HEART-256</span></div>
+ </div>
  <div class="panel">
   <h2>لقاء تفاصيله غريبه وما كان ب الحسبان 🤍</h2>
   <p class="big">قبل ما يظهر جابر في حياة حلومه الكتكوته...</p>
@@ -1019,21 +1069,25 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   </div>
  </div>
 
- <!-- تحدي البالونات -->
- <div class="panel center">
-  <span class="eyebrow">BALLOON CHALLENGE 🎈</span>
-  <h2>ثلاث بالونات... وثلاثة أسرار يا جابر</h2>
-  <p>اضغط على كل بالون واكتشف وش مخبّى داخله 🤍</p>
-  <div class="balloon-area">
-   <button class="balloon one" id="balloon0" onclick="popBalloon(0)" aria-label="افتح السر الأول">01</button>
-   <button class="balloon two" id="balloon1" onclick="popBalloon(1)" aria-label="افتح السر الثاني">02</button>
-   <button class="balloon three" id="balloon2" onclick="popBalloon(2)" aria-label="افتح السر الثالث">03</button>
+ <!-- تحدي فك التشفير: لعبة أوامر تفاعلية بدل البالونات -->
+ <div class="panel center decode-game" id="decodeGame">
+  <div class="decode-top"><span><i></i> ROOT://HEART_ARCHIVE</span><span>PORT 2401</span></div>
+  <div class="decode-title"> <span class="bracket">[</span> MEMORY ACCESS <span class="bracket">]</span></div>
+  <p class="decode-sub">تم العثور على 3 ملفات مخفية. اكتب أمر فك التشفير لفتحها.</p>
+  <div class="file-stack">
+   <div class="memory-file" id="memoryFile0"><span class="file-icon">▧</span><span><b>FILE_01.bin</b><small>SAFE_PLACE // 256-bit</small></span><em>LOCKED</em></div>
+   <div class="memory-file" id="memoryFile1"><span class="file-icon">▧</span><span><b>FILE_02.bin</b><small>FEELINGS // ENCRYPTED</small></span><em>LOCKED</em></div>
+   <div class="memory-file" id="memoryFile2"><span class="file-icon">▧</span><span><b>FILE_03.bin</b><small>JABER_LOG // CLASSIFIED</small></span><em>LOCKED</em></div>
   </div>
-  <div class="balloon-count" id="balloonCount">فقعت 0 من 3 بالونات 🎈</div>
-  <div class="balloon-message" id="balloonMessage">بانتظار أول فرقعة...</div>
-  <div class="result" id="balloonFinish" style="display:none">
-   انكشف السر… قلبك عند حلومة 🤍
+  <label class="command-label" for="decodeCommand">TERMINAL COMMAND</label>
+  <div class="command-row"><span class="command-prefix">jaber@safe-place:~$</span><input id="decodeCommand" class="command-input" autocomplete="off" spellcheck="false" placeholder="decode --all" aria-label="اكتب أمر فك التشفير"><button class="command-run" type="button" onclick="decodeMemories()">RUN ↵</button></div>
+  <div class="decode-console" id="decodeConsole" aria-live="polite"><span>> waiting for command input...</span></div>
+  <div class="decoded-secrets" id="decodedSecrets" aria-live="polite">
+   <div class="decoded-secret" id="decoded0">إنت my safe place 🤍</div>
+   <div class="decoded-secret" id="decoded1">جابر يعشق حلومة بس مشكلته ما يعبر ☹️</div>
+   <div class="decoded-secret" id="decoded2">يا مسعف، يد 🤚 حلومة جابت راسك 😂</div>
   </div>
+  <div class="decode-success" id="decodeSuccess">ALL MEMORIES RESTORED <span>♥</span></div>
  </div>
 
  <div class="terminal" id="successTerminal">
@@ -2114,40 +2168,39 @@ function hugQuiz(choice){
  effects();
 }
 
-/* لعبة البالونات */
-const balloonMessages=[
- 'إنت my safe place 🤍',
- 'جابر يعشق حلومة بس مشكلته ما يعبر ☹️',
- 'يا مسعف، يد 🤚 حلومة جابت راسك 😂'
-];
-const balloonReplies=[
- 'أول سر انكشف يا جابر 🤍',
- 'حتى النظام عارف إنك تكابر 😏',
- 'انمسكت يا مسعف 😂'
-];
-const poppedBalloons=new Set();
-
-function popBalloon(index){
- if(poppedBalloons.has(index))return;
-
- poppedBalloons.add(index);
- const balloon=document.getElementById('balloon'+index);
- balloon.classList.add('popped');
-
- document.getElementById('balloonMessage').textContent=
-  balloonMessages[index]+'  '+balloonReplies[index];
-
- document.getElementById('balloonCount').textContent=
-  'فقعت '+poppedBalloons.size+' من 3 بالونات 🎈';
-
- effects();
-
- if(poppedBalloons.size===3){
-  document.getElementById('balloonFinish').style.display='block';
-  beepSequence([660,880,990,1200]);
-  toast('انكشف السر... 🤍');
+/* لعبة فك التشفير: أمر واحد يفتح ملفات الذكريات الثلاثة */
+let memoriesDecoded=false;
+function decodeMemories(){
+ const field=document.getElementById('decodeCommand');
+ const consoleBox=document.getElementById('decodeConsole');
+ const command=field.value.trim().toLowerCase().replace(/\s+/g,' ');
+ if(memoriesDecoded){consoleBox.innerHTML='<span class="console-ok">> ARCHIVE ALREADY RESTORED ✓</span>';return;}
+ if(!['decode --all','unlock memories','sudo decode heart'].includes(command)){
+  consoleBox.innerHTML='<span class="console-error">> ERROR 403: command not recognized</span><span>> hint: decode --all</span>';
+  field.focus();effects();return;
  }
+ field.disabled=true;
+ document.querySelector('.command-run').disabled=true;
+ consoleBox.innerHTML='<span>> initializing decryption protocol...</span><span>> bypassing emotional firewall...</span><span>> reconstructing 3 memory fragments...</span>';
+ const files=[0,1,2];
+ files.forEach((n)=>setTimeout(()=>{
+  const file=document.getElementById('memoryFile'+n);
+  const secret=document.getElementById('decoded'+n);
+  file.classList.add('file-unlocked');
+  file.querySelector('em').textContent='UNLOCKED';
+  secret.classList.add('revealed');
+  consoleBox.innerHTML += '<span class="console-ok">> FILE_0'+(n+1)+'.bin : DECRYPTED ✓</span>';
+  effects();
+  if(n===2){
+   memoriesDecoded=true;
+   document.getElementById('decodeSuccess').classList.add('show');
+   consoleBox.innerHTML+='<span class="console-ok">> HEART ARCHIVE RESTORED // ACCESS GRANTED</span>';
+   beepSequence([660,880,990,1200]);
+  }
+ },650*(n+1)));
 }
+
+document.addEventListener('keydown',event=>{if(event.key==='Enter' && document.activeElement && document.activeElement.id==='decodeCommand')decodeMemories();});
 
 /* لعبة الأغنية العراقية */
 function songChoice(choice){
