@@ -624,6 +624,45 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 @media(max-width:420px){.core-grid{grid-template-columns:105px 1fr;gap:8px}.core-orbit{height:112px}.core-data small{font-size:7px}.core-log{font-size:7px}.story-core{padding:11px}.decode-game{padding:13px!important}.command-prefix{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.story-core:before,.orbit-ring,.orbit-heart,.core-wave i,.core-progress i,#p5>.heart{animation:none!important}}
 
+
+/* ترقية تجربة المحتوى: الذكريات تظهر كإشارات حيّة لا كصفحات مقال */
+#p5 .intro-reveal.open{animation:memoryPortal .65s cubic-bezier(.2,.8,.2,1) both}
+#p5 .intro-reveal.open p,#p5 .intro-reveal.open h3,#p5 .intro-reveal.open .extra-banner{animation:memoryLineIn .62s both}
+#p5 .intro-reveal.open p:nth-of-type(2){animation-delay:.12s}#p5 .intro-reveal.open p:nth-of-type(3){animation-delay:.24s}#p5 .intro-reveal.open p:nth-of-type(4){animation-delay:.36s}
+@keyframes memoryPortal{0%{opacity:0;transform:perspective(700px) rotateX(-9deg) translateY(18px);clip-path:inset(0 0 100% 0);filter:blur(7px)}65%{clip-path:inset(0 0 0 0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes memoryLineIn{from{opacity:0;transform:translateX(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+#p6 .storyline{position:relative;border-right:1px solid #37bfff66;padding-right:22px}
+#p6 .storyline:before{content:"LIVE MEMORY STREAM";position:absolute;right:-2px;top:-22px;transform:translateX(100%);white-space:nowrap;color:#65f7ff;font:800 7px ui-monospace,monospace;letter-spacing:1.2px}
+#p6 .storyline article:before{content:"";width:9px;height:9px;border:2px solid #65f7ff;border-radius:50%;background:#06131d;right:-28px;top:25px;box-shadow:0 0 12px #37bfff;animation:nodePulse 1.8s infinite}
+#p6 .story-toggle{position:relative;overflow:hidden;padding-top:25px!important}
+#p6 .story-toggle:before{content:"MEMORY NODE // ENCRYPTED"!important;position:absolute;top:8px;right:13px;color:#65f7ff;font:800 7px ui-monospace,monospace;letter-spacing:1px}
+#p6 .story-toggle:after{content:"◉  OPEN SIGNAL"!important;display:block;text-align:left;direction:ltr;color:#75ffb5;font:800 7px ui-monospace,monospace;margin-top:8px}
+#p6 .story-toggle.memory-open{border-color:#75ffb5!important;box-shadow:0 0 18px #75ffb522,inset 0 0 25px #37bfff10!important}
+#p6 .story-reveal.open{position:relative;animation:memoryPortal .65s both}
+#p6 .story-reveal.open:before{content:"DATA STREAM // RESTORED";display:block;direction:ltr;text-align:left;color:#75ffb5;font:800 7px ui-monospace,monospace;letter-spacing:1px;padding-bottom:8px;border-bottom:1px dashed #37bfff44;margin-bottom:10px}
+#p6 .story-reveal.open p,#p6 .story-reveal.open h3{animation:memoryLineIn .6s both}
+#p6 .story-reveal.open p:nth-of-type(2){animation-delay:.15s}
+@keyframes nodePulse{50%{box-shadow:0 0 18px #37bfff,0 0 28px #ff8fc966;transform:scale(1.25)}}
+/* لغز رقمي قابل للحل مع تلميحات وغشّات واضحة */
+.decode-game{direction:rtl!important;text-align:center!important}
+.decode-game .decode-top{direction:ltr}
+.lock-visual{width:92px;height:92px;margin:15px auto;position:relative;display:grid;place-items:center}
+.lock-orbit{position:absolute;inset:4px;border:1px dashed #37bfff99;border-radius:50%;animation:orbitSpin 8s linear infinite}
+.lock-core{width:54px;height:54px;border:1px solid #ff8fc9aa;border-radius:15px;display:grid;place-items:center;color:#ff9bd1;font-size:36px;background:#ff4da615;box-shadow:0 0 24px #ff4da633;animation:heartPulse 1.8s infinite}
+.lock-scan{position:absolute;left:0;right:0;height:1px;background:#65f7ff;box-shadow:0 0 9px #65f7ff;animation:lockScan 2.2s ease-in-out infinite}
+@keyframes lockScan{0%,100%{top:12px;opacity:.25}50%{top:80px;opacity:1}}
+.code-entry{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;border:1px solid #37bfff77;border-radius:9px;background:#02090f;direction:ltr}
+.code-entry>span{color:#75ffb5;font:800 9px ui-monospace,monospace}
+.code-entry input{width:100px!important;max-width:35vw;text-align:center!important;direction:ltr!important;letter-spacing:8px!important;font:900 21px ui-monospace,monospace!important;color:#eaffff!important;background:#071722!important;border:1px solid #37bfff66!important;border-radius:7px!important;padding:8px!important;box-shadow:inset 0 0 12px #37bfff18!important}
+.hint-console{min-height:42px;margin-top:12px;padding:10px;border:1px solid #37bfff33;border-radius:7px;background:#02080d;color:#9cecff;text-align:right;font-size:11px;line-height:1.9}
+.hint-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.hint-btn{border:1px solid #37bfff77;border-radius:8px;padding:9px 12px;background:#0a202b;color:#c9faff;font-weight:800;font-size:10px}
+.hint-btn.cheat{border-color:#ff8fc988;background:#291126;color:#ffc4e2}
+.hint-btn:active,.command-run:active{transform:scale(.96)}
+.decode-game .decode-sub{direction:rtl!important}
+.decode-game .file-stack{text-align:left;direction:ltr}
+@media(max-width:420px){.decode-game{padding:13px!important}.code-entry{gap:6px}.hint-btn{font-size:9px;padding:8px 10px}}
+
 </style>
 </head>
 
@@ -1069,19 +1108,25 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
   </div>
  </div>
 
- <!-- تحدي فك التشفير: لعبة أوامر تفاعلية بدل البالونات -->
+ <!-- لغز الذاكرة: قفل رقمي مع تلميحات تدريجية -->
  <div class="panel center decode-game" id="decodeGame">
-  <div class="decode-top"><span><i></i> ROOT://HEART_ARCHIVE</span><span>PORT 2401</span></div>
-  <div class="decode-title"> <span class="bracket">[</span> MEMORY ACCESS <span class="bracket">]</span></div>
-  <p class="decode-sub">تم العثور على 3 ملفات مخفية. اكتب أمر فك التشفير لفتحها.</p>
+  <div class="decode-top"><span><i></i> ROOT://HEART_ARCHIVE</span><span>SECURITY LEVEL: 04</span></div>
+  <div class="decode-title"><span class="bracket">[</span> MEMORY LOCK <span class="bracket">]</span></div>
+  <p class="decode-sub">فيه ذكرى مقفلة برمز من 4 أرقام... الرمز موجود في حكايتكم نفسها. ركّز بالتفاصيل 🔐</p>
+  <div class="lock-visual" aria-hidden="true"><div class="lock-orbit"></div><div class="lock-core">⌑</div><div class="lock-scan"></div></div>
   <div class="file-stack">
    <div class="memory-file" id="memoryFile0"><span class="file-icon">▧</span><span><b>FILE_01.bin</b><small>SAFE_PLACE // 256-bit</small></span><em>LOCKED</em></div>
    <div class="memory-file" id="memoryFile1"><span class="file-icon">▧</span><span><b>FILE_02.bin</b><small>FEELINGS // ENCRYPTED</small></span><em>LOCKED</em></div>
    <div class="memory-file" id="memoryFile2"><span class="file-icon">▧</span><span><b>FILE_03.bin</b><small>JABER_LOG // CLASSIFIED</small></span><em>LOCKED</em></div>
   </div>
-  <label class="command-label" for="decodeCommand">TERMINAL COMMAND</label>
-  <div class="command-row"><span class="command-prefix">jaber@safe-place:~$</span><input id="decodeCommand" class="command-input" autocomplete="off" spellcheck="false" placeholder="decode --all" aria-label="اكتب أمر فك التشفير"><button class="command-run" type="button" onclick="decodeMemories()">RUN ↵</button></div>
-  <div class="decode-console" id="decodeConsole" aria-live="polite"><span>> waiting for command input...</span></div>
+  <label class="command-label" for="memoryCode">ENTER 4-DIGIT ACCESS CODE</label>
+  <div class="code-entry"><span>ACCESS://</span><input id="memoryCode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="أدخل رمز الدخول المكون من أربعة أرقام"><button class="command-run" type="button" onclick="decodeMemories()">UNLOCK ↵</button></div>
+  <div class="hint-console" id="hintConsole" aria-live="polite">> SYSTEM: ينتظر الرمز الصحيح...</div>
+  <div class="hint-actions">
+   <button type="button" class="hint-btn" onclick="memoryHint(1)">تلميح 01</button>
+   <button type="button" class="hint-btn" onclick="memoryHint(2)">تلميح أقوى 02</button>
+   <button type="button" class="hint-btn cheat" onclick="memoryHint(3)">غشّيني 😏</button>
+  </div>
   <div class="decoded-secrets" id="decodedSecrets" aria-live="polite">
    <div class="decoded-secret" id="decoded0">إنت my safe place 🤍</div>
    <div class="decoded-secret" id="decoded1">جابر يعشق حلومة بس مشكلته ما يعبر ☹️</div>
@@ -1813,6 +1858,7 @@ function toggleOutfitStory(){
 function toggleStory(id){
  const reveal=document.getElementById(id);
  reveal.classList.toggle('open');
+ if(reveal.classList.contains('open')){reveal.querySelectorAll('p,h3').forEach((el,i)=>{el.style.animation='none';void el.offsetWidth;el.style.animation='memoryLineIn .6s '+(i*.12)+'s both';});}
  const button=reveal.previousElementSibling;
  if(button)button.classList.toggle('memory-open',reveal.classList.contains('open'));
  effects();
@@ -1822,6 +1868,7 @@ function toggleStory(id){
 function toggleIntro(id){
  const el=document.getElementById(id);
  el.classList.toggle('open');
+ if(el.classList.contains('open')){el.querySelectorAll('p,h3,.extra-banner').forEach((node,i)=>{node.style.animation='none';void node.offsetWidth;node.style.animation='memoryLineIn .62s '+(i*.11)+'s both';});}
  const trigger=el.previousElementSibling;
  if(trigger && trigger.classList.contains('intro-action'))trigger.classList.toggle('unlocked',el.classList.contains('open'));
  effects();
@@ -2168,39 +2215,52 @@ function hugQuiz(choice){
  effects();
 }
 
-/* لعبة فك التشفير: أمر واحد يفتح ملفات الذكريات الثلاثة */
+/* لغز الذاكرة: الرمز مستخرج من تاريخ أول لقاء، مع تلميحات متدرجة */
 let memoriesDecoded=false;
+let memoryHintsShown=0;
+function memoryHint(level){
+ const box=document.getElementById('hintConsole');
+ const hints={
+  1:'تلميح 01: ارجع لبداية الحكاية... فيه تاريخ مميز جدًا مذكور في الموقع.',
+  2:'تلميح 02: خذ اليوم والشهر من تاريخ أول لقاء، واكتبهم وراء بعض. اليوم أولًا ثم الشهر.',
+  3:'الغشّة 😏: اليوم كان 24 والشهر 01... الرمز هو 2401.'
+ };
+ if(level>memoryHintsShown+1 && level!==3){box.textContent='افتح التلميحات بالترتيب 😉';return;}
+ memoryHintsShown=Math.max(memoryHintsShown,level);
+ box.textContent='> '+hints[level];
+ if(level===3){const field=document.getElementById('memoryCode');field.value='2401';field.focus();}
+ effects();
+}
 function decodeMemories(){
- const field=document.getElementById('decodeCommand');
- const consoleBox=document.getElementById('decodeConsole');
- const command=field.value.trim().toLowerCase().replace(/\s+/g,' ');
- if(memoriesDecoded){consoleBox.innerHTML='<span class="console-ok">> ARCHIVE ALREADY RESTORED ✓</span>';return;}
- if(!['decode --all','unlock memories','sudo decode heart'].includes(command)){
-  consoleBox.innerHTML='<span class="console-error">> ERROR 403: command not recognized</span><span>> hint: decode --all</span>';
+ const field=document.getElementById('memoryCode');
+ const box=document.getElementById('hintConsole');
+ const code=field.value.replace(/\D/g,'').slice(0,4);
+ field.value=code;
+ if(memoriesDecoded){box.textContent='> ARCHIVE ALREADY RESTORED ✓';return;}
+ if(code!=='2401'){
+  box.textContent=code.length<4?'> الرمز ناقص... نحتاج 4 أرقام. جرّب التلميحات إذا علقت.':'> ACCESS DENIED // مو هذا الرمز. تذكّر: اليوم ثم الشهر.';
   field.focus();effects();return;
  }
  field.disabled=true;
- document.querySelector('.command-run').disabled=true;
- consoleBox.innerHTML='<span>> initializing decryption protocol...</span><span>> bypassing emotional firewall...</span><span>> reconstructing 3 memory fragments...</span>';
- const files=[0,1,2];
- files.forEach((n)=>setTimeout(()=>{
+ document.querySelector('#decodeGame .command-run').disabled=true;
+ box.textContent='> رمز صحيح... جاري استعادة الذكريات المشفّرة.';
+ [0,1,2].forEach((n)=>setTimeout(()=>{
   const file=document.getElementById('memoryFile'+n);
   const secret=document.getElementById('decoded'+n);
   file.classList.add('file-unlocked');
   file.querySelector('em').textContent='UNLOCKED';
   secret.classList.add('revealed');
-  consoleBox.innerHTML += '<span class="console-ok">> FILE_0'+(n+1)+'.bin : DECRYPTED ✓</span>';
+  box.textContent='> FILE_0'+(n+1)+'.bin // DECRYPTED ✓';
   effects();
   if(n===2){
    memoriesDecoded=true;
    document.getElementById('decodeSuccess').classList.add('show');
-   consoleBox.innerHTML+='<span class="console-ok">> HEART ARCHIVE RESTORED // ACCESS GRANTED</span>';
+   box.textContent='> ALL MEMORIES RESTORED // ACCESS GRANTED ♥';
    beepSequence([660,880,990,1200]);
   }
- },650*(n+1)));
+ },700*(n+1)));
 }
-
-document.addEventListener('keydown',event=>{if(event.key==='Enter' && document.activeElement && document.activeElement.id==='decodeCommand')decodeMemories();});
+document.addEventListener('keydown',event=>{if(event.key==='Enter'&&document.activeElement&&document.activeElement.id==='memoryCode')decodeMemories();});
 
 /* لعبة الأغنية العراقية */
 function songChoice(choice){
