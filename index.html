@@ -535,6 +535,54 @@ footer{text-align:center;color:#a99bb8;font-size:11px;margin-top:40px}
 @keyframes heartbeatTrace{0%,100%{opacity:.62;filter:drop-shadow(0 0 3px #ff4da6)}50%{opacity:1;filter:drop-shadow(0 0 9px #37bfff)}}
 @keyframes videoBorderSpin{to{filter:hue-rotate(360deg)}}
 @media(max-width:380px){.video-circle{width:min(82vw,310px,calc(56dvh * 9 / 16))!important}}
+
+
+/* ===== طبقة تفاعلية إضافية: فتح وحدات الموقع كأنها نظام خاص ===== */
+.page{position:relative}
+.module-access{
+ position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ margin:0 0 18px;padding:10px 12px;direction:ltr;text-align:left;
+ border:1px solid #65f7ff55;border-radius:10px;
+ background:linear-gradient(100deg,#06131bdf,#0a0b16eF 65%,#160b18df);
+ box-shadow:0 0 13px #37bfff18,inset 0 0 14px #37bfff09;
+ overflow:hidden;font:800 9px/1.6 ui-monospace,monospace;letter-spacing:1px;color:#bffaff;
+}
+.module-access:before{content:"";position:absolute;inset:0;left:-100%;width:55%;background:linear-gradient(90deg,transparent,#65f7ff16,transparent);animation:moduleSweep 4s linear infinite}
+@keyframes moduleSweep{to{left:150%}}
+.module-access .module-left{display:flex;align-items:center;gap:8px;min-width:0}
+.module-access .module-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#71ffae;box-shadow:0 0 9px #71ffae;animation:blink 1.2s infinite}
+.module-access .module-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.module-access .module-state{color:#75ffb5;white-space:nowrap;text-shadow:0 0 7px #75ffb5}
+.module-access .module-meter{position:absolute;bottom:0;left:0;height:2px;width:100%;background:#19313a}
+.module-access .module-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,#37bfff,#65f7ff,#ff8fc9);box-shadow:0 0 8px #65f7ff;transition:width 1.05s cubic-bezier(.2,.8,.2,1)}
+.page.module-opening .module-access .module-meter i{width:100%}
+.page.module-opening:after{content:"";position:absolute;z-index:20;pointer-events:none;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#65f7ff,transparent);box-shadow:0 0 13px #65f7ff;animation:modulePageScan 1.05s ease-out}
+@keyframes modulePageScan{from{top:0;opacity:1}to{top:100%;opacity:0}}
+.page.module-opening>*:not(.module-access){animation:moduleContentIn .72s both}
+@keyframes moduleContentIn{from{opacity:.25;filter:blur(3px);transform:translateY(9px)}to{opacity:1;filter:blur(0);transform:none}}
+/* ترحيب المسعف: عنوان حيّ كأنه رسالة نظام وصلت للتو */
+#p5>.heart{display:table;margin:9px auto 12px;padding:7px 15px 12px;font-size:clamp(27px,7vw,43px);font-weight:900;line-height:1.5;color:#fff;text-shadow:0 0 7px #ff4da6,0 0 17px #37bfff;animation:welcomeSignal 2.2s ease-in-out infinite;position:relative}
+#p5>.heart:after{content:"WELCOME_PACKET // RECEIVED";display:block;margin-top:2px;font:800 9px/1.5 ui-monospace,monospace;letter-spacing:2px;color:#65f7ff;text-shadow:0 0 9px #37bfff}
+@keyframes welcomeSignal{0%,100%{filter:drop-shadow(0 0 2px #ff4da6);transform:translateY(0)}50%{filter:drop-shadow(0 0 10px #37bfff);transform:translateY(-3px)}}
+#p5>h1{position:relative;display:table;margin:5px auto 18px;letter-spacing:1px}
+#p5>h1:after{content:"";display:block;height:2px;margin:5px auto 0;width:35%;background:linear-gradient(90deg,transparent,#65f7ff,transparent);box-shadow:0 0 10px #65f7ff;animation:welcomeLine 2s ease-in-out infinite alternate}
+@keyframes welcomeLine{to{width:100%}}
+/* سجل الذكريات: أزرار تفتح كأنها ملفات مشفّرة */
+#p6>.storyline article{padding-bottom:4px}
+#p6 .story-toggle{position:relative;overflow:hidden;direction:rtl;transition:border-color .25s,box-shadow .25s,transform .25s}
+#p6 .story-toggle:before{content:"ENCRYPTED MEMORY  //  TAP TO DECODE";display:block;direction:ltr;text-align:left;margin-bottom:7px;color:#65f7ff;font:800 8px ui-monospace,monospace;letter-spacing:1.2px;opacity:.8}
+#p6 .story-toggle:after{content:"＋";float:left;color:#65f7ff;font:900 18px ui-monospace,monospace;margin-right:8px}
+#p6 .story-toggle.memory-open{border-color:#75ffb5;box-shadow:0 0 15px #75ffb533,inset 0 0 14px #75ffb511}
+#p6 .story-toggle.memory-open:after{content:"✓";color:#75ffb5;text-shadow:0 0 8px #75ffb5}
+#p6 .story-reveal{position:relative;border-color:#75ffb566;background:linear-gradient(145deg,#071c20,#0b101b);}
+#p6 .story-reveal:before{content:"< MEMORY_DECRYPTED />";display:block;direction:ltr;text-align:left;color:#75ffb5;font:800 9px ui-monospace,monospace;letter-spacing:1px;margin-bottom:10px}
+/* أزرار الكشف داخل الترحيب تتحول لحالة فتح واضحة */
+.intro-action{position:relative;overflow:hidden;transition:.25s}
+.intro-action:active{transform:scale(.985)}
+.intro-action.unlocked{border-color:#75ffb5;box-shadow:0 0 14px #75ffb533}
+.intro-action.unlocked:after{content:"  ✓ ACCESS GRANTED";display:block;direction:ltr;text-align:left;margin-top:5px;color:#75ffb5;font:800 9px ui-monospace,monospace;letter-spacing:1px}
+@media(prefers-reduced-motion:reduce){.module-access:before,#p5>.heart,#p5>h1:after{animation:none!important}.page.module-opening>*{animation:none!important}}
+
 </style>
 </head>
 
@@ -1709,13 +1757,19 @@ function toggleOutfitStory(){
  if(story.classList.contains('open'))toast('انفتح سرّ اللبس اللي اختارته حلومة لجابر 🤍');
 }
 function toggleStory(id){
- document.getElementById(id).classList.toggle('open');effects();
+ const reveal=document.getElementById(id);
+ reveal.classList.toggle('open');
+ const button=reveal.previousElementSibling;
+ if(button)button.classList.toggle('memory-open',reveal.classList.contains('open'));
+ effects();
 }
 
 /* التفاعلات المتدرجة في بداية الحكاية */
 function toggleIntro(id){
  const el=document.getElementById(id);
  el.classList.toggle('open');
+ const trigger=el.previousElementSibling;
+ if(trigger && trigger.classList.contains('intro-action'))trigger.classList.toggle('unlocked',el.classList.contains('open'));
  effects();
  if(id==='introStep6' && el.classList.contains('open')){
  }
@@ -1854,6 +1908,47 @@ function startJaberIdentity(){
  later(typeIdentityName,700);
 }
 
+/* واجهة فتح الوحدات: إضافات بصرية فقط، لا تغيّر أي نص أصلي أو محتوى */
+const moduleLabels={
+ 1:'INITIAL GATE // PRIVATE ACCESS',2:'IDENTITY CHECK // SECURITY QUESTION 01',
+ 3:'IDENTITY CHECK // OWNER VERIFICATION',4:'PERSONAL ID // JABER PROFILE',
+ 5:'WELCOME MODULE // SPECIAL STORY',6:'MEMORY ARCHIVE // WHERE IT BEGAN',
+ 7:'PHOTO ARCHIVE // PRIVATE MOMENTS',8:'MEMORY MODULE // HEART DATA',
+ 9:'PRIVATE MESSAGE // ENCRYPTED',10:'INTERACTIVE MODULE // HLOOMA × JABER',
+ 11:'FINAL ACCESS // HEART CONNECTION',12:'PRIVATE ARCHIVE // SESSION COMPLETE'
+};
+function installModuleAccess(){
+ document.querySelectorAll('.page').forEach((page,index)=>{
+  if(page.querySelector('.module-access'))return;
+  const n=Number((page.id||'p1').replace('p',''))||index+1;
+  const hud=document.createElement('div');
+  hud.className='module-access';
+  hud.setAttribute('aria-hidden','true');
+  const left=document.createElement('div');left.className='module-left';
+  const dot=document.createElement('i');dot.className='module-dot';
+  const name=document.createElement('span');name.className='module-name';
+  name.textContent='MODULE '+String(n).padStart(2,'0')+'  //  '+(moduleLabels[n]||'SECURE MODULE');
+  left.append(dot,name);
+  const state=document.createElement('span');state.className='module-state';state.textContent='ACCESS GRANTED';
+  const meter=document.createElement('div');meter.className='module-meter';
+  const fill=document.createElement('i');meter.append(fill);
+  hud.append(left,state,meter);
+  page.insertBefore(hud,page.firstChild);
+ });
+}
+function activateModule(n){
+ installModuleAccess();
+ const page=document.getElementById('p'+n);
+ if(!page)return;
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('module-opening'));
+ page.classList.remove('module-opening');
+ void page.offsetWidth;
+ page.classList.add('module-opening');
+ const state=page.querySelector('.module-state');
+ if(state){state.textContent='AUTHENTICATING...';setTimeout(()=>{if(page.classList.contains('active'))state.textContent='ACCESS GRANTED';},520)}
+ setTimeout(()=>page.classList.remove('module-opening'),1250);
+}
+
 /* التنقل بين الشاشات */
 let scanlineTimer=null;
 function go(n){
@@ -1877,6 +1972,7 @@ function go(n){
 
  const target=document.getElementById('p'+n);
  if(target)target.classList.add('active');
+ activateModule(n);
 
  document.getElementById('progress').style.width=(n/12*100)+'%';
  window.scrollTo({top:0,behavior:'smooth'});
@@ -2087,6 +2183,10 @@ document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Ent
 document.getElementById('nicknameAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')nicknameVerify()});
 document.getElementById('jaberName').addEventListener('keydown',e=>{if(e.key==='Enter')secondVerify()});
 document.getElementById('lastAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')lastQuestion()});
+
+/* تجهيز واجهات الدخول البرمجية الإضافية دون المساس بالمحتوى */
+installModuleAccess();
+activateModule(1);
 
 /* تجهيز معرض الصور */
 renderCarousel();
