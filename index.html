@@ -1396,27 +1396,28 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
  <div class="panel center decode-game" id="decodeGame">
   <div class="decode-top"><span><i></i> ROOT://HEART_ARCHIVE</span><span>SECURITY LEVEL: 04</span></div>
   <div class="decode-title"><span class="bracket">[</span> MEMORY LOCK <span class="bracket">]</span></div>
-  <p class="decode-sub">مهمتك: افتح أرشيف أول لقاء بينكم. خذ <b>اليوم ثم الشهر</b> من التاريخ الظاهر هنا، واكتب 4 أرقام بالترتيب. <b>مثال: DDMM</b> 🔐</p><div class="puzzle-clue"><small>FIRST MEETING // FOUND IN ARCHIVE</small><strong>24 <i>/</i> 01 <i>/</i> 2026</strong><span>اليوم ← الشهر</span></div>
+  <p class="decode-sub">اكتب تاريخ تعارفنا يا جابر عشان تفتح الأقفال الثلاثة 🔐</p><div class="puzzle-clue"><small>FIRST MEETING // OUR SPECIAL DATE</small><strong>تاريخ تعارفنا</strong><span>اكتب اليوم ثم الشهر ثم السنة</span></div>
   <div class="lock-visual" aria-hidden="true"><div class="lock-orbit"></div><div class="lock-core">⌑</div><div class="lock-scan"></div></div>
   <div class="file-stack">
    <div class="memory-file" id="memoryFile0"><span class="file-icon">▧</span><span><b>FILE_01.bin</b><small>SAFE_PLACE // 256-bit</small></span><em>LOCKED</em></div>
    <div class="memory-file" id="memoryFile1"><span class="file-icon">▧</span><span><b>FILE_02.bin</b><small>FEELINGS // ENCRYPTED</small></span><em>LOCKED</em></div>
    <div class="memory-file" id="memoryFile2"><span class="file-icon">▧</span><span><b>FILE_03.bin</b><small>JABER_LOG // CLASSIFIED</small></span><em>LOCKED</em></div>
   </div>
-  <label class="command-label" for="memoryCode">ENTER 4-DIGIT ACCESS CODE</label>
-  <div class="code-entry"><span>ACCESS://</span><input id="memoryCode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="_ _ _ _" aria-label="أدخل رمز الدخول المكون من أربعة أرقام" readonly><button class="command-run" type="button" onclick="decodeMemories()">UNLOCK ↵</button></div><div class="number-pad" aria-label="لوحة إدخال الرمز"><button type="button" onclick="keyMemory(1)">1</button><button type="button" onclick="keyMemory(2)">2</button><button type="button" onclick="keyMemory(3)">3</button><button type="button" onclick="keyMemory(4)">4</button><button type="button" onclick="keyMemory(5)">5</button><button type="button" onclick="keyMemory(6)">6</button><button type="button" onclick="keyMemory(7)">7</button><button type="button" onclick="keyMemory(8)">8</button><button type="button" onclick="keyMemory(9)">9</button><button type="button" class="pad-clear" onclick="keyMemory('clear')">مسح</button><button type="button" onclick="keyMemory(0)">0</button><button type="button" class="pad-clear" onclick="keyMemory('back')">⌫</button></div>
-  <div class="hint-console" id="hintConsole" aria-live="polite">> SYSTEM: ينتظر الرمز الصحيح...</div>
+  <label class="command-label" for="memoryCode">اكتب تاريخ تعارفنا</label>
+  <div class="code-entry"><span>ACCESS://</span><input id="memoryCode" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="DDMMYYYY" aria-label="اكتب تاريخ تعارفنا باليوم والشهر والسنة" readonly><button class="command-run" type="button" onclick="decodeMemories()">UNLOCK ↵</button></div><div class="number-pad" aria-label="لوحة إدخال الرمز"><button type="button" onclick="keyMemory(1)">1</button><button type="button" onclick="keyMemory(2)">2</button><button type="button" onclick="keyMemory(3)">3</button><button type="button" onclick="keyMemory(4)">4</button><button type="button" onclick="keyMemory(5)">5</button><button type="button" onclick="keyMemory(6)">6</button><button type="button" onclick="keyMemory(7)">7</button><button type="button" onclick="keyMemory(8)">8</button><button type="button" onclick="keyMemory(9)">9</button><button type="button" class="pad-clear" onclick="keyMemory('clear')">مسح</button><button type="button" onclick="keyMemory(0)">0</button><button type="button" class="pad-clear" onclick="keyMemory('back')">⌫</button></div>
+  <div class="hint-console" id="hintConsole" aria-live="polite">> SYSTEM: ينتظر تاريخ التعارف...</div>
   <div class="hint-actions">
    <button type="button" class="hint-btn" onclick="memoryHint(1)">تلميح 01</button>
    <button type="button" class="hint-btn" onclick="memoryHint(2)">تلميح أقوى 02</button>
    <button type="button" class="hint-btn cheat" onclick="memoryHint(3)">غشّيني 😏</button>
   </div>
+  <p class="decode-sub" style="margin-top:8px">إذا علقت، خذ التلميحات بالترتيب… والغشّة تعطيك التاريخ كامل 😉</p>
   <div class="decoded-secrets" id="decodedSecrets" aria-live="polite">
    <div class="decoded-secret" id="decoded0">إنت my safe place 🤍</div>
    <div class="decoded-secret" id="decoded1">جابر يعشق حلومة بس مشكلته ما يعبر ☹️</div>
    <div class="decoded-secret" id="decoded2">يا مسعف، يد 🤚 حلومة جابت راسك 😂</div>
   </div>
-  <div class="decode-success" id="decodeSuccess">ALL MEMORIES RESTORED <span>♥</span></div>
+  <div class="decode-success" id="decodeSuccess">جابر والله لو تلف العالم كله ما تلاقي شخص يعشقك زي حلومتك 🤍</div>
  </div>
 
  <div class="terminal" id="successTerminal">
@@ -1482,11 +1483,11 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
   <p>تسلّى شوي… اضغط على كل بالون وخليه يطير من النظام 😂</p>
   <div class="balloon-count" id="balloonCount">0 / 5 بالونات</div>
   <div class="balloon-area" id="balloonArea">
-   <button type="button" class="balloon one" aria-label="فقّع البالون الأول" onclick="popBalloon(this)">01</button>
-   <button type="button" class="balloon two" aria-label="فقّع البالون الثاني" onclick="popBalloon(this)">02</button>
-   <button type="button" class="balloon three" aria-label="فقّع البالون الثالث" onclick="popBalloon(this)">03</button>
-   <button type="button" class="balloon two" aria-label="فقّع البالون الرابع" onclick="popBalloon(this)">04</button>
-   <button type="button" class="balloon one" aria-label="فقّع البالون الخامس" onclick="popBalloon(this)">05</button>
+   <button type="button" class="balloon one" data-message="إنت my safe place 🤍" aria-label="فقّع البالون الأول" onclick="popBalloon(this)">01</button>
+   <button type="button" class="balloon two" data-message="جابر يعشق حلومة بس مشكلته ما يعبر ☹️" aria-label="فقّع البالون الثاني" onclick="popBalloon(this)">02</button>
+   <button type="button" class="balloon three" data-message="يا مسعف، يد 🤚 حلومة جابت راسك 😂" aria-label="فقّع البالون الثالث" onclick="popBalloon(this)">03</button>
+   <button type="button" class="balloon two" data-message="" aria-label="فقّع البالون الرابع" onclick="popBalloon(this)">04</button>
+   <button type="button" class="balloon one" data-message="" aria-label="فقّع البالون الخامس" onclick="popBalloon(this)">05</button>
   </div>
   <div class="balloon-message" id="balloonMessage" aria-live="polite">يلا يا مسعف قلبي… ورّينا سرعتك! 😏</div>
  </div>
@@ -1810,8 +1811,10 @@ function popBalloon(button){
  const message=document.getElementById('balloonMessage');
  if(count)count.textContent=poppedBalloons+' / 5 بالونات';
  if(message){
-  if(poppedBalloons<5){message.textContent=['حلووو! باقي لك كم واحد 😏','واحد ثاني يا جابر!','استمر يا بطل 😂','قربت تخلص!'][Math.min(poppedBalloons-1,3)];}
-  else{message.textContent='تم تفقيع الخمسة! كفو يا مسعف قلبي… ارجع للمهمة 😂🤍';message.classList.add('done');beepSequence([660,880,1100]);}
+  const authoredMessage=button.getAttribute('data-message')||'';
+  message.textContent=authoredMessage;
+  message.classList.toggle('done',poppedBalloons===5);
+  if(poppedBalloons===5)beepSequence([660,880,1100]);
  }
 }
 
@@ -2663,32 +2666,32 @@ function keyMemory(value){
  if(!field || field.disabled || memoriesDecoded)return;
  if(value==='clear'){field.value='';}
  else if(value==='back'){field.value=field.value.slice(0,-1);}
- else if(field.value.length<4){field.value+=String(value);}
+ else if(field.value.length<8){field.value+=String(value);}
  const box=document.getElementById('hintConsole');
- if(box)box.textContent='> أدخل اليوم ثم الشهر. عدد الأرقام: '+field.value.length+'/4';
+ if(box)box.textContent='> أدخل تاريخ التعارف بالترتيب يوم / شهر / سنة. عدد الأرقام: '+field.value.length+'/8';
  effects();
 }
 function memoryHint(level){
  const box=document.getElementById('hintConsole');
  const hints={
-  1:'تلميح 01: التاريخ ظاهر قدامك في بطاقة FIRST MEETING.',
-  2:'تلميح 02: أول خانتين من الرمز هما رقم اليوم (24)، وآخر خانتين هما رقم الشهر (01).',
-  3:'الغشّة 😏: الرمز كاملًا هو 2401. عبّيته لك؛ اضغط UNLOCK.'
+  1:'تلميح 01: تعارفكم كان في سنة 2026 🚑.',
+  2:'تلميح 02: اليوم 24 والشهر 01، لا تنسى تكتب السنة بعدهم.',
+  3:'الغشّة 😏: التاريخ كاملًا 24/01/2026. اكتبه بالأرقام بدون فواصل.'
  };
  if(level>memoryHintsShown+1 && level!==3){box.textContent='افتح التلميحات بالترتيب 😉';return;}
  memoryHintsShown=Math.max(memoryHintsShown,level);
  box.textContent='> '+hints[level];
- if(level===3){const field=document.getElementById('memoryCode');field.value='2401';field.focus();}
+ if(level===3){const field=document.getElementById('memoryCode');field.value='24012026';field.focus();}
  effects();
 }
 function decodeMemories(){
  const field=document.getElementById('memoryCode');
  const box=document.getElementById('hintConsole');
- const code=field.value.replace(/\D/g,'').slice(0,4);
+ const code=field.value.replace(/\D/g,'').slice(0,8);
  field.value=code;
  if(memoriesDecoded){box.textContent='> ARCHIVE ALREADY RESTORED ✓';return;}
- if(code!=='2401'){
-  box.textContent=code.length<4?'> الرمز ناقص... نحتاج 4 أرقام. جرّب التلميحات إذا علقت.':'> ACCESS DENIED // مو هذا الرمز. تذكّر: اليوم ثم الشهر.';
+ if(code!=='24012026'){
+  box.textContent=code.length<8?'> التاريخ ناقص... نحتاج اليوم والشهر والسنة. خذ التلميحات إذا علقت.':'> ACCESS DENIED // التاريخ مو صحيح. تذكّر: اليوم ثم الشهر ثم السنة.';
   field.focus();effects();return;
  }
  field.disabled=true;
