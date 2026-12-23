@@ -951,31 +951,24 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
 <!-- بوابة الدخول -->
 <div class="warning-screen" id="warningScreen">
  <div class="warning-box cyber-gate-shell">
-  <div class="cyber-gate-top" aria-hidden="true">
-   <div class="cyber-brand"><span class="cyber-brand-mark">⌘</span><span>HLOOMA<span class="brand-dim">_OS</span></span></div>
-   <div class="cyber-top-right"><span class="cyber-live-dot"></span> SECURE CONNECTION <b>v2.4.01</b></div>
-  </div>
-  <div class="cyber-gate-meta" aria-hidden="true"><span>ROOT / PRIVATE_GATE</span><span>ENCRYPTION <b>256-BIT</b></span><span>NODE <b>JBR-01</b></span></div>
   <div class="cyber-gate-grid" aria-hidden="true"></div>
   <div class="cyber-gate-scan" aria-hidden="true"></div>
   <div class="cyber-gate-corners" aria-hidden="true"></div>
   <div class="gate-step active" id="gateWelcome">
    <div class="warning-icon">⚠️</div>
-   <div class="warning-title">تم رصد نشاط غير معتاد</div>
+   <div class="warning-title">تحذير أمني هام</div>
    <p class="warning-line">
-    تم تفعيل فحص أمني قبل السماح بالدخول إلى النظام الخاص.
-    <br>يرجى إكمال التحقق من الهوية للمتابعة.
+    أنت على وشك الدخول إلى موقع خاص
+    <br>يرجى الانتباه بدقة قبل القبول والمتابعه
    </p>
    <div class="terminal" style="text-align:right;margin:18px 0">
-    <span class="cyan">&gt; SECURITY EVENT: UNVERIFIED SESSION</span><br>
-    <span class="ok">&gt; IDENTITY CHECK: REQUIRED</span><br>
-    <span class="cyan">&gt; DEVICE STATUS: NO ACCESS / SIMULATION</span><br>
+    <span class="cyan">&gt; بعض المحتويات تتطلب التحقق من الهوية.</span><br>
+    <span class="ok">&gt; يرجى عدم تجاوز أي خطوة .</span><br>
    </div>
-   <p class="warning-small">تنبيه تمثيلي ضمن تجربة الموقع فقط، لا يتم الوصول إلى جوالك أو بياناتك.</p>
    <p class="warning-small">
-     الموقع خاص 
+     الموقع خاص
     وقد تظهر بعض المعلومات تدريجيًا بعد إتمام مراحل التحقق.
-    <br>تابع بحذر 
+    <br>تابع بحذر
    </p>
    <button class="btn" id="gateNextBtn" type="button" onclick="showJaberGate()">قرأت التنبيه موافق    ←</button>
   </div>
@@ -1002,9 +995,9 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
   <div class="hack-title">جاري التحقق  ...</div>
   <div class="terminal" id="introTerminal">
    <span class="ok">&gt; تم التعرف على حبيب حلومة...</span><br>
-   <span class="warn">&gt; تم تحديد الهدف: وحدة إسعاف جابر // EMS-01</span>
+   <span class="warn">&gt; تم تحديد الهدف: قلب جابر ❤️</span>
   </div>
-  <p class="hack-sub">استعد يا مسعف... جاري تفعيل بروتوكول الإسعاف السيبراني</p>
+  <p class="hack-sub">استعد يا مسعف بيبدأ الاكشن  !</p>
  </div>
 </div>
 
@@ -1013,13 +1006,13 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
   <div class="hack-title">تم الاختراق</div>
   <div class="warning-icon">⚠️</div>
   <p class="hack-sub" style="font-weight:900;line-height:2">
-   تنبيه أمني: تم رصد وصول غير مصرح به إلى جهازك
+   تحذير! تم اختراق جوالك والوصول إلى بياناتك بنجاح
   </p>
-  <p class="small">SECURITY BREACH DETECTED • DEVICE: MOBILE</p>
-  <p class="small">تم تفعيل محاكاة الاختراق — لا يتم الوصول إلى بياناتك فعليًا</p>
+  <p class="small">تم الوصول إلى بيانات الجهاز</p>
+  <p class="small">النظام بانتظار تأكيدك للمتابعة</p>
   <p class="small" style="color:#ff315e;font-weight:900"></p>
   <button class="btn cyan" onclick="continueAfterWarning()">
-   بدء فحص الحماية واستعادة الجلسة
+   اضغط هنا لمحاوله استعادة معلومات جهازك بأمان ⚠️
   </button>
  </div>
 </div>
@@ -1044,7 +1037,7 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
    </video>
   </div>
   <p class="video-welcome-text">
-   بمزح معك بيبي 😂 ما فيه اختراق حقيقي، بس كان لازم أستقبلك بأسلوب الهاكرز والإسعاف السيبراني!
+   بمزح معك بيبي، ما في اختراق ولا شي، بس كوني الهكررر، كان لازم أستقبلك بأسلوبنا الخاص قبل ما نبدأ! 🫢
   </p>
   <button class="video-welcome-button" id="videoContinueButton" type="button" onclick="closeVideoWelcome()" disabled>
 اك ياحبيب حلومه الحلوه
@@ -1249,7 +1242,7 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
  </div>
  <div class="panel">
   <div class="ems-question-mark">🚑<span>EMS NODE</span></div>
-  <p class="big">من هي دلوعة جابر؟</p>
+  <p class="big">من هي دلوعة جابر</p>
   <input class="input" id="answer" placeholder="اكتب الإجابة هنا">
   <button class="btn" onclick="firstVerify()">تحقق من الإجابة</button>
   <div class="result" id="firstMsg">بانتظار الإجابة...</div>
