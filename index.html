@@ -982,9 +982,9 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
   <div class="hack-title">جاري التحقق  ...</div>
   <div class="terminal" id="introTerminal">
    <span class="ok">&gt; تم التعرف على حبيب حلومة...</span><br>
-   <span class="warn">&gt; تم تحديد الهدف: قلب جابر ❤️</span>
+   <span class="warn">&gt; تم تحديد الهدف: وحدة إسعاف جابر // EMS-01</span>
   </div>
-  <p class="hack-sub">استعد يا مسعف بيبدأ الاكشن  !</p>
+  <p class="hack-sub">استعد يا مسعف... جاري تفعيل بروتوكول الإسعاف السيبراني</p>
  </div>
 </div>
 
@@ -993,13 +993,13 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
   <div class="hack-title">تم الاختراق</div>
   <div class="warning-icon">⚠️</div>
   <p class="hack-sub" style="font-weight:900;line-height:2">
-   تحذير! تم اختراق جوالك والوصول إلى بياناتك بنجاح
+   تنبيه أمني: تم رصد وصول غير مصرح به إلى جهازك
   </p>
-  <p class="small">تم الوصول إلى بيانات الجهاز</p>
-  <p class="small">النظام بانتظار تأكيدك للمتابعة</p>
+  <p class="small">SECURITY BREACH DETECTED • DEVICE: MOBILE</p>
+  <p class="small">تم تفعيل محاكاة الاختراق — لا يتم الوصول إلى بياناتك فعليًا</p>
   <p class="small" style="color:#ff315e;font-weight:900"></p>
   <button class="btn cyan" onclick="continueAfterWarning()">
-   اضغط هنا لمحاوله استعادة معلومات جهازك بأمان ⚠️
+   بدء فحص الحماية واستعادة الجلسة
   </button>
  </div>
 </div>
@@ -1025,8 +1025,9 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
    </video>
    <button class="video-play-toggle" id="videoPlayToggle" type="button" aria-label="تشغيل الفيديو" onclick="toggleWelcomeVideo()"><span>▶</span><small>تشغيل الفيديو</small></button>
   </div>
+  <button class="video-replay-button" type="button" onclick="replayWelcomeVideo()">↻ إعادة مشاهدة الفيديو</button>
   <p class="video-welcome-text">
-   بمزح معك بيبي، ما في اختراق ولا شي، بس كوني الهكررر، كان لازم أستقبلك بأسلوبنا الخاص قبل ما نبدأ! 🫢
+   بمزح معك بيبي 😂 ما فيه اختراق حقيقي، بس كان لازم أستقبلك بأسلوب الهاكرز والإسعاف السيبراني!
   </p>
   <button class="video-welcome-button" id="videoContinueButton" type="button" onclick="closeVideoWelcome()" disabled>
 اك ياحبيب حلومه الحلوه
@@ -1230,8 +1231,8 @@ body:before{background-image:linear-gradient(#5680e91a 1px,transparent 1px),line
   &gt; سؤال الأمان الأول: من هي دلّوعة جابر؟
  </div>
  <div class="panel">
-  <div class="heart">💗</div>
-  <p class="big">من هي دلوعة جابر </p>
+  <div class="ems-question-mark">🚑<span>EMS NODE</span></div>
+  <p class="big">من هي دلوعة جابر؟</p>
   <input class="input" id="answer" placeholder="اكتب الإجابة هنا">
   <button class="btn" onclick="firstVerify()">تحقق من الإجابة</button>
   <div class="result" id="firstMsg">بانتظار الإجابة...</div>
@@ -2160,6 +2161,22 @@ function continueAfterWarning(){
  }
 }
 
+function replayWelcomeVideo(){
+ if(!welcomeVideo)return;
+ videoCompleted=false;
+ lastVideoTime=0;
+ videoSeekingBack=false;
+ welcomeVideo.currentTime=0;
+ const continueBtn=document.getElementById('videoContinueButton');
+ if(continueBtn)continueBtn.disabled=true;
+ const msg=document.getElementById('videoWatchMessage');
+ if(msg)msg.textContent='إعادة المشاهدة من البداية...';
+ const play=welcomeVideo.play();
+ if(play&&typeof play.catch==='function')play.catch(()=>{
+  if(msg)msg.textContent='اضغط تشغيل الفيديو لبدء الإعادة.';
+ });
+}
+
 /* التحقق من مشاهدة الفيديو كاملًا */
 let videoCompleted=false;
 let lastVideoTime=0;
@@ -2887,6 +2904,31 @@ input::placeholder,textarea::placeholder{color:#b9cbe8!important;opacity:1!impor
 .video-play-toggle{border-color:#84ceeb!important;background:#142b50dd!important;box-shadow:0 0 18px #5ab9ea77!important}
 :focus-visible{outline:3px solid #84ceeb!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+
+
+<style id="final-ems-hacker-readability-fix">
+/* Arabic typography: readable across the whole site */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap');
+html,body,button,input,textarea,select{font-family:'Tajawal','Cairo',Arial,sans-serif!important}
+body{font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,.small,.hack-sub,.video-welcome-text,.video-welcome-inner button,.terminal,.result,.input{line-height:1.85!important;letter-spacing:0!important}
+.small{font-size:14px!important;color:#e3eaf8!important}
+.video-welcome-text{font-size:clamp(17px,4.3vw,21px)!important;color:#fff!important;text-shadow:0 1px 2px #050914,0 0 9px #5680e9!important;max-width:42rem;margin:15px auto 20px!important}
+.video-replay-button{display:block;margin:10px auto 4px;padding:10px 18px;border:1px solid #84ceeb;border-radius:11px;background:linear-gradient(110deg,#182b50,#33245b);color:#fff;font:800 14px 'Tajawal',sans-serif;box-shadow:0 0 13px #5680e955;cursor:pointer}
+.video-replay-button:active{transform:scale(.97)}
+.ems-question-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:96px;height:86px;margin:12px auto 16px;border:1px solid #84ceeb;border-radius:15px;background:linear-gradient(145deg,#101f3c,#25194b);box-shadow:0 0 18px #5680e966,inset 0 0 18px #84ceeb22;color:#fff;font-size:34px}
+.ems-question-mark span{font:800 9px ui-monospace,monospace;letter-spacing:2px;color:#84ceeb}
+/* Warning panel: high-contrast amber security alert */
+#nicknameWarning{background:radial-gradient(ellipse at center,#38230b 0%,#17101a 48%,#080914 100%)!important}
+#nicknameWarning .hack-title{color:#ffd166!important;text-shadow:0 0 7px #ffb000,0 0 20px #ff7b00!important;font-size:clamp(30px,8vw,44px)!important}
+#nicknameWarning .warning-icon{color:#ffd166!important;filter:drop-shadow(0 0 12px #ffb000)!important}
+#nicknameWarning .hack-sub{color:#fff!important;font-size:clamp(17px,4.4vw,21px)!important;text-shadow:0 1px 3px #000!important}
+#nicknameWarning .small{color:#ffe5ad!important;font:700 13px/1.8 'Tajawal',sans-serif!important}
+#nicknameWarning .btn{background:linear-gradient(100deg,#ffb000,#ff6b00)!important;border:1px solid #ffe09a!important;color:#17101a!important;font-weight:900!important;box-shadow:0 0 20px #ff9d0066!important}
+/* Ensure headings and labels remain crisp, not blurred by excessive glow */
+h1,h2,h3,.big,.glow,.hack-title{font-family:'Tajawal','Cairo',Arial,sans-serif!important;line-height:1.55!important}
+@media(max-width:600px){p{font-size:16px}.small{font-size:13px!important}.terminal{font-size:13px!important;overflow-wrap:anywhere}}
 </style>
 
 </body>
